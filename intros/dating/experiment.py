@@ -195,7 +195,7 @@ def full_report(seed: int = 7, models: dict | None = None, history=None, scale: 
         "label": "SIMULATED RESULTS: fictional students and simulated outcomes. Not evidence of real-world effects; "
                  "a real pilot is needed to measure whether these changes improve outcomes.",
         "seed": seed,
-        "population": {"students": len(world.students), "institutions": 6},
+        "population": {"students": len(world.students), "institutions": len({s.institution_id for s in world.students.values()})},
         "design": {
             "history_weeks": f"1-{HISTORY_WEEKS} (rules baseline, 30% exploration)",
             "model_training": f"weeks 1-{TRAIN_CUTOFF_WEEK - 1}, chronological holdout weeks {TRAIN_CUTOFF_WEEK}-{HISTORY_WEEKS}",

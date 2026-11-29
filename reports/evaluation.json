@@ -3,7 +3,7 @@
   "seed": 7,
   "population": {
     "students": 688,
-    "institutions": 6
+    "institutions": 10
   },
   "design": {
     "history_weeks": "1-12 (rules baseline, 30% exploration)",
@@ -1262,5 +1262,5 @@
       "total": 0.77
     }
   },
-  "runtime_seconds": 81.9
+  "runtime_seconds": 83.5
 }

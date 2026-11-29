@@ -31,11 +31,11 @@ def main() -> None:
         'fetch("/api/eval/learning")': 'fetch("data/learning.json")',
         'fetch("/api/eval/policy")': 'fetch("data/policy.json")',
         'fetch("/api/eval/methods")': 'fetch("data/methods.json")',
-        '<a class="btn" href="/app">App demo</a><a class="btn quiet" href="/dashboard">Evaluation</a>':
-            f'<a class="btn" href="{REPO}">Code on GitHub</a><a class="btn quiet" href="roadmap.html">Roadmap</a>',
+        '<nav class="tabs" aria-label="Pages"><a href="/app">Student app</a><a href="/lab" aria-current="page">Learning Lab</a><a href="/dashboard">Evaluation</a><a href="/docs">API</a></nav>':
+            f'<nav class="tabs" aria-label="Pages"><a href="./" aria-current="page">Learning Lab</a><a href="roadmap.html">Roadmap</a><a href="{REPO}">Code on GitHub</a></nav>',
         # the live per-student section needs the API; the static copy explains instead of calling it
-        'const people = await (await fetch("/api/students?demo=true")).json();':
-            'const people = []; $("#polLive").innerHTML = `<tr><td class="muted">Live per-student decisions need the API. Run the project locally to see them.</td></tr>`; return;',
+        '$("#polLive").innerHTML = `<tr><td class="muted">Asking the live API…</td></tr>`;':
+            '$("#polLive").innerHTML = `<tr><td class="muted">Live per-student decisions need the API. Run the project locally to see them.</td></tr>`; return;',
     }
     for a, b in swaps.items():
         if a not in lab:

@@ -10,6 +10,10 @@
   header.top { display: flex; align-items: center; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
   .wordmark { font-family: var(--display); font-weight: 400; font-size: 1.25rem; margin-right: auto; }
   .wordmark span { color: var(--accent); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; background: var(--sunk); padding: 4px; border-radius: 999px; }
+  .tabs a { padding: 7px 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .banner { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 12px 14px; font-size: .92rem; }
   h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 18px 0 6px; }
   section { margin-top: 44px; }
@@ -50,8 +54,7 @@
 <div class="wrap">
   <header class="top">
     <div class="wordmark">campus<span>·</span>intros <span style="color:var(--ink-3);font-family:var(--body);font-size:.95rem;font-weight:500">evaluation</span></div>
-    <a class="btn" href="/app">Open the app demo</a>
-    <a class="btn quiet" href="/docs">API docs</a>
+    <nav class="tabs" aria-label="Pages"><a href="/app">Student app</a><a href="/lab">Learning Lab</a><a href="/dashboard" aria-current="page">Evaluation</a><a href="/docs">API</a></nav>
   </header>
   <div class="banner" id="label">Loading…</div>
   <h1>Does one good follow-up beat a fixed question?</h1>
@@ -154,7 +157,7 @@ function dotPlot(c) {
     [[a, "var(--ink-3)", 8], [b, "var(--accent)", 22]].forEach(([arm, col, dy]) => {
       const m = c.metrics[k][arm];
       g += `<line x1="${sx(m.ci95[0])}" x2="${sx(m.ci95[1])}" y1="${y + dy}" y2="${y + dy}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="${sx(m.per_100)}" cy="${y + dy}" r="5" fill="${col}"/><text x="${sx(m.ci95[1]) + 6}" y="${y + dy + 4}">${m.per_100}</text>`;
+            <circle cx="${sx(m.per_100)}" cy="${y + dy}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${Math.min(sx(m.ci95[1]) + 6, W - 30)}" y="${y + dy + 4}">${m.per_100}</text>`;
     });
   });
   g += `<text x="${x0}" y="${H - 2}">0</text><text x="${x1 - 14}" y="${H - 2}">${max}</text>`;

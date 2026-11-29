@@ -33,6 +33,27 @@ WEB = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "web")
 REPORTS = os.path.abspath(os.path.join(WEB, "..", "reports"))
 
 
+_engine_cache = {"version": 0, "built_for": -1, "at": 0.0, "engine": None}
+
+
+@app.middleware("http")
+async def _invalidate_on_write(request, call_next):
+    response = await call_next(request)
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        _engine_cache["version"] += 1  # any write may change what the engine would load
+    return response
+
+
+def cached_engine(s: Session):
+    """Read-only endpoints share one loaded engine until a write happens or a
+    minute passes (check-ins expire with time). Writers keep calling load_engine."""
+    import time as _time
+    c = _engine_cache
+    if c["engine"] is None or c["built_for"] != c["version"] or _time.time() - c["at"] > 60:
+        c["engine"], c["built_for"], c["at"] = load_engine(s), c["version"], _time.time()
+    return c["engine"]
+
+
 def session():
     with db.SessionLocal() as s:
         yield s
@@ -296,7 +317,7 @@ def _followup_used(s: Session, sid: int) -> bool:
 @app.get("/api/students/{sid}/next-question")
 def next_question(sid: int, dry_run: bool = False, s: Session = Depends(session)):
     _student(s, sid)
-    e = load_engine(s)
+    e = cached_engine(s)
     d = e.next_question(sid)
     out = d.as_dict()
     if _followup_used(s, sid):
@@ -347,7 +368,7 @@ def _key(intro):
 def recommendation(sid: int, s: Session = Depends(session)):
     """Preview of the best introduction right now (not persisted)."""
     _student(s, sid)
-    e = load_engine(s)
+    e = cached_engine(s)
     return {"introduction": e.recommend(sid), "eligible_candidates": len(e.eligible_ids(sid))}
 
 
@@ -607,7 +628,7 @@ def browse(sid: int, n: int = 4, s: Session = Depends(session)):
     model is unsure about get shown, which is how taste is learned."""
     import random
     _student(s, sid)
-    e = load_engine(s)
+    e = cached_engine(s)
     seen = set(s.scalars(select(db.BrowseEvent.candidate_id).where(db.BrowseEvent.student_id == sid)).all())
     a, ca, rng = e.students[sid], e.confirmed(sid), random.Random()
     cands = [j for j in e.eligible_ids(sid) if j not in seen]
@@ -735,7 +756,7 @@ def block(sid: int, body: BlockIn, s: Session = Depends(session)):
 
 @app.get("/api/pairs/{a}/{b}")
 def pair_check(a: int, b: int, s: Session = Depends(session)):
-    e = load_engine(s)
+    e = cached_engine(s)
     if a not in e.students or b not in e.students:
         raise HTTPException(404, "student not found")
     ok, why = check_pair(e.students[a], e.students[b], e.blocks)
@@ -844,7 +865,7 @@ def student_policy(sid: int, s: Session = Depends(session)):
     else:
         tab = TabularQ.from_json(params)
         decide = lambda st_, x_: tab.act(st_)
-    e = load_engine(s)
+    e = cached_engine(s)
     t = now()
     dyn = StudentDyn()
     # questions answered in each of the last 3 weeks

@@ -12,6 +12,10 @@
   header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
   .wordmark { font-family: var(--display); font-size: 1.25rem; margin-right: auto; }
   .wordmark span { color: var(--accent); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; background: var(--sunk); padding: 4px; border-radius: 999px; }
+  .tabs a { padding: 7px 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .banner { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 12px 14px; font-size: .92rem; }
   h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 18px 0 6px; }
   section { margin-top: 40px; }
@@ -60,7 +64,7 @@
 <div class="wrap">
   <header class="top">
     <div class="wordmark">campus<span>·</span>intros <span style="color:var(--ink-3);font-family:var(--body);font-size:.95rem">learning lab</span></div>
-    <a class="btn" href="/app">App demo</a><a class="btn quiet" href="/dashboard">Evaluation</a>
+    <nav class="tabs" aria-label="Pages"><a href="/app">Student app</a><a href="/lab" aria-current="page">Learning Lab</a><a href="/dashboard">Evaluation</a><a href="/docs">API</a></nav>
   </header>
   <div class="banner" id="label">Loading…</div>
   <h1>Watch the engine learn one student.</h1>
@@ -316,12 +320,19 @@ async function loadPolicy() {
   g += ends.map(({ x, yy }) => `<text class="lab" x="${W - Rm + 6}" y="${yy + 4}">${x.l.replace(/^Deployed: .*/, "Deployed")}</text>`).join("");
   $("#polChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of students still active by week, per policy">${g}</svg>`;
   // live recommendations for demo students
-  const people = await (await fetch("/api/students?demo=true")).json();
-  const rows = [];
-  for (const p of people.slice(0, 6)) {
-    const r = await fetch(`/api/students/${p.id}/policy`);
-    if (r.ok) { const x = await r.json(); rows.push(`<tr><td>${esc(p.name)}</td><td>${esc(x.state)}</td><td><b>${esc(x.action)}</b></td><td class="n">${x.visits}</td></tr>`); }
+  $("#polLive").innerHTML = `<tr><td class="muted">Asking the live API…</td></tr>`;
+  let people = [], live = [];
+  try {
+    const r = await fetch("/api/students?demo=true");
+    if (!r.ok) throw new Error(r.statusText);
+    people = (await r.json()).slice(0, 6);
+    live = await Promise.all(people.map(p => fetch(`/api/students/${p.id}/policy`).then(r => r.ok ? r.json() : null).catch(() => null)));
+  } catch (err) {
+    console.error(err);
+    $("#polLive").innerHTML = `<tr><td class="muted">Couldn't reach the live API. Start the server to see per-student decisions.</td></tr>`;
+    return;
   }
+  const rows = people.map((p, i) => live[i] && `<tr><td>${esc(p.name)}</td><td>${esc(live[i].state)}</td><td><b>${esc(live[i].action)}</b></td><td class="n">${live[i].visits}</td></tr>`).filter(Boolean);
   $("#polLive").innerHTML = rows.length ? `<tr><th>Student</th><th>State the policy sees</th><th>Action</th><th class="n">Training visits</th></tr>` + rows.join("") : `<tr><td class="muted">No learned policy in the registry yet.</td></tr>`;
 }
 function tables() {

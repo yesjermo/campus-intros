@@ -125,7 +125,9 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-let inflight = 0;
+let inflight = 0, lastPressed = null;
+// remember the button the user just pressed; works on iOS, where buttons don't take focus on click
+document.addEventListener("click", e => { const b = e.target.closest?.("button"); if (b) lastPressed = { el: b, at: Date.now() }; }, true);
 function busy(on) {
   inflight += on ? 1 : -1;
   clearTimeout(busy._t);
@@ -143,13 +145,13 @@ async function api(path, opts = {}) {
   const init = { ...opts };
   if (opts.json !== undefined) { init.method = init.method || "POST"; init.headers = { "content-type": "application/json" }; init.body = JSON.stringify(opts.json); }
   // the button that started this request can't be pressed twice while it runs
-  const btn = document.activeElement?.closest?.("button");
+  const btn = lastPressed && Date.now() - lastPressed.at < 1000 ? lastPressed.el : null;
   if (btn && init.method && init.method !== "GET") { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }
   busy(true);
   try {
     let r;
     try { r = await fetch(path, init); }
-    catch { throw new Error("Can't reach the server. Check that the demo is running."); }
+    catch { throw Object.assign(new Error("Can't reach the server. Check that the demo is running."), { userFacing: true }); }
     const body = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error(errorText(body, r.status)), { status: r.status, body });
     return body;
@@ -158,7 +160,10 @@ async function api(path, opts = {}) {
     if (btn && btn.isConnected) { btn.disabled = false; btn.removeAttribute("aria-busy"); }
   }
 }
-window.addEventListener("unhandledrejection", e => { e.preventDefault(); toast(e.reason?.message || "Something went wrong. Try again."); });
+window.addEventListener("unhandledrejection", e => {
+  console.error(e.reason);
+  toast(e.reason?.status || e.reason?.userFacing ? e.reason.message : "Something went wrong. Try again.");
+});
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
 
 const S = { me: null, vocab: null, draft: null, transcript: null, intro: null };
@@ -685,16 +690,20 @@ async function renderProfileEditors() {
   });
 }
 let sheetReturn = null;
+function sheetOpen() { return $("#sheet").classList.contains("open"); }
 function openSheet() {
-  sheetReturn = document.activeElement;
+  // remember the opener only on first open; re-rendering an open sheet must not overwrite it
+  if (!sheetOpen() && !$("#sheet").contains(document.activeElement)) sheetReturn = document.activeElement;
   $("#sheet").classList.add("open"); $("#sheetBg").classList.add("open");
   const h = $("#sheetTitle"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
 }
 function closeSheet() {
+  if (!sheetOpen()) return;
   $("#sheet").classList.remove("open"); $("#sheetBg").classList.remove("open");
   if (sheetReturn?.isConnected) sheetReturn.focus();
+  sheetReturn = null;
 }
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen()) closeSheet(); });
 
 boot().catch(e => render(`<section class="panel"><h2>Couldn't load</h2><p class="muted">${esc(e.message)}</p></section>`));
 </script>

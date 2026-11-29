@@ -321,8 +321,17 @@ async function loadPolicy() {
   $("#polChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of students still active by week, per policy">${g}</svg>`;
   // live recommendations for demo students
   $("#polLive").innerHTML = `<tr><td class="muted">Asking the live API…</td></tr>`;
-  const people = (await (await fetch("/api/students?demo=true")).json()).slice(0, 6);
-  const live = await Promise.all(people.map(p => fetch(`/api/students/${p.id}/policy`).then(r => r.ok ? r.json() : null).catch(() => null)));
+  let people = [], live = [];
+  try {
+    const r = await fetch("/api/students?demo=true");
+    if (!r.ok) throw new Error(r.statusText);
+    people = (await r.json()).slice(0, 6);
+    live = await Promise.all(people.map(p => fetch(`/api/students/${p.id}/policy`).then(r => r.ok ? r.json() : null).catch(() => null)));
+  } catch (err) {
+    console.error(err);
+    $("#polLive").innerHTML = `<tr><td class="muted">Couldn't reach the live API. Start the server to see per-student decisions.</td></tr>`;
+    return;
+  }
   const rows = people.map((p, i) => live[i] && `<tr><td>${esc(p.name)}</td><td>${esc(live[i].state)}</td><td><b>${esc(live[i].action)}</b></td><td class="n">${live[i].visits}</td></tr>`).filter(Boolean);
   $("#polLive").innerHTML = rows.length ? `<tr><th>Student</th><th>State the policy sees</th><th>Action</th><th class="n">Training visits</th></tr>` + rows.join("") : `<tr><td class="muted">No learned policy in the registry yet.</td></tr>`;
 }

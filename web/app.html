@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Campus Intros</title>
 <meta name="theme-color" content="#fbf7f1">
-<link rel="stylesheet" href="/static/base.css?v=glass1">
+<link rel="stylesheet" href="/static/base.css?v=glass2">
 <style>
   .shell { max-width: 440px; margin: 0 auto; min-height: 100dvh; padding: 0 16px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
   header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 12px 0; margin: 0 -16px; padding-inline: 16px; background: color-mix(in oklab, var(--bg) 55%, transparent); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-bottom: 1px solid var(--glass-line); }
@@ -707,5 +707,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen(
 
 boot().catch(e => render(`<section class="panel"><h2>Couldn't load</h2><p class="muted">${esc(e.message)}</p></section>`));
 </script>
+<script src="/static/glass.js?v=glass2" defer></script>
 </body>
 </html>

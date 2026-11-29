@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intros Evaluation</title>
-<link rel="stylesheet" href="/static/base.css?v=glass1">
+<link rel="stylesheet" href="/static/base.css?v=glass2">
 <style>
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
   header.top { display: flex; align-items: center; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
   .wordmark { font-family: var(--display); font-style: italic; font-weight: 400; font-weight: 400; font-size: 1.25rem; margin-right: auto; }
   .wordmark span { color: var(--accent); }
-  .banner { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 12px 14px; font-size: .92rem; }
+  .banner { position: relative; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: var(--ink-2); border: 1px solid var(--glass-line); box-shadow: var(--shadow); border-radius: var(--radius-s); padding: 12px 16px 12px 34px; font-size: .9rem; }
+  .banner::before { content: ""; position: absolute; left: 16px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
   h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); margin: 28px 0 14px; max-width: 18ch; hyphens: manual; }
   .banner { max-width: 72ch; }
   section { margin-top: 44px; }
@@ -246,5 +247,6 @@ async function checks() {
 
 loadReport(); evPeople(); checks();
 </script>
+<script src="/static/glass.js?v=glass2" defer></script>
 </body>
 </html>

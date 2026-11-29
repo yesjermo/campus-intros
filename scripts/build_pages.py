@@ -23,11 +23,13 @@ def main() -> None:
         data = json.loads(src.read_text())
         (SITE / "data" / f"{name}.json").write_text(json.dumps(data))
     shutil.copy(ROOT / "web" / "base.css", SITE / "base.css")
+    shutil.copy(ROOT / "web" / "glass.js", SITE / "glass.js")
     shutil.copy(ROOT / "docs" / "roadmap.html", SITE / "roadmap.html")
 
     lab = (ROOT / "web" / "lab.html").read_text()
     swaps = {
-        'href="/static/base.css?v=glass1"': 'href="base.css?v=glass1"',
+        'href="/static/base.css?v=glass2"': 'href="base.css?v=glass2"',
+        'src="/static/glass.js?v=glass2"': 'src="glass.js?v=glass2"',
         'fetch("/api/eval/learning")': 'fetch("data/learning.json")',
         'fetch("/api/eval/policy")': 'fetch("data/policy.json")',
         'fetch("/api/eval/methods")': 'fetch("data/methods.json")',

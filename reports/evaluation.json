@@ -1,0 +1,1266 @@
+{
+  "label": "SIMULATED RESULTS: fictional students and simulated outcomes. Not evidence of real-world effects; a real pilot is needed to measure whether these changes improve outcomes.",
+  "seed": 7,
+  "population": {
+    "students": 688,
+    "institutions": 6
+  },
+  "design": {
+    "history_weeks": "1-12 (rules baseline, 30% exploration)",
+    "model_training": "weeks 1-9, chronological holdout weeks 10-12",
+    "evaluation_weeks": "13-20, common random numbers across arms",
+    "question_budget": "2 check-in questions + at most 1 follow-up",
+    "fixed_followup_question": "q_sun_aft",
+    "fixed_question_rule": "the follow-up the adaptive policy picked most often in history (strongest single fixed question)",
+    "allocation_objective": "mutual-interest probability; one introduction per user per batch"
+  },
+  "models": {
+    "interest": {
+      "train_n": 1674,
+      "train_weeks": "1-9",
+      "coefficients": {
+        "taste": 0.268,
+        "age_gap": -0.022,
+        "stage_fit": 0.225,
+        "pace_match": 0.232,
+        "plan_shown": 0.075,
+        "values_fit": 0.189,
+        "home_travel": -0.105,
+        "same_campus": 0.117,
+        "taste_known": -0.051,
+        "topic_known": 0.0,
+        "act_affinity": -0.133,
+        "values_known": -0.075,
+        "avail_overlap": 0.057,
+        "activity_match": 0.426,
+        "topic_affinity": 0.282,
+        "interest_jaccard": 0.163,
+        "activity_mismatch": -0.059
+      },
+      "holdout_weeks": "10+",
+      "holdout_logistic": {
+        "n": 345,
+        "auc": 0.6762,
+        "brier": 0.2265,
+        "log_loss": 0.6468,
+        "base_rate": 0.5333,
+        "positives": 184,
+        "mean_prediction": 0.5231
+      },
+      "holdout_rules_baseline": {
+        "n": 345,
+        "auc": 0.6782,
+        "brier": 0.243,
+        "log_loss": 0.688,
+        "base_rate": 0.5333,
+        "positives": 184,
+        "mean_prediction": 0.6584
+      }
+    },
+    "plan": {
+      "train_n": 590,
+      "train_weeks": "1-9",
+      "coefficients": {
+        "act_p_max": 0.202,
+        "act_p_min": 0.003,
+        "travel_max": -0.266,
+        "travel_min": 0.126,
+        "avail_p_max": 0.474,
+        "avail_p_min": 0.427,
+        "budget_p_max": -0.006,
+        "budget_p_min": 0.516,
+        "area_pref_max": 0.0,
+        "area_pref_min": 0.0,
+        "alcohol_fit_max": -0.03,
+        "alcohol_fit_min": -0.02,
+        "avail_known_max": -0.215,
+        "avail_known_min": 0.055
+      },
+      "holdout_weeks": "10+",
+      "holdout_logistic": {
+        "n": 147,
+        "auc": 0.712,
+        "brier": 0.2107,
+        "log_loss": 0.6101,
+        "base_rate": 0.6122,
+        "positives": 90,
+        "mean_prediction": 0.6331
+      },
+      "holdout_rules_baseline": {
+        "n": 147,
+        "auc": 0.6892,
+        "brier": 0.3197,
+        "log_loss": 0.9991,
+        "base_rate": 0.6122,
+        "positives": 90,
+        "mean_prediction": 0.9193
+      }
+    },
+    "profile": {
+      "train_n": 1674,
+      "train_weeks": "1-9",
+      "coefficients": {
+        "age_gap": -0.053,
+        "stage_fit": 0.219,
+        "home_travel": -0.086,
+        "same_campus": 0.12,
+        "interest_jaccard": 0.13
+      },
+      "holdout_weeks": "10+",
+      "holdout_logistic": {
+        "n": 345,
+        "auc": 0.5327,
+        "brier": 0.2489,
+        "log_loss": 0.6907,
+        "base_rate": 0.5333,
+        "positives": 184,
+        "mean_prediction": 0.4908
+      },
+      "holdout_rules_baseline": {
+        "n": 345,
+        "auc": 0.532,
+        "brier": 0.2931,
+        "log_loss": 0.7887,
+        "base_rate": 0.5333,
+        "positives": 184,
+        "mean_prediction": 0.3195
+      }
+    }
+  },
+  "arms": {
+    "adaptive_planaware_global": {
+      "assigned_introductions": 1370,
+      "participant_weeks": 4711,
+      "view_rate": {
+        "per_100": 75.3,
+        "count": 2063,
+        "n": 2740,
+        "ci95": [
+          73.6,
+          76.9
+        ]
+      },
+      "both_viewed_rate": {
+        "per_100": 56.4,
+        "count": 773,
+        "n": 1370,
+        "ci95": [
+          53.8,
+          59.0
+        ]
+      },
+      "mutual_yes_per_100": {
+        "per_100": 26.9,
+        "count": 369,
+        "n": 1370,
+        "ci95": [
+          24.7,
+          29.3
+        ]
+      },
+      "mutual_yes_per_100_both_viewed": {
+        "per_100": 47.7,
+        "count": 369,
+        "n": 773,
+        "ci95": [
+          44.2,
+          51.3
+        ]
+      },
+      "accepted_plans_per_100": {
+        "per_100": 8.4,
+        "count": 115,
+        "n": 1370,
+        "ci95": [
+          7.0,
+          10.0
+        ]
+      },
+      "accepted_plans_incl_replan_per_100": {
+        "per_100": 10.3,
+        "count": 141,
+        "n": 1370,
+        "ci95": [
+          8.8,
+          12.0
+        ]
+      },
+      "interested_different_plan": 79,
+      "eligible_user_coverage": {
+        "per_100": 74.5,
+        "count": 2740,
+        "n": 3678,
+        "ci95": [
+          73.1,
+          75.9
+        ]
+      },
+      "users_with_mutual_yes_per_100_eligible": {
+        "per_100": 20.1,
+        "count": 738,
+        "n": 3678,
+        "ci95": [
+          18.8,
+          21.4
+        ]
+      },
+      "eligible_user_weeks": 3678,
+      "followups_asked_per_participant": 0.511,
+      "followups_skipped_low_value": 851,
+      "cross_campus_share": {
+        "per_100": 23.0,
+        "count": 315,
+        "n": 1370,
+        "ci95": [
+          20.8,
+          25.3
+        ]
+      },
+      "plan_first_share": {
+        "per_100": 21.5,
+        "count": 294,
+        "n": 1370,
+        "ci95": [
+          19.4,
+          23.7
+        ]
+      },
+      "optimization_score_total": 679.86
+    },
+    "fixed_followup": {
+      "assigned_introductions": 1370,
+      "participant_weeks": 4711,
+      "view_rate": {
+        "per_100": 74.7,
+        "count": 2048,
+        "n": 2740,
+        "ci95": [
+          73.1,
+          76.3
+        ]
+      },
+      "both_viewed_rate": {
+        "per_100": 55.2,
+        "count": 756,
+        "n": 1370,
+        "ci95": [
+          52.5,
+          57.8
+        ]
+      },
+      "mutual_yes_per_100": {
+        "per_100": 25.3,
+        "count": 346,
+        "n": 1370,
+        "ci95": [
+          23.0,
+          27.6
+        ]
+      },
+      "mutual_yes_per_100_both_viewed": {
+        "per_100": 45.8,
+        "count": 346,
+        "n": 756,
+        "ci95": [
+          42.2,
+          49.3
+        ]
+      },
+      "accepted_plans_per_100": {
+        "per_100": 7.7,
+        "count": 105,
+        "n": 1370,
+        "ci95": [
+          6.4,
+          9.2
+        ]
+      },
+      "accepted_plans_incl_replan_per_100": {
+        "per_100": 9.4,
+        "count": 129,
+        "n": 1370,
+        "ci95": [
+          8.0,
+          11.1
+        ]
+      },
+      "interested_different_plan": 78,
+      "eligible_user_coverage": {
+        "per_100": 74.6,
+        "count": 2740,
+        "n": 3674,
+        "ci95": [
+          73.1,
+          76.0
+        ]
+      },
+      "users_with_mutual_yes_per_100_eligible": {
+        "per_100": 18.8,
+        "count": 692,
+        "n": 3674,
+        "ci95": [
+          17.6,
+          20.1
+        ]
+      },
+      "eligible_user_weeks": 3674,
+      "followups_asked_per_participant": 0.911,
+      "followups_skipped_low_value": 0,
+      "cross_campus_share": {
+        "per_100": 23.4,
+        "count": 321,
+        "n": 1370,
+        "ci95": [
+          21.3,
+          25.7
+        ]
+      },
+      "plan_first_share": {
+        "per_100": 21.2,
+        "count": 291,
+        "n": 1370,
+        "ci95": [
+          19.2,
+          23.5
+        ]
+      },
+      "optimization_score_total": 680.8
+    },
+    "checkin_only": {
+      "assigned_introductions": 1372,
+      "participant_weeks": 4711,
+      "view_rate": {
+        "per_100": 75.7,
+        "count": 2078,
+        "n": 2744,
+        "ci95": [
+          74.1,
+          77.3
+        ]
+      },
+      "both_viewed_rate": {
+        "per_100": 57.3,
+        "count": 786,
+        "n": 1372,
+        "ci95": [
+          54.7,
+          59.9
+        ]
+      },
+      "mutual_yes_per_100": {
+        "per_100": 26.7,
+        "count": 367,
+        "n": 1372,
+        "ci95": [
+          24.5,
+          29.2
+        ]
+      },
+      "mutual_yes_per_100_both_viewed": {
+        "per_100": 46.7,
+        "count": 367,
+        "n": 786,
+        "ci95": [
+          43.2,
+          50.2
+        ]
+      },
+      "accepted_plans_per_100": {
+        "per_100": 7.2,
+        "count": 99,
+        "n": 1372,
+        "ci95": [
+          6.0,
+          8.7
+        ]
+      },
+      "accepted_plans_incl_replan_per_100": {
+        "per_100": 9.8,
+        "count": 134,
+        "n": 1372,
+        "ci95": [
+          8.3,
+          11.5
+        ]
+      },
+      "interested_different_plan": 96,
+      "eligible_user_coverage": {
+        "per_100": 74.7,
+        "count": 2744,
+        "n": 3671,
+        "ci95": [
+          73.3,
+          76.1
+        ]
+      },
+      "users_with_mutual_yes_per_100_eligible": {
+        "per_100": 20.0,
+        "count": 734,
+        "n": 3671,
+        "ci95": [
+          18.7,
+          21.3
+        ]
+      },
+      "eligible_user_weeks": 3671,
+      "followups_asked_per_participant": 0.0,
+      "followups_skipped_low_value": 0,
+      "cross_campus_share": {
+        "per_100": 23.6,
+        "count": 324,
+        "n": 1372,
+        "ci95": [
+          21.4,
+          25.9
+        ]
+      },
+      "plan_first_share": {
+        "per_100": 21.0,
+        "count": 288,
+        "n": 1372,
+        "ci95": [
+          18.9,
+          23.2
+        ]
+      },
+      "optimization_score_total": 670.91
+    },
+    "profile_only_ranking": {
+      "assigned_introductions": 1415,
+      "participant_weeks": 4711,
+      "view_rate": {
+        "per_100": 73.7,
+        "count": 2087,
+        "n": 2830,
+        "ci95": [
+          72.1,
+          75.3
+        ]
+      },
+      "both_viewed_rate": {
+        "per_100": 53.5,
+        "count": 757,
+        "n": 1415,
+        "ci95": [
+          50.9,
+          56.1
+        ]
+      },
+      "mutual_yes_per_100": {
+        "per_100": 24.0,
+        "count": 339,
+        "n": 1415,
+        "ci95": [
+          21.8,
+          26.3
+        ]
+      },
+      "mutual_yes_per_100_both_viewed": {
+        "per_100": 44.8,
+        "count": 339,
+        "n": 757,
+        "ci95": [
+          41.3,
+          48.3
+        ]
+      },
+      "accepted_plans_per_100": {
+        "per_100": 6.7,
+        "count": 95,
+        "n": 1415,
+        "ci95": [
+          5.5,
+          8.1
+        ]
+      },
+      "accepted_plans_incl_replan_per_100": {
+        "per_100": 8.6,
+        "count": 121,
+        "n": 1415,
+        "ci95": [
+          7.2,
+          10.1
+        ]
+      },
+      "interested_different_plan": 92,
+      "eligible_user_coverage": {
+        "per_100": 79.8,
+        "count": 2830,
+        "n": 3548,
+        "ci95": [
+          78.4,
+          81.1
+        ]
+      },
+      "users_with_mutual_yes_per_100_eligible": {
+        "per_100": 19.1,
+        "count": 678,
+        "n": 3548,
+        "ci95": [
+          17.8,
+          20.4
+        ]
+      },
+      "eligible_user_weeks": 3548,
+      "followups_asked_per_participant": 0.494,
+      "followups_skipped_low_value": 800,
+      "cross_campus_share": {
+        "per_100": 20.0,
+        "count": 283,
+        "n": 1415,
+        "ci95": [
+          18.0,
+          22.2
+        ]
+      },
+      "plan_first_share": {
+        "per_100": 15.8,
+        "count": 224,
+        "n": 1415,
+        "ci95": [
+          14.0,
+          17.8
+        ]
+      },
+      "optimization_score_total": 698.18
+    },
+    "greedy_allocation": {
+      "assigned_introductions": 1209,
+      "participant_weeks": 4711,
+      "view_rate": {
+        "per_100": 76.1,
+        "count": 1839,
+        "n": 2418,
+        "ci95": [
+          74.3,
+          77.7
+        ]
+      },
+      "both_viewed_rate": {
+        "per_100": 57.7,
+        "count": 697,
+        "n": 1209,
+        "ci95": [
+          54.8,
+          60.4
+        ]
+      },
+      "mutual_yes_per_100": {
+        "per_100": 27.8,
+        "count": 336,
+        "n": 1209,
+        "ci95": [
+          25.3,
+          30.4
+        ]
+      },
+      "mutual_yes_per_100_both_viewed": {
+        "per_100": 48.2,
+        "count": 336,
+        "n": 697,
+        "ci95": [
+          44.5,
+          51.9
+        ]
+      },
+      "accepted_plans_per_100": {
+        "per_100": 8.9,
+        "count": 108,
+        "n": 1209,
+        "ci95": [
+          7.5,
+          10.7
+        ]
+      },
+      "accepted_plans_incl_replan_per_100": {
+        "per_100": 10.3,
+        "count": 125,
+        "n": 1209,
+        "ci95": [
+          8.7,
+          12.2
+        ]
+      },
+      "interested_different_plan": 70,
+      "eligible_user_coverage": {
+        "per_100": 63.0,
+        "count": 2418,
+        "n": 3838,
+        "ci95": [
+          61.5,
+          64.5
+        ]
+      },
+      "users_with_mutual_yes_per_100_eligible": {
+        "per_100": 17.5,
+        "count": 672,
+        "n": 3838,
+        "ci95": [
+          16.3,
+          18.7
+        ]
+      },
+      "eligible_user_weeks": 3838,
+      "followups_asked_per_participant": 0.539,
+      "followups_skipped_low_value": 873,
+      "cross_campus_share": {
+        "per_100": 20.8,
+        "count": 251,
+        "n": 1209,
+        "ci95": [
+          18.6,
+          23.1
+        ]
+      },
+      "plan_first_share": {
+        "per_100": 24.2,
+        "count": 293,
+        "n": 1209,
+        "ci95": [
+          21.9,
+          26.7
+        ]
+      },
+      "optimization_score_total": 648.03
+    }
+  },
+  "comparisons": {
+    "fixed_vs_adaptive_questions": {
+      "arms": [
+        "fixed_followup",
+        "adaptive_planaware_global"
+      ],
+      "metrics": {
+        "mutual_yes_per_100": {
+          "fixed_followup": {
+            "per_100": 25.3,
+            "count": 346,
+            "n": 1370,
+            "ci95": [
+              23.0,
+              27.6
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 26.9,
+            "count": 369,
+            "n": 1370,
+            "ci95": [
+              24.7,
+              29.3
+            ]
+          }
+        },
+        "accepted_plans_per_100": {
+          "fixed_followup": {
+            "per_100": 7.7,
+            "count": 105,
+            "n": 1370,
+            "ci95": [
+              6.4,
+              9.2
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 8.4,
+            "count": 115,
+            "n": 1370,
+            "ci95": [
+              7.0,
+              10.0
+            ]
+          }
+        },
+        "accepted_plans_incl_replan_per_100": {
+          "fixed_followup": {
+            "per_100": 9.4,
+            "count": 129,
+            "n": 1370,
+            "ci95": [
+              8.0,
+              11.1
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 10.3,
+            "count": 141,
+            "n": 1370,
+            "ci95": [
+              8.8,
+              12.0
+            ]
+          }
+        },
+        "view_rate": {
+          "fixed_followup": {
+            "per_100": 74.7,
+            "count": 2048,
+            "n": 2740,
+            "ci95": [
+              73.1,
+              76.3
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 75.3,
+            "count": 2063,
+            "n": 2740,
+            "ci95": [
+              73.6,
+              76.9
+            ]
+          }
+        },
+        "eligible_user_coverage": {
+          "fixed_followup": {
+            "per_100": 74.6,
+            "count": 2740,
+            "n": 3674,
+            "ci95": [
+              73.1,
+              76.0
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 74.5,
+            "count": 2740,
+            "n": 3678,
+            "ci95": [
+              73.1,
+              75.9
+            ]
+          }
+        }
+      }
+    },
+    "checkin_only_vs_adaptive": {
+      "arms": [
+        "checkin_only",
+        "adaptive_planaware_global"
+      ],
+      "metrics": {
+        "mutual_yes_per_100": {
+          "checkin_only": {
+            "per_100": 26.7,
+            "count": 367,
+            "n": 1372,
+            "ci95": [
+              24.5,
+              29.2
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 26.9,
+            "count": 369,
+            "n": 1370,
+            "ci95": [
+              24.7,
+              29.3
+            ]
+          }
+        },
+        "accepted_plans_per_100": {
+          "checkin_only": {
+            "per_100": 7.2,
+            "count": 99,
+            "n": 1372,
+            "ci95": [
+              6.0,
+              8.7
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 8.4,
+            "count": 115,
+            "n": 1370,
+            "ci95": [
+              7.0,
+              10.0
+            ]
+          }
+        },
+        "accepted_plans_incl_replan_per_100": {
+          "checkin_only": {
+            "per_100": 9.8,
+            "count": 134,
+            "n": 1372,
+            "ci95": [
+              8.3,
+              11.5
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 10.3,
+            "count": 141,
+            "n": 1370,
+            "ci95": [
+              8.8,
+              12.0
+            ]
+          }
+        },
+        "view_rate": {
+          "checkin_only": {
+            "per_100": 75.7,
+            "count": 2078,
+            "n": 2744,
+            "ci95": [
+              74.1,
+              77.3
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 75.3,
+            "count": 2063,
+            "n": 2740,
+            "ci95": [
+              73.6,
+              76.9
+            ]
+          }
+        },
+        "eligible_user_coverage": {
+          "checkin_only": {
+            "per_100": 74.7,
+            "count": 2744,
+            "n": 3671,
+            "ci95": [
+              73.3,
+              76.1
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 74.5,
+            "count": 2740,
+            "n": 3678,
+            "ci95": [
+              73.1,
+              75.9
+            ]
+          }
+        }
+      }
+    },
+    "profile_only_vs_plan_aware": {
+      "arms": [
+        "profile_only_ranking",
+        "adaptive_planaware_global"
+      ],
+      "metrics": {
+        "mutual_yes_per_100": {
+          "profile_only_ranking": {
+            "per_100": 24.0,
+            "count": 339,
+            "n": 1415,
+            "ci95": [
+              21.8,
+              26.3
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 26.9,
+            "count": 369,
+            "n": 1370,
+            "ci95": [
+              24.7,
+              29.3
+            ]
+          }
+        },
+        "accepted_plans_per_100": {
+          "profile_only_ranking": {
+            "per_100": 6.7,
+            "count": 95,
+            "n": 1415,
+            "ci95": [
+              5.5,
+              8.1
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 8.4,
+            "count": 115,
+            "n": 1370,
+            "ci95": [
+              7.0,
+              10.0
+            ]
+          }
+        },
+        "accepted_plans_incl_replan_per_100": {
+          "profile_only_ranking": {
+            "per_100": 8.6,
+            "count": 121,
+            "n": 1415,
+            "ci95": [
+              7.2,
+              10.1
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 10.3,
+            "count": 141,
+            "n": 1370,
+            "ci95": [
+              8.8,
+              12.0
+            ]
+          }
+        },
+        "view_rate": {
+          "profile_only_ranking": {
+            "per_100": 73.7,
+            "count": 2087,
+            "n": 2830,
+            "ci95": [
+              72.1,
+              75.3
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 75.3,
+            "count": 2063,
+            "n": 2740,
+            "ci95": [
+              73.6,
+              76.9
+            ]
+          }
+        },
+        "eligible_user_coverage": {
+          "profile_only_ranking": {
+            "per_100": 79.8,
+            "count": 2830,
+            "n": 3548,
+            "ci95": [
+              78.4,
+              81.1
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 74.5,
+            "count": 2740,
+            "n": 3678,
+            "ci95": [
+              73.1,
+              75.9
+            ]
+          }
+        }
+      }
+    },
+    "greedy_vs_global_allocation": {
+      "arms": [
+        "greedy_allocation",
+        "adaptive_planaware_global"
+      ],
+      "metrics": {
+        "mutual_yes_per_100": {
+          "greedy_allocation": {
+            "per_100": 27.8,
+            "count": 336,
+            "n": 1209,
+            "ci95": [
+              25.3,
+              30.4
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 26.9,
+            "count": 369,
+            "n": 1370,
+            "ci95": [
+              24.7,
+              29.3
+            ]
+          }
+        },
+        "accepted_plans_per_100": {
+          "greedy_allocation": {
+            "per_100": 8.9,
+            "count": 108,
+            "n": 1209,
+            "ci95": [
+              7.5,
+              10.7
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 8.4,
+            "count": 115,
+            "n": 1370,
+            "ci95": [
+              7.0,
+              10.0
+            ]
+          }
+        },
+        "eligible_user_coverage": {
+          "greedy_allocation": {
+            "per_100": 63.0,
+            "count": 2418,
+            "n": 3838,
+            "ci95": [
+              61.5,
+              64.5
+            ]
+          },
+          "adaptive_planaware_global": {
+            "per_100": 74.5,
+            "count": 2740,
+            "n": 3678,
+            "ci95": [
+              73.1,
+              75.9
+            ]
+          }
+        }
+      }
+    }
+  },
+  "optimization_totals": {
+    "greedy_allocation": 648.03,
+    "adaptive_planaware_global": 679.86
+  },
+  "extraction": {
+    "label": "Simulated free-text check-ins (template-generated), scored against the text's intended fields",
+    "n_texts": 2754,
+    "field_accuracy": {
+      "activity": {
+        "per_100": 100.0,
+        "count": 2754,
+        "n": 2754,
+        "ci95": [
+          99.9,
+          100.0
+        ]
+      },
+      "availability": {
+        "per_100": 100.0,
+        "count": 2754,
+        "n": 2754,
+        "ci95": [
+          99.9,
+          100.0
+        ]
+      },
+      "budget": {
+        "per_100": 100.0,
+        "count": 2754,
+        "n": 2754,
+        "ci95": [
+          99.9,
+          100.0
+        ]
+      }
+    },
+    "ambiguous_left_unset": {
+      "per_100": 100.0,
+      "count": 409,
+      "n": 409,
+      "ci95": [
+        99.1,
+        100.0
+      ]
+    },
+    "examples": [
+      {
+        "text": "honestly happy hour!",
+        "proposed": {
+          "activity": [
+            "drinks"
+          ]
+        },
+        "correct": {
+          "activity": true,
+          "availability": true,
+          "budget": true
+        }
+      },
+      {
+        "text": "idk maybe happy hour lol",
+        "proposed": {
+          "activity": [
+            "drinks"
+          ]
+        },
+        "correct": {
+          "activity": true,
+          "availability": true,
+          "budget": true
+        }
+      },
+      {
+        "text": "honestly trivia night",
+        "proposed": {
+          "activity": [
+            "games"
+          ]
+        },
+        "correct": {
+          "activity": true,
+          "availability": true,
+          "budget": true
+        }
+      },
+      {
+        "text": "not coffee, idk maybe a beach walk",
+        "proposed": {
+          "activity": [
+            "outdoors"
+          ]
+        },
+        "correct": {
+          "activity": true,
+          "availability": true,
+          "budget": true
+        }
+      },
+      {
+        "text": "a museum, saturday night, nothing that costs money",
+        "proposed": {
+          "activity": [
+            "arts"
+          ],
+          "availability": {
+            "sat_eve": true
+          },
+          "budget": "free"
+        },
+        "correct": {
+          "activity": true,
+          "availability": true,
+          "budget": true
+        }
+      },
+      {
+        "text": "ooh a cocktail bar, sometime this weekend lol",
+        "proposed": {
+          "activity": [
+            "drinks"
+          ]
+        },
+        "correct": {
+          "activity": true,
+          "availability": true,
+          "budget": true
+        }
+      }
+    ],
+    "hand_labeled": {
+      "label": "Hand-written texts with hand labels (development set, n=30)",
+      "field_accuracy": {
+        "activity": {
+          "per_100": 100.0,
+          "count": 30,
+          "n": 30,
+          "ci95": [
+            88.6,
+            100.0
+          ]
+        },
+        "availability": {
+          "per_100": 100.0,
+          "count": 30,
+          "n": 30,
+          "ci95": [
+            88.6,
+            100.0
+          ]
+        },
+        "budget": {
+          "per_100": 100.0,
+          "count": 30,
+          "n": 30,
+          "ci95": [
+            88.6,
+            100.0
+          ]
+        }
+      },
+      "all_fields_correct": {
+        "per_100": 100.0,
+        "count": 30,
+        "n": 30,
+        "ci95": [
+          88.6,
+          100.0
+        ]
+      }
+    }
+  },
+  "matching_benchmark": {
+    "label": "Illustrative optimization scores (sum of edge weights), one slot per person",
+    "edges": [
+      {
+        "a": "A",
+        "b": "B",
+        "weight": 0.42
+      },
+      {
+        "a": "A",
+        "b": "C",
+        "weight": 0.39
+      },
+      {
+        "a": "B",
+        "b": "D",
+        "weight": 0.38
+      },
+      {
+        "a": "C",
+        "b": "D",
+        "weight": 0.05
+      }
+    ],
+    "greedy": {
+      "method": "greedy",
+      "pairs": [
+        {
+          "a": "A",
+          "b": "B",
+          "score": 0.42
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "score": 0.05
+        }
+      ],
+      "total": 0.47
+    },
+    "global_matching": {
+      "method": "global_matching",
+      "pairs": [
+        {
+          "a": "A",
+          "b": "C",
+          "score": 0.39
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "score": 0.38
+        }
+      ],
+      "total": 0.77
+    },
+    "integer_program": {
+      "method": "integer_program",
+      "pairs": [
+        {
+          "a": "A",
+          "b": "C",
+          "score": 0.39
+        },
+        {
+          "a": "B",
+          "b": "D",
+          "score": 0.38
+        }
+      ],
+      "total": 0.77
+    }
+  },
+  "runtime_seconds": 81.9
+}

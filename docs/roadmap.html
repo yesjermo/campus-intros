@@ -1,0 +1,367 @@
+<title>Campus Intros Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: a 16:9 deck scaled to fit the window; one idea per slide; below 760px wide the slides stack as a scrolling column. */
+  :root {
+    --bg: #efe8de; --slide: #fbf7f1; --card: #ffffff; --sunk: #f3ece2; --fg: #2a2420; --fg-2: #5f554d; --fg-3: #776c63;
+    --line: #e2d7c8; --accent: #b4492f; --accent-soft: #f6e4dc; --done: #4f6b55; --done-soft: #e3ece3;
+    --warn: #8a5a12; --warn-soft: #f7ecd6;
+    --display: "Young Serif", Georgia, serif; --body: "Figtree", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #131110; --slide: #1b1816; --card: #24201d; --sunk: #2c2724; --fg: #f2ebe3; --fg-2: #c9bdb1; --fg-3: #a99c90;
+    --line: #3a332e; --accent: #e07a5c; --accent-soft: #3a2620; --done: #9cbf9f; --done-soft: #263128;
+    --warn: #e2b05a; --warn-soft: #362b17; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #131110; --slide: #1b1816; --card: #24201d; --sunk: #2c2724; --fg: #f2ebe3; --fg-2: #c9bdb1; --fg-3: #a99c90;
+    --line: #3a332e; --accent: #e07a5c; --accent-soft: #3a2620; --done: #9cbf9f; --done-soft: #263128;
+    --warn: #e2b05a; --warn-soft: #362b17; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); overflow: hidden; }
+  ::selection { background: var(--accent-soft); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* deck */
+  .viewport { position: fixed; inset: 0; overflow: hidden; }
+  .deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center;
+    transform: translate(-50%, -50%); }
+  .slide { position: absolute; inset: 0; background: var(--slide); border-radius: 18px; padding: 64px 80px;
+    box-shadow: 0 2px 4px rgba(40,25,10,.08), 0 30px 60px -30px rgba(40,25,10,.35);
+    display: flex; flex-direction: column; gap: 28px; opacity: 0; visibility: hidden;
+    transition: opacity 0s linear .28s, visibility 0s linear .28s; }
+  /* the incoming slide fades in on top; the outgoing one stays until it has, so there is no blank frame */
+  .slide.on { opacity: 1; visibility: visible; z-index: 1; transition: opacity .28s ease; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: 72px; }
+  h2 { font-size: 46px; }
+  h3 { font-size: 24px; }
+  p { margin: 0; text-wrap: pretty; }
+  .kicker-free { font-size: 22px; color: var(--fg-2); max-width: 34em; }
+  .big { font-size: 22px; color: var(--fg-2); max-width: 40em; }
+
+  /* title slide */
+  .title-slide { justify-content: center; gap: 26px; }
+  .title-slide .stamp { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; color: var(--warn); background: var(--warn-soft);
+    padding: 8px 14px; border-radius: 999px; align-self: flex-start; }
+  .title-slide .stages-mini { display: flex; gap: 10px; margin-top: 10px; }
+  .stages-mini span { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center;
+    font-family: var(--display); font-size: 18px; color: var(--fg-3); }
+  .stages-mini span.cur { border-color: var(--accent); color: var(--accent); }
+
+  /* questions */
+  .qgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .q { background: var(--card); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .q b { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.2; }
+  .q span { color: var(--fg-2); font-size: 18px; }
+  .rule { font-size: 19px; background: var(--sunk); border-radius: 12px; padding: 16px 20px; color: var(--fg); }
+
+  /* overview track */
+  .track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 8px; }
+  .track::before { content: ""; position: absolute; left: 22px; right: 22px; top: 22px; height: 2px; background: var(--line); }
+  .stop { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .dot { width: 46px; height: 46px; border-radius: 50%; background: var(--slide); border: 2px solid var(--line); display: grid; place-items: center;
+    font-family: var(--display); font-size: 20px; color: var(--fg-3); z-index: 1; }
+  .stop.cur .dot { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .stop b { font-size: 19px; font-weight: 600; line-height: 1.3; }
+  .stop .d { font-size: 15px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+  .stop .x { font-size: 15px; color: var(--fg-2); }
+
+  /* stage slides */
+  .stage-head { display: flex; align-items: center; gap: 18px; }
+  .stage-head .num { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent);
+    display: grid; place-items: center; font-family: var(--display); font-size: 30px; flex: none; }
+  .stage-head .num.later { border-color: var(--line); color: var(--fg-3); }
+  .pill { font-size: 14px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+  .pill.partial { background: var(--done-soft); color: var(--done); }
+  .pill.next { background: var(--accent-soft); color: var(--accent); }
+  .pill.later { background: var(--sunk); color: var(--fg-3); }
+  .proves { font-size: 22px; color: var(--fg-2); }
+  .cols { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; flex: 1; min-height: 0; }
+  .work { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; align-content: start; font-size: 19px; }
+  .work li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  .work li::before { content: ""; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; border: 2px solid var(--fg-3); }
+  .work li.done::before { background: var(--done); border-color: var(--done); }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .exit { background: var(--card); border-radius: 14px; padding: 22px; font-size: 19px; }
+  .exit .lbl, .aud .lbl { display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 8px; }
+  .aud { background: var(--sunk); border-radius: 14px; padding: 18px 22px; font-size: 17px; display: flex; flex-direction: column; gap: 4px; }
+  .tag { display: inline-block; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 6px; margin-right: 6px; }
+  .tag.emp { background: var(--done-soft); color: var(--done); }
+  .tag.inv { background: var(--accent-soft); color: var(--accent); }
+
+  /* metrics */
+  table { width: 100%; border-collapse: collapse; font-size: 18px; background: var(--card); border-radius: 14px; overflow: hidden; }
+  th { text-align: left; font-weight: 600; color: var(--fg-2); padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  td { padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+
+  /* risks */
+  .risks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .risk { background: var(--card); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .risk b { font-family: var(--display); font-weight: 400; font-size: 24px; }
+  .risk span { color: var(--fg-2); font-size: 18px; }
+
+  /* close */
+  .next { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 21px; counter-reset: n; }
+  .next li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: baseline; counter-increment: n; }
+  .next li::before { content: counter(n); font-family: var(--display); color: var(--accent); font-size: 24px; }
+  .aside { margin-top: auto; background: var(--sunk); border-radius: 12px; padding: 16px 20px; font-size: 17px; color: var(--fg-2); }
+
+  /* controls */
+  .controls { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: flex; gap: 8px; z-index: 5; }
+  .controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg);
+    cursor: pointer; display: grid; place-items: center; }
+  .controls button:hover { border-color: var(--fg-3); }
+  .controls svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .progress { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 5; }
+  .progress i { display: block; height: 100%; background: var(--accent); transition: width .35s ease; }
+  @media (prefers-reduced-motion: reduce) { .slide, .progress i { transition: none; } }
+
+  /* narrow screens: a scrolling column of slides */
+  @media (max-width: 760px) {
+    body { overflow: auto; }
+    .viewport { position: static; display: block; overflow: visible; padding-block: 16px 40px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .deck { position: static; width: auto; height: auto; transform: none !important; display: grid; gap: 16px; }
+    .slide { position: relative; inset: auto; opacity: 1; visibility: visible; padding: 28px 22px 52px; gap: 18px; }
+    .foot { left: 22px; right: 22px; bottom: 16px; }
+    h1 { font-size: 40px; } h2 { font-size: 30px; } h3 { font-size: 20px; }
+    .kicker-free, .big, .proves { font-size: 17px; }
+    .qgrid, .risks, .cols { grid-template-columns: 1fr; }
+    .track { grid-template-columns: 1fr; }
+    .track::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; }
+    .stop { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; }
+    .stop > :not(.dot) { grid-column: 2; }
+    .stop .dot { grid-row: span 3; }
+    .work, .exit, .next { font-size: 16px; }
+    .scroll { overflow-x: auto; }
+    table { font-size: 15px; min-width: 520px; }
+    .controls, .progress { display: none; }
+  }
+</style>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="viewport">
+  <main class="deck" id="deck" aria-live="polite">
+
+    <section class="slide title-slide" id="s1" aria-label="Slide 1: Title">
+      <span class="stamp">Plan only. The algorithm demo is a separate walkthrough.</span>
+      <h1>Campus Intros roadmap</h1>
+      <p class="kicker-free">From a working prototype to evidence with real students, in five stages. Each one ends with a test that must pass before the next begins.</p>
+      <div class="stages-mini" aria-hidden="true"><span class="cur">0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <div class="foot"><span>Campus Intros</span><span>1 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s2" aria-label="Slide 2: What this plan has to prove">
+      <h2>What this plan has to prove</h2>
+      <div class="qgrid">
+        <div class="q"><b>Will students use it?</b><span>Sign-ups, weekly check-ins, and who is still here at week 4.</span></div>
+        <div class="q"><b>Does the engine help?</b><span>More mutual yeses and more plans that actually happen than a simpler approach.</span></div>
+        <div class="q"><b>Can it grow?</b><span>A second campus, or the same engine on a campus feed, holding the same results.</span></div>
+      </div>
+      <p class="rule"><b>Ground rule:</b> no calendar dates, only durations for one person working part-time. Nothing counts as done until its exit test passes.</p>
+      <div class="foot"><span>Campus Intros</span><span>2 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s3" aria-label="Slide 3: Five stages at a glance">
+      <h2>Five stages at a glance</h2>
+      <div class="track">
+        <div class="stop cur"><div class="dot">0</div><b>Make it showable</b><span class="d">1–2 weeks</span><span class="x">In progress</span></div>
+        <div class="stop"><div class="dot">1</div><b>Make it safe for real students</b><span class="d">2–4 weeks</span><span class="x">Next</span></div>
+        <div class="stop"><div class="dot">2</div><b>Pilot at one campus</b><span class="d">4–6 weeks</span><span class="x">The real test</span></div>
+        <div class="stop"><div class="dot">3</div><b>Learn from real behaviour</b><span class="d">3–4 weeks</span><span class="x">After the pilot</span></div>
+        <div class="stop"><div class="dot">4</div><b>Grow, or reuse the engine</b><span class="d">Open-ended</span><span class="x">Only if Stage 2 works</span></div>
+      </div>
+      <p class="big">Stages 0 and 1 are about trust: can people see it, and is it safe. Stages 2 and 3 are about evidence. Stage 4 is a decision, made from that evidence.</p>
+      <div class="foot"><span>Campus Intros</span><span>3 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s4" aria-label="Slide 4: Stage 0">
+      <div class="stage-head"><span class="num">0</span><div><h2>Make it showable</h2></div><span class="pill partial">In progress</span></div>
+      <p class="proves">Proves you can ship and explain a complete system.</p>
+      <div class="cols">
+        <ul class="work">
+          <li class="done">Prototype, evaluation dashboard and Learning Lab built and checked</li>
+          <li>Commit the code to a repository and check it holds nothing personal</li>
+          <li>Deploy it so anyone can open a link, seeded only with fictional data</li>
+          <li>Record a 5-minute walkthrough</li>
+          <li>Write a one-page case study: problem, approach, one chart, limits</li>
+        </ul>
+        <div class="side">
+          <div class="exit"><span class="lbl">Exit test</span>Someone who has never seen it opens the link and can explain what it does within 5 minutes.</div>
+          <div class="aud"><span class="lbl">Matters to</span><span><span class="tag emp">Employers</span></span><span>About 1–2 weeks</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>4 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s5" aria-label="Slide 5: Stage 1">
+      <div class="stage-head"><span class="num">1</span><div><h2>Make it safe for real students</h2></div><span class="pill next">Next</span></div>
+      <p class="proves">Proves safety and privacy are requirements, not extras.</p>
+      <div class="cols">
+        <ul class="work">
+          <li>Sign-in with a verified student email, plus an 18+ confirmation</li>
+          <li>Report and block that reach a real person, with a response-time target</li>
+          <li>Basic moderation for names, photos and free text</li>
+          <li>A plain-language privacy notice; keep "see, correct, reset what we learned"</li>
+          <li>Remove demo shortcuts</li>
+          <li>Ask the school whether the pilot counts as research with people, and get approval if so</li>
+        </ul>
+        <div class="side">
+          <div class="exit"><span class="lbl">Exit test</span>A written safety checklist, reviewed and signed off by someone other than the builder.</div>
+          <div class="aud"><span class="lbl">Matters to</span><span><span class="tag emp">Employers</span><span class="tag inv">Investors</span></span><span>About 2–4 weeks</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>5 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s6" aria-label="Slide 6: Stage 2">
+      <div class="stage-head"><span class="num later">2</span><div><h2>Pilot at one campus</h2></div><span class="pill later">Later</span></div>
+      <p class="proves">Proves, or disproves, that students use it and that the engine helps them.</p>
+      <div class="cols">
+        <ul class="work">
+          <li>50–150 students who opt in, at one campus</li>
+          <li>Write the analysis plan down before launch, so results can't be cherry-picked</li>
+          <li>Split students at random between adaptive and fixed follow-up questions</li>
+          <li>Weekly check-ins and introductions for 4–6 weeks</li>
+          <li>Compare real results with the simulator's predictions and fix the simulator where it was wrong</li>
+        </ul>
+        <div class="side">
+          <div class="exit"><span class="lbl">Exit test</span>Real numbers for every pilot metric, with sample sizes and intervals, reported whether they look good or not.</div>
+          <div class="aud"><span class="lbl">Matters to</span><span><span class="tag emp">Employers</span><span class="tag inv">Investors</span></span><span>About 4–6 weeks</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>6 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s7" aria-label="Slide 7: Stage 3">
+      <div class="stage-head"><span class="num later">3</span><div><h2>Learn from real behaviour</h2></div><span class="pill later">Later</span></div>
+      <p class="proves">Proves the learning works on real data, not only on data built to test it.</p>
+      <div class="cols">
+        <ul class="work">
+          <li>Retrain the prediction models and taste profiles on pilot data</li>
+          <li>Check whether learned habits mean fewer questions without fewer accepted plans</li>
+          <li>Tune "Something different": the interest floor, and how often it appears</li>
+          <li>Keep a held-out week for every comparison</li>
+        </ul>
+        <div class="side">
+          <div class="exit"><span class="lbl">Exit test</span>Learned models beat the hand-set rules on held-out real data, or a clear written explanation of why not.</div>
+          <div class="aud"><span class="lbl">Matters to</span><span><span class="tag emp">Employers</span></span><span>About 3–4 weeks after the pilot</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>7 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s8" aria-label="Slide 8: Stage 4">
+      <div class="stage-head"><span class="num later">4</span><div><h2>Grow, or reuse the engine</h2></div><span class="pill later">Only if Stage 2 works</span></div>
+      <p class="proves">Proves the idea spreads beyond one campus, or beyond dating.</p>
+      <div class="cols">
+        <ul class="work">
+          <li><span><b>Dating path:</b> a second campus, focused on enough students per campus for matches to exist</span></li>
+          <li><span><b>Feed path:</b> the same question selection and models on a campus feed, with fully separate data</span></li>
+          <li>Pick the path from pilot evidence, not preference</li>
+        </ul>
+        <div class="side">
+          <div class="exit"><span class="lbl">Exit test</span>Week-4 retention at the second campus, or in the feed, comes close to the first pilot's.</div>
+          <div class="aud"><span class="lbl">Matters to</span><span><span class="tag inv">Investors</span></span><span>Open-ended</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>8 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s9" aria-label="Slide 9: What the pilot measures">
+      <h2>What the pilot measures</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Metric</th><th>Definition</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td>Mutual yes rate</td><td>Both say yes within 72 hours, per 100 introductions</td><td>The core outcome</td></tr>
+            <tr><td>Plans accepted</td><td>Both accept a suggested plan, per 100 introductions</td><td>Introductions turning into meetups</td></tr>
+            <tr><td>View rate</td><td>Introductions opened within 72 hours</td><td>Whether students pay attention</td></tr>
+            <tr><td>Questions per check-in</td><td>Follow-ups asked, out of a budget of 1</td><td>Respect for students' time</td></tr>
+            <tr><td>Week-4 retention</td><td>Week-1 students still checking in at week 4</td><td>The first thing investors ask</td></tr>
+            <tr><td>Safety reports</td><td>Reports per 100 introductions, and time to resolve</td><td>Must stay low before any growth</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>9 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s10" aria-label="Slide 10: Biggest risks">
+      <h2>Biggest risks</h2>
+      <div class="risks">
+        <div class="risk"><b>Too few students on a campus</b><span>Matching fails without enough people. Pick one campus, recruit through clubs, and set a minimum sign-up number before launch.</span></div>
+        <div class="risk"><b>The simulation flatters the engine</b><span>The simulated students were built by the same person as the engine. The pilot is the real test, and presentations should say so.</span></div>
+        <div class="risk"><b>Safety incidents</b><span>One bad incident ends a dating product. Stage 1 exists for this, and isn't skipped to launch faster.</span></div>
+        <div class="risk"><b>Novelty fades</b><span>Campus dating apps often lose students after the first few weeks. Week-4 retention is the honest check.</span></div>
+      </div>
+      <div class="foot"><span>Campus Intros</span><span>10 / 11</span></div>
+    </section>
+
+    <section class="slide" id="s11" aria-label="Slide 11: Next steps">
+      <h2>Next steps</h2>
+      <ol class="next">
+        <li>Commit the code and check it for anything personal</li>
+        <li>Deploy a public link with fictional data only</li>
+        <li>Record the 5-minute walkthrough and write the one-page case study</li>
+        <li>Start the Stage 1 safety checklist and ask the school about approval</li>
+      </ol>
+      <p class="aside">How the algorithm works and what the simulation shows is a separate walkthrough: the Learning Lab and the evaluation dashboard in the prototype.</p>
+      <div class="foot"><span>Campus Intros</span><span>11 / 11</span></div>
+    </section>
+
+  </main>
+</div>
+<nav class="controls" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
+<script>
+(function () {
+  const slides = [...document.querySelectorAll(".slide")];
+  const deck = document.getElementById("deck");
+  const bar = document.getElementById("bar");
+  let i = 0;
+  const narrow = () => window.matchMedia("(max-width: 760px)").matches;
+  function fromHash() {
+    const m = /^#s(\d+)$/.exec(location.hash);
+    return m ? Math.min(slides.length, Math.max(1, +m[1])) - 1 : 0;
+  }
+  function go(n, push) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", narrow() ? "false" : String(k !== i)); });
+    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    if (push && location.hash !== "#s" + (i + 1)) history.replaceState(null, "", "#s" + (i + 1));
+  }
+  function fit() {
+    if (narrow()) { deck.style.transform = ""; return; }
+    const s = Math.min(innerWidth / 1360, innerHeight / 790);
+    deck.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  document.getElementById("prev").onclick = () => go(i - 1, true);
+  document.getElementById("next").onclick = () => go(i + 1, true);
+  document.addEventListener("keydown", e => {
+    if (narrow()) return;
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(i + 1, true); }
+    if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(i - 1, true); }
+    if (e.key === "Home") go(0, true);
+    if (e.key === "End") go(slides.length - 1, true);
+  });
+  deck.addEventListener("click", e => {
+    if (narrow() || e.target.closest("a, button")) return;
+    const r = deck.getBoundingClientRect();
+    go(e.clientX < r.left + r.width / 3 ? i - 1 : i + 1, true);
+  });
+  window.addEventListener("hashchange", () => go(fromHash(), false));
+  window.addEventListener("resize", () => { fit(); go(i, false); });
+  fit(); go(fromHash(), false);
+})();
+</script>

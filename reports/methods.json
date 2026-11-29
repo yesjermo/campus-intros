@@ -1,0 +1,171 @@
+{
+ "label": "SIMULATED: fictional students. The comparison shows which method wins under the simulator's assumptions; a pilot decides for real students.",
+ "prediction": {
+  "mutual interest": {
+   "train_n": 1674,
+   "test_n": 345,
+   "results": {
+    "rules (hand-set)": {
+     "n": 345,
+     "positives": 184,
+     "base_rate": 0.5333,
+     "auc": 0.6782,
+     "log_loss": 0.688,
+     "brier": 0.243,
+     "mean_prediction": 0.6584,
+     "ece": 0.1276,
+     "fit_seconds": 0.0,
+     "predict_ms_per_row": 0.0011
+    },
+    "logistic regression": {
+     "n": 345,
+     "positives": 184,
+     "base_rate": 0.5333,
+     "auc": 0.6762,
+     "log_loss": 0.6468,
+     "brier": 0.2265,
+     "mean_prediction": 0.5231,
+     "ece": 0.0406,
+     "fit_seconds": 0.107,
+     "predict_ms_per_row": 0.0016
+    },
+    "gradient boosting": {
+     "n": 345,
+     "positives": 184,
+     "base_rate": 0.5333,
+     "auc": 0.6272,
+     "log_loss": 0.6974,
+     "brier": 0.2473,
+     "mean_prediction": 0.5063,
+     "ece": 0.0921,
+     "fit_seconds": 0.545,
+     "predict_ms_per_row": 4.2964
+    },
+    "neural network": {
+     "n": 345,
+     "positives": 184,
+     "base_rate": 0.5333,
+     "auc": 0.6645,
+     "log_loss": 0.6566,
+     "brier": 0.2309,
+     "mean_prediction": 0.5133,
+     "ece": 0.059,
+     "fit_seconds": 0.078,
+     "predict_ms_per_row": 0.1142
+    }
+   }
+  },
+  "plan acceptance": {
+   "train_n": 590,
+   "test_n": 147,
+   "results": {
+    "rules (hand-set)": {
+     "n": 147,
+     "positives": 90,
+     "base_rate": 0.6122,
+     "auc": 0.6892,
+     "log_loss": 0.9991,
+     "brier": 0.3197,
+     "mean_prediction": 0.9193,
+     "ece": 0.3071,
+     "fit_seconds": 0.0,
+     "predict_ms_per_row": 0.001
+    },
+    "logistic regression": {
+     "n": 147,
+     "positives": 90,
+     "base_rate": 0.6122,
+     "auc": 0.712,
+     "log_loss": 0.6101,
+     "brier": 0.2107,
+     "mean_prediction": 0.6331,
+     "ece": 0.0437,
+     "fit_seconds": 0.003,
+     "predict_ms_per_row": 0.0014
+    },
+    "gradient boosting": {
+     "n": 147,
+     "positives": 90,
+     "base_rate": 0.6122,
+     "auc": 0.6387,
+     "log_loss": 0.7508,
+     "brier": 0.2455,
+     "mean_prediction": 0.6549,
+     "ece": 0.1658,
+     "fit_seconds": 0.378,
+     "predict_ms_per_row": 4.02
+    },
+    "neural network": {
+     "n": 147,
+     "positives": 90,
+     "base_rate": 0.6122,
+     "auc": 0.6878,
+     "log_loss": 0.6215,
+     "brier": 0.2165,
+     "mean_prediction": 0.5978,
+     "ece": 0.062,
+     "fit_seconds": 0.023,
+     "predict_ms_per_row": 0.1176
+    }
+   }
+  }
+ },
+ "allocation": {
+  "greedy": {
+   "batches": 4,
+   "edges_per_batch": 2271,
+   "introductions_per_batch": 158.0,
+   "true_expected_mutual_per_batch": 89.21,
+   "predicted_total_per_batch": 95.5,
+   "coverage_pct": 80.7,
+   "blocking_pairs_per_batch": 0.0,
+   "ms_per_batch": 1.4
+  },
+  "global": {
+   "batches": 4,
+   "edges_per_batch": 2271,
+   "introductions_per_batch": 175.8,
+   "true_expected_mutual_per_batch": 95.75,
+   "predicted_total_per_batch": 102.0,
+   "coverage_pct": 89.7,
+   "blocking_pairs_per_batch": 67.0,
+   "ms_per_batch": 346.9
+  }
+ },
+ "recommendations": [
+  {
+   "outcome": "Accuracy: mutual interest",
+   "choice": "logistic regression",
+   "why": "lowest log loss (0.6468, AUC 0.6762), calibration error 0.0406"
+  },
+  {
+   "outcome": "Accuracy: plan acceptance",
+   "choice": "logistic regression",
+   "why": "lowest log loss (0.6101, AUC 0.712), calibration error 0.0437"
+  },
+  {
+   "outcome": "Matchmaking: who meets whom",
+   "choice": "global maximum-weight matching",
+   "why": "95.75 vs 89.21 TRUE expected mutual matches per batch, coverage 89.7% vs 80.7%, 346.9 ms per batch. Greedy is stable (0.0 blocking pairs vs 67.0)."
+  },
+  {
+   "outcome": "Unique features: variety without losing matches",
+   "choice": "Thompson sampling above a 25% interest floor, used only when the weekly policy chooses it",
+   "why": "always-on novel picks got 25.1 mutual/100 vs 24.6 for the safe pick, so novelty needs a policy deciding when"
+  },
+  {
+   "outcome": "Sequential decisions: weekly policy",
+   "choice": "fixed rule: never ask a follow-up, give a next-best 2nd intro (no RL)",
+   "why": "the fixed rule scored 1.054, above every learned policy (best: neural fitted Q (DQN-style) at 0.953) and current rules (0.883). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost."
+  }
+ ],
+ "deployed": {
+  "mutual interest": "logistic regression",
+  "plan acceptance": "logistic regression"
+ },
+ "policy_deployed": {
+  "name": "fixed: never ask, next-best 2nd",
+  "family": "fixed rule (no learning)",
+  "rule": "highest mean return among learned policies and the fixed rule, counting only those that beat current rules on every unseen population"
+ }
+}

@@ -1,0 +1,887 @@
+{
+ "label": "SIMULATED: a per-student weekly MDP on fictional students. Fatigue and churn are simulator assumptions. Shows the method works as designed, not that it helps real students.",
+ "design": {
+  "actions": [
+   "no 2nd intro",
+   "next-best 2nd intro",
+   "something different",
+   "ask + no 2nd intro",
+   "ask + next-best 2nd intro",
+   "ask + something different"
+  ],
+  "state": [
+   "schedule evidence",
+   "taste signals",
+   "weeks since a mutual yes",
+   "pass streak",
+   "questions in the last 3 weeks"
+  ],
+  "reward": "+1 per date that happened, +0.3 per mutual yes, -0.05 per question; time in the app is not rewarded",
+  "dynamics": "questions lower next week's check-in chance; churn grows with pass streaks and extra questions",
+  "gamma": 0.9,
+  "weeks": 12,
+  "students_per_population": 276,
+  "logging": "uniformly random actions over 6 simulated populations (11335 transitions)",
+  "evaluation": "3 unseen simulated populations x 12 weeks, the same ones for every policy",
+  "current_rules": "ask only when one-step expected value of information clears its threshold"
+ },
+ "tabular": {
+  "states_visited": 138,
+  "table": [
+   {
+    "state": "schedule unknown \u00b7 little taste data \u00b7 no mutual for 3+ weeks \u00b7 no pass streak \u00b7 no recent questions",
+    "visits": 1995,
+    "best": "something different",
+    "q": {
+     "no 2nd intro": 1.538,
+     "next-best 2nd intro": 1.59,
+     "something different": 1.632,
+     "ask + no 2nd intro": 1.361,
+     "ask + next-best 2nd intro": 1.376,
+     "ask + something different": 1.355
+    }
+   },
+   {
+    "state": "schedule unknown \u00b7 some taste data \u00b7 no mutual for 3+ weeks \u00b7 1 week of passes \u00b7 no recent questions",
+    "visits": 524,
+    "best": "next-best 2nd intro",
+    "q": {
+     "no 2nd intro": 1.456,
+     "next-best 2nd intro": 1.532,
+     "something different": 1.484,
+     "ask + no 2nd intro": 1.327,
+     "ask + next-best 2nd intro": 1.38,
+     "ask + something different": 1.407
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 no mutual for 3+ weeks \u00b7 2+ weeks of passes \u00b7 1 recent question",
+    "visits": 401,
+    "best": "next-best 2nd intro",
+    "q": {
+     "no 2nd intro": 0.704,
+     "next-best 2nd intro": 0.842,
+     "something different": 0.695,
+     "ask + no 2nd intro": 0.742,
+     "ask + next-best 2nd intro": 0.743,
+     "ask + something different": 0.757
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 mutual last week \u00b7 no pass streak \u00b7 1 recent question",
+    "visits": 380,
+    "best": "next-best 2nd intro",
+    "q": {
+     "no 2nd intro": 1.076,
+     "next-best 2nd intro": 1.203,
+     "something different": 1.112,
+     "ask + no 2nd intro": 1.115,
+     "ask + next-best 2nd intro": 1.189,
+     "ask + something different": 1.072
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 no mutual for 3+ weeks \u00b7 2+ weeks of passes \u00b7 no recent questions",
+    "visits": 344,
+    "best": "ask + next-best 2nd intro",
+    "q": {
+     "no 2nd intro": 0.614,
+     "next-best 2nd intro": 0.597,
+     "something different": 0.666,
+     "ask + no 2nd intro": 0.619,
+     "ask + next-best 2nd intro": 0.699,
+     "ask + something different": 0.633
+    }
+   },
+   {
+    "state": "schedule unknown \u00b7 some taste data \u00b7 no mutual for 3+ weeks \u00b7 1 week of passes \u00b7 1 recent question",
+    "visits": 328,
+    "best": "next-best 2nd intro",
+    "q": {
+     "no 2nd intro": 1.354,
+     "next-best 2nd intro": 1.573,
+     "something different": 1.526,
+     "ask + no 2nd intro": 1.024,
+     "ask + next-best 2nd intro": 1.177,
+     "ask + something different": 1.039
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 mutual last week \u00b7 no pass streak \u00b7 2+ recent questions",
+    "visits": 318,
+    "best": "something different",
+    "q": {
+     "no 2nd intro": 1.107,
+     "next-best 2nd intro": 1.018,
+     "something different": 1.162,
+     "ask + no 2nd intro": 1.071,
+     "ask + next-best 2nd intro": 1.124,
+     "ask + something different": 1.134
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 mutual 1\u20132 weeks ago \u00b7 1 week of passes \u00b7 1 recent question",
+    "visits": 280,
+    "best": "something different",
+    "q": {
+     "no 2nd intro": 0.91,
+     "next-best 2nd intro": 0.97,
+     "something different": 1.122,
+     "ask + no 2nd intro": 0.877,
+     "ask + next-best 2nd intro": 0.992,
+     "ask + something different": 1.042
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 no mutual for 3+ weeks \u00b7 2+ weeks of passes \u00b7 2+ recent questions",
+    "visits": 276,
+    "best": "no 2nd intro",
+    "q": {
+     "no 2nd intro": 0.92,
+     "next-best 2nd intro": 0.823,
+     "something different": 0.801,
+     "ask + no 2nd intro": 0.709,
+     "ask + next-best 2nd intro": 0.705,
+     "ask + something different": 0.726
+    }
+   },
+   {
+    "state": "schedule unknown \u00b7 some taste data \u00b7 mutual last week \u00b7 no pass streak \u00b7 no recent questions",
+    "visits": 264,
+    "best": "something different",
+    "q": {
+     "no 2nd intro": 1.562,
+     "next-best 2nd intro": 1.484,
+     "something different": 1.782,
+     "ask + no 2nd intro": 1.404,
+     "ask + next-best 2nd intro": 1.636,
+     "ask + something different": 1.437
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 little taste data \u00b7 no mutual for 3+ weeks \u00b7 no pass streak \u00b7 no recent questions",
+    "visits": 263,
+    "best": "ask + something different",
+    "q": {
+     "no 2nd intro": 0.173,
+     "next-best 2nd intro": 0.177,
+     "something different": 0.171,
+     "ask + no 2nd intro": 0.178,
+     "ask + next-best 2nd intro": 0.176,
+     "ask + something different": 0.196
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 lots of taste data \u00b7 mutual 1\u20132 weeks ago \u00b7 1 week of passes \u00b7 2+ recent questions",
+    "visits": 241,
+    "best": "something different",
+    "q": {
+     "no 2nd intro": 1.064,
+     "next-best 2nd intro": 1.027,
+     "something different": 1.186,
+     "ask + no 2nd intro": 0.959,
+     "ask + next-best 2nd intro": 1.081,
+     "ask + something different": 1.126
+    }
+   },
+   {
+    "state": "schedule partly known \u00b7 some taste data \u00b7 no mutual for 3+ weeks \u00b7 no pass streak \u00b7 no recent questions",
+    "visits": 229,
+    "best": "next-best 2nd intro",
+    "q": {
+     "no 2nd intro": 0.38,
+     "next-best 2nd intro": 0.421,
+     "something different": 0.379,
+     "ask + no 2nd intro": 0.397,
+     "ask + next-best 2nd intro": 0.408,
+     "ask + something different": 0.389
+    }
+   },
+   {
+    "state": "schedule unknown \u00b7 some taste data \u00b7 mutual last week \u00b7 no pass streak \u00b7 1 recent question",
+    "visits": 217,
+    "best": "ask + something different",
+    "q": {
+     "no 2nd intro": 1.443,
+     "next-best 2nd intro": 1.468,
+     "something different": 1.489,
+     "ask + no 2nd intro": 1.429,
+     "ask + next-best 2nd intro": 1.509,
+     "ask + something different": 1.61
+    }
+   }
+  ]
+ },
+ "families": {
+  "tabular Q-learning": "value-based",
+  "neural fitted Q (DQN-style)": "value-based (deep)",
+  "off-policy REINFORCE": "policy-based",
+  "advantage-weighted actor-critic": "actor-critic",
+  "pessimistic model-based planning": "model-based"
+ },
+ "data_efficiency": {
+  "population": 101,
+  "returns": {
+   "tabular Q-learning": {
+    "25%": 0.745,
+    "50%": 0.826,
+    "100%": 0.821
+   },
+   "neural fitted Q (DQN-style)": {
+    "25%": 0.923,
+    "50%": 0.937,
+    "100%": 0.898
+   },
+   "off-policy REINFORCE": {
+    "25%": 0.802,
+    "50%": 0.802,
+    "100%": 0.802
+   },
+   "advantage-weighted actor-critic": {
+    "25%": 0.751,
+    "50%": 0.833,
+    "100%": 0.853
+   },
+   "pessimistic model-based planning": {
+    "25%": 0.685,
+    "50%": 0.785,
+    "100%": 0.827
+   }
+  },
+  "baseline_current_rules": 0.847
+ },
+ "fitted_q": {
+  "iterations": [
+   {
+    "iter": 1,
+    "mean_target": 0.1092,
+    "fit_r2": 0.036
+   },
+   {
+    "iter": 2,
+    "mean_target": 0.2214,
+    "fit_r2": 0.086
+   },
+   {
+    "iter": 3,
+    "mean_target": 0.3414,
+    "fit_r2": 0.122
+   },
+   {
+    "iter": 4,
+    "mean_target": 0.404,
+    "fit_r2": 0.139
+   },
+   {
+    "iter": 5,
+    "mean_target": 0.4792,
+    "fit_r2": 0.185
+   },
+   {
+    "iter": 6,
+    "mean_target": 0.5263,
+    "fit_r2": 0.188
+   },
+   {
+    "iter": 7,
+    "mean_target": 0.5969,
+    "fit_r2": 0.204
+   },
+   {
+    "iter": 8,
+    "mean_target": 0.6392,
+    "fit_r2": 0.217
+   },
+   {
+    "iter": 9,
+    "mean_target": 0.6761,
+    "fit_r2": 0.23
+   },
+   {
+    "iter": 10,
+    "mean_target": 0.6977,
+    "fit_r2": 0.233
+   },
+   {
+    "iter": 11,
+    "mean_target": 0.715,
+    "fit_r2": 0.221
+   },
+   {
+    "iter": 12,
+    "mean_target": 0.7186,
+    "fit_r2": 0.211
+   }
+  ],
+  "hidden_layers": [
+   32,
+   32
+  ]
+ },
+ "off_policy_estimates": {
+  "random (the logging policy)": {
+   "estimate": 0.7034,
+   "trajectories": 1656,
+   "effective_sample_size": 1656.0
+  },
+  "fixed: never ask, next-best 2nd": {
+   "estimate": 0.4946,
+   "trajectories": 1656,
+   "effective_sample_size": 1.9
+  },
+  "tabular Q-learning": {
+   "estimate": 0.7287,
+   "trajectories": 1656,
+   "effective_sample_size": 7.0
+  },
+  "neural fitted Q (DQN-style)": {
+   "estimate": 0.5277,
+   "trajectories": 1656,
+   "effective_sample_size": 1.9
+  },
+  "off-policy REINFORCE": {
+   "estimate": 0.4867,
+   "trajectories": 1656,
+   "effective_sample_size": 2.2
+  },
+  "advantage-weighted actor-critic": {
+   "estimate": 0.4514,
+   "trajectories": 1656,
+   "effective_sample_size": 2.4
+  },
+  "pessimistic model-based planning": {
+   "estimate": 0.6922,
+   "trajectories": 1656,
+   "effective_sample_size": 7.0
+  }
+ },
+ "evaluation": {
+  "random": {
+   "student_weeks": 5612,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.3,
+    "count": 185,
+    "n": 5612,
+    "ci95": [
+     2.9,
+     3.8
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 21.0,
+    "count": 1180,
+    "n": 5612,
+    "ci95": [
+     20.0,
+     22.1
+    ]
+   },
+   "questions_per_checkin": 0.303,
+   "still_active_at_end": {
+    "per_100": 50.2,
+    "count": 416,
+    "n": 828,
+    "ci95": [
+     46.8,
+     53.6
+    ]
+   },
+   "return_per_student": 0.772,
+   "per_population_return": [
+    0.616,
+    0.796,
+    0.904
+   ],
+   "action_mix": {
+    "ask + no 2nd intro": 0.177,
+    "next-best 2nd intro": 0.176,
+    "ask + next-best 2nd intro": 0.171,
+    "ask + something different": 0.161,
+    "no 2nd intro": 0.158,
+    "something different": 0.158
+   },
+   "weekly_active_pct": [
+    97.5,
+    92.6,
+    87.7,
+    82.7,
+    77.9,
+    72.7,
+    69.3,
+    65.1,
+    60.6,
+    57.4,
+    52.9,
+    50.2
+   ]
+  },
+  "current rules": {
+   "student_weeks": 5530,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.8,
+    "count": 212,
+    "n": 5530,
+    "ci95": [
+     3.4,
+     4.4
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 24.2,
+    "count": 1340,
+    "n": 5530,
+    "ci95": [
+     23.1,
+     25.4
+    ]
+   },
+   "questions_per_checkin": 0.345,
+   "still_active_at_end": {
+    "per_100": 51.3,
+    "count": 425,
+    "n": 828,
+    "ci95": [
+     47.9,
+     54.7
+    ]
+   },
+   "return_per_student": 0.883,
+   "per_population_return": [
+    0.847,
+    0.871,
+    0.93
+   ],
+   "action_mix": {
+    "next-best 2nd intro": 0.648,
+    "ask + next-best 2nd intro": 0.352
+   },
+   "weekly_active_pct": [
+    97.6,
+    93.6,
+    88.6,
+    83.6,
+    79.1,
+    72.7,
+    68.8,
+    64.4,
+    61.0,
+    57.5,
+    53.6,
+    51.3
+   ]
+  },
+  "current rules + something different": {
+   "student_weeks": 5322,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.3,
+    "count": 175,
+    "n": 5322,
+    "ci95": [
+     2.8,
+     3.8
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 20.4,
+    "count": 1086,
+    "n": 5322,
+    "ci95": [
+     19.3,
+     21.5
+    ]
+   },
+   "questions_per_checkin": 0.392,
+   "still_active_at_end": {
+    "per_100": 48.8,
+    "count": 404,
+    "n": 828,
+    "ci95": [
+     45.4,
+     52.2
+    ]
+   },
+   "return_per_student": 0.69,
+   "per_population_return": [
+    0.61,
+    0.743,
+    0.717
+   ],
+   "action_mix": {
+    "something different": 0.6,
+    "ask + something different": 0.4
+   },
+   "weekly_active_pct": [
+    97.5,
+    92.5,
+    86.8,
+    81.5,
+    76.7,
+    70.4,
+    65.8,
+    61.5,
+    58.1,
+    55.2,
+    51.1,
+    48.8
+   ]
+  },
+  "fixed: never ask, next-best 2nd": {
+   "student_weeks": 6454,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.4,
+    "count": 220,
+    "n": 6454,
+    "ci95": [
+     3.0,
+     3.9
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 22.3,
+    "count": 1442,
+    "n": 6454,
+    "ci95": [
+     21.3,
+     23.4
+    ]
+   },
+   "questions_per_checkin": 0.0,
+   "still_active_at_end": {
+    "per_100": 51.6,
+    "count": 427,
+    "n": 828,
+    "ci95": [
+     48.2,
+     55.0
+    ]
+   },
+   "return_per_student": 1.054,
+   "per_population_return": [
+    1.064,
+    1.0,
+    1.098
+   ],
+   "action_mix": {
+    "next-best 2nd intro": 1.0
+   },
+   "weekly_active_pct": [
+    97.5,
+    93.8,
+    89.4,
+    84.7,
+    80.4,
+    73.8,
+    69.3,
+    65.9,
+    62.2,
+    58.6,
+    54.6,
+    51.6
+   ]
+  },
+  "tabular Q-learning": {
+   "student_weeks": 6049,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.3,
+    "count": 197,
+    "n": 6049,
+    "ci95": [
+     2.8,
+     3.7
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 21.6,
+    "count": 1306,
+    "n": 6049,
+    "ci95": [
+     20.6,
+     22.6
+    ]
+   },
+   "questions_per_checkin": 0.145,
+   "still_active_at_end": {
+    "per_100": 51.7,
+    "count": 428,
+    "n": 828,
+    "ci95": [
+     48.3,
+     55.1
+    ]
+   },
+   "return_per_student": 0.896,
+   "per_population_return": [
+    0.821,
+    0.856,
+    1.012
+   ],
+   "action_mix": {
+    "something different": 0.319,
+    "next-best 2nd intro": 0.272,
+    "ask + next-best 2nd intro": 0.155,
+    "ask + something different": 0.125,
+    "no 2nd intro": 0.073,
+    "ask + no 2nd intro": 0.056
+   },
+   "weekly_active_pct": [
+    97.1,
+    92.8,
+    87.9,
+    83.3,
+    78.1,
+    72.6,
+    69.6,
+    65.3,
+    61.4,
+    57.9,
+    54.6,
+    51.7
+   ],
+   "family": "value-based",
+   "train_seconds": 0.43
+  },
+  "neural fitted Q (DQN-style)": {
+   "student_weeks": 5957,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.6,
+    "count": 217,
+    "n": 5957,
+    "ci95": [
+     3.2,
+     4.1
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 23.0,
+    "count": 1372,
+    "n": 5957,
+    "ci95": [
+     22.0,
+     24.1
+    ]
+   },
+   "questions_per_checkin": 0.189,
+   "still_active_at_end": {
+    "per_100": 51.8,
+    "count": 429,
+    "n": 828,
+    "ci95": [
+     48.4,
+     55.2
+    ]
+   },
+   "return_per_student": 0.953,
+   "per_population_return": [
+    0.898,
+    0.937,
+    1.025
+   ],
+   "action_mix": {
+    "next-best 2nd intro": 0.558,
+    "ask + next-best 2nd intro": 0.343,
+    "ask + no 2nd intro": 0.038,
+    "something different": 0.026,
+    "ask + something different": 0.02,
+    "no 2nd intro": 0.015
+   },
+   "weekly_active_pct": [
+    97.5,
+    93.7,
+    89.3,
+    84.3,
+    79.1,
+    72.9,
+    69.4,
+    65.5,
+    62.1,
+    58.9,
+    55.0,
+    51.8
+   ],
+   "family": "value-based (deep)",
+   "train_seconds": 4.67
+  },
+  "off-policy REINFORCE": {
+   "student_weeks": 6270,
+   "dates_per_100_student_weeks": {
+    "per_100": 2.8,
+    "count": 178,
+    "n": 6270,
+    "ci95": [
+     2.5,
+     3.3
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 19.3,
+    "count": 1208,
+    "n": 6270,
+    "ci95": [
+     18.3,
+     20.3
+    ]
+   },
+   "questions_per_checkin": 0.0,
+   "still_active_at_end": {
+    "per_100": 49.0,
+    "count": 406,
+    "n": 828,
+    "ci95": [
+     45.6,
+     52.4
+    ]
+   },
+   "return_per_student": 0.868,
+   "per_population_return": [
+    0.802,
+    0.804,
+    0.997
+   ],
+   "action_mix": {
+    "something different": 1.0
+   },
+   "weekly_active_pct": [
+    97.1,
+    92.6,
+    88.0,
+    82.9,
+    77.2,
+    70.5,
+    66.7,
+    63.0,
+    59.2,
+    55.6,
+    51.8,
+    49.0
+   ],
+   "family": "policy-based",
+   "train_seconds": 0.2
+  },
+  "advantage-weighted actor-critic": {
+   "student_weeks": 6257,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.0,
+    "count": 188,
+    "n": 6257,
+    "ci95": [
+     2.6,
+     3.5
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 20.6,
+    "count": 1292,
+    "n": 6257,
+    "ci95": [
+     19.7,
+     21.7
+    ]
+   },
+   "questions_per_checkin": 0.005,
+   "still_active_at_end": {
+    "per_100": 48.3,
+    "count": 400,
+    "n": 828,
+    "ci95": [
+     44.9,
+     51.7
+    ]
+   },
+   "return_per_student": 0.92,
+   "per_population_return": [
+    0.853,
+    0.838,
+    1.07
+   ],
+   "action_mix": {
+    "something different": 0.756,
+    "next-best 2nd intro": 0.233,
+    "ask + no 2nd intro": 0.009,
+    "no 2nd intro": 0.002
+   },
+   "weekly_active_pct": [
+    97.3,
+    93.1,
+    88.3,
+    82.9,
+    78.0,
+    71.0,
+    66.8,
+    62.7,
+    59.4,
+    55.1,
+    50.8,
+    48.3
+   ],
+   "family": "actor-critic",
+   "train_seconds": 0.54
+  },
+  "pessimistic model-based planning": {
+   "student_weeks": 5949,
+   "dates_per_100_student_weeks": {
+    "per_100": 3.2,
+    "count": 192,
+    "n": 5949,
+    "ci95": [
+     2.8,
+     3.7
+    ]
+   },
+   "mutual_yes_per_100_student_weeks": {
+    "per_100": 21.4,
+    "count": 1276,
+    "n": 5949,
+    "ci95": [
+     20.4,
+     22.5
+    ]
+   },
+   "questions_per_checkin": 0.152,
+   "still_active_at_end": {
+    "per_100": 50.2,
+    "count": 416,
+    "n": 828,
+    "ci95": [
+     46.8,
+     53.6
+    ]
+   },
+   "return_per_student": 0.872,
+   "per_population_return": [
+    0.827,
+    0.834,
+    0.954
+   ],
+   "action_mix": {
+    "something different": 0.376,
+    "next-best 2nd intro": 0.231,
+    "ask + next-best 2nd intro": 0.172,
+    "ask + something different": 0.115,
+    "no 2nd intro": 0.08,
+    "ask + no 2nd intro": 0.025
+   },
+   "weekly_active_pct": [
+    97.1,
+    92.9,
+    87.8,
+    82.9,
+    77.3,
+    71.5,
+    68.2,
+    64.0,
+    60.5,
+    56.6,
+    53.5,
+    50.2
+   ],
+   "family": "model-based",
+   "train_seconds": 0.23
+  }
+ },
+ "runtime_seconds": 238.0,
+ "deployed_policy": {
+  "name": "fixed: never ask, next-best 2nd",
+  "family": "fixed rule (no learning)",
+  "rule": "highest mean return among learned policies and the fixed rule, counting only those that beat current rules on every unseen population"
+ }
+}

@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Intros</title>
+<meta name="theme-color" content="#fbf7f1">
+<link rel="stylesheet" href="/static/base.css">
+<style>
+  .shell { max-width: 440px; margin: 0 auto; min-height: 100dvh; padding: 0 16px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 14px 0 12px; background: var(--paper); }
+  .wordmark { font-family: var(--display); font-weight: 400; font-size: 1.15rem; white-space: nowrap; letter-spacing: -0.02em; margin-right: auto; }
+  .wordmark span { color: var(--accent); }
+  .who { width: auto; max-width: 46vw; text-overflow: ellipsis; min-height: 40px; padding: 6px 30px 6px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+  .iconbtn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+  .iconbtn:hover { border-color: var(--ink-3); }
+  .demo-note { font-size: .78rem; color: var(--ink-3); padding-bottom: 10px; }
+
+  main { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .q { font-size: 1.6rem; }
+  .step { font-size: .85rem; color: var(--ink-3); font-weight: 600; }
+  .hello h1 { font-size: 2rem; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: .95rem; }
+  .facts dt { color: var(--ink-3); }
+  .facts dd { margin: 0; }
+  .divider { height: 1px; background: var(--line); margin: 4px 0; }
+  .or { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: .85rem; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .field-label { font-size: .85rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+  .tri { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .tri:last-child { border-bottom: 0; }
+  .tri > span::first-letter { text-transform: uppercase; }
+  .seg { display: inline-flex; background: var(--sunk); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; border-radius: 999px; padding: 6px 12px; min-height: 34px; cursor: pointer; font-weight: 600; font-size: .85rem; color: var(--ink-2); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .note { font-size: .875rem; padding: 10px 12px; border-radius: var(--radius-s); background: var(--warn-soft); color: var(--warn); }
+  .note.calm { background: var(--sage-soft); color: var(--sage); }
+  .person h2 { font-size: 1.9rem; }
+  .person .meta { color: var(--ink-2); }
+  .plan { background: var(--sunk); border-radius: var(--radius-s); padding: 14px; display: flex; gap: 12px; }
+  .plan .icon { width: 22px; height: 22px; color: var(--accent); margin-top: 2px; }
+  .why { margin: 0; padding-left: 18px; color: var(--ink-2); display: grid; gap: 4px; }
+  .actions { display: grid; gap: 10px; }
+  .timeline { display: grid; gap: 6px; font-size: .875rem; color: var(--ink-2); }
+  .timeline b { color: var(--ink); font-weight: 600; }
+  .rec { width: 56px; height: 56px; border-radius: 999px; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .rec.on { animation: pulse 1.4s var(--ease) infinite; }
+  @keyframes pulse { 0%{ box-shadow: 0 0 0 0 rgba(180,73,47,.45);} 100% { box-shadow: 0 0 0 18px rgba(180,73,47,0);} }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(30,20,10,.35); display: none; z-index: 20; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 88dvh; overflow: auto; background: var(--paper); border-radius: 20px 20px 0 0;
+    padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .4s var(--ease); z-index: 21; max-width: 520px; margin: 0 auto; }
+  .sheet.open { transform: none; }
+  .sheet-bg.open { display: block; }
+  .enter { animation: rise .5s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); filter: blur(2px);} to { opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .enter, .rec.on { animation: none; } .sheet { transition: none; } }
+  details summary { cursor: pointer; color: var(--ink-2); font-size: .875rem; font-weight: 600; }
+  details table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 8px; }
+  details td, details th { text-align: left; padding: 4px 2px; border-bottom: 1px solid var(--line); }
+  .meter { position: relative; height: 10px; background: var(--sunk); border-radius: 6px; overflow: hidden; }
+  .meter .band { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--accent) 32%, transparent); }
+  .meter .dot { position: absolute; top: -1px; width: 4px; height: 12px; margin-left: -2px; background: var(--accent); border-radius: 2px; }
+  .belief { display: grid; grid-template-columns: 9.5rem 1fr 3rem; gap: 10px; align-items: center; padding: 6px 0; font-size: .9rem; }
+  .belief .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .fix { display: flex; gap: 4px; flex-wrap: wrap; margin: 2px 0 8px 0; }
+  .fix button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; font-size: .75rem; padding: 3px 9px; cursor: pointer; color: var(--ink-2); }
+  .fix button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .logline { font-size: .82rem; color: var(--ink-2); padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .logline b { color: var(--ink); font-weight: 600; }
+  .different { background: linear-gradient(var(--surface), var(--surface)) padding-box; border: 1.5px dashed var(--accent); }
+  .card-person { display: grid; gap: 10px; }
+  .prompt { background: var(--sunk); border-radius: var(--radius-s); padding: 12px 14px; display: grid; gap: 4px; }
+  .prompt .pq { font-size: .8rem; font-weight: 600; color: var(--ink-3); }
+  .prompt .pa { font-family: var(--display); font-size: 1.15rem; line-height: 1.3; }
+  .prompt .row { justify-content: space-between; }
+  .like-prompt { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; min-height: 36px; padding: 0 12px;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; font-size: .85rem; }
+  .like-prompt:hover { border-color: var(--accent); color: var(--accent); }
+  .voicetag { font-size: .72rem; color: var(--ink-3); }
+  .about { display: flex; gap: 6px; flex-wrap: wrap; }
+  .check { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; cursor: pointer; }
+  .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-size: .9rem; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 30; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="wordmark">campus<span>·</span>intros</div>
+    <label class="sr" style="position:absolute;left:-9999px" for="who">Demo persona</label>
+    <select id="who" class="who" aria-label="Demo persona"></select>
+    <button class="iconbtn" id="openSettings" aria-label="Settings"><svg class="icon"><use href="#i-sliders"/></svg></button>
+  </header>
+  <div class="demo-note">Demo with fictional students. <a href="/dashboard">Evaluation</a> · <a href="/lab">Learning Lab</a></div>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+</svg>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = id => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+async function api(path, opts = {}) {
+  const init = { ...opts };
+  if (opts.json !== undefined) { init.method = init.method || "POST"; init.headers = { "content-type": "application/json" }; init.body = JSON.stringify(opts.json); }
+  const r = await fetch(path, init);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(body.detail?.error || body.detail || r.statusText), { status: r.status, body });
+  return body;
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
+
+const S = { me: null, vocab: null, draft: null, transcript: null, intro: null };
+
+async function boot() {
+  S.vocab = await api("/api/vocab");
+  const people = await api("/api/students?demo=true");
+  const sel = $("#who");
+  sel.innerHTML = people.map(p => `<option value="${p.id}">${esc(p.name)} · ${esc(p.school)}</option>`).join("");
+  const saved = Number(localStorageGet("who")) || 1;
+  if (people.some(p => p.id === saved)) sel.value = saved;
+  sel.onchange = () => { localStorageSet("who", sel.value); home(); };
+  $("#openSettings").onclick = openSettings;
+  $("#sheetBg").onclick = closeSheet;
+  home();
+}
+function localStorageGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+const me = () => Number($("#who").value);
+const render = html => { const v = $("#view"); v.innerHTML = html; v.firstElementChild?.classList.add("enter"); window.scrollTo({ top: 0 }); };
+
+function describeFields(f) {
+  const V = S.vocab, out = [];
+  if (f.activity) out.push(["Sounds fun", f.activity.value.map(a => V.activities[a]).join(", ")]);
+  if (f.availability) {
+    const yes = Object.entries(f.availability.value).filter(([, b]) => b).map(([w]) => V.windows[w]);
+    const no = Object.entries(f.availability.value).filter(([, b]) => !b).map(([w]) => V.windows[w]);
+    out.push(["Free", (yes.join(", ") || "nothing yet") + (no.length ? ` · not ${no.join(", ")}` : "")]);
+  }
+  if (f.budget) out.push(["Budget", V.budgets[f.budget.value]]);
+  if (f.area) out.push(["Area", f.area.value === "near_campus" ? "Near campus" : f.area.value === "anywhere" ? "Anywhere" : V.areas[f.area.value]?.name]);
+  if (f.pace) out.push(["Pace", f.pace.value === "chat_first" ? "Chat first" : "See a date idea"]);
+  return out;
+}
+
+async function home() {
+  S.me = await api(`/api/students/${me()}`);
+  const p = S.me, active = describeFields(p.checkin.active), expired = Object.keys(p.checkin.expired);
+  const intros = await api(`/api/students/${me()}/introductions`);
+  render(`
+  <section class="stack">
+    <div class="hello stack" style="gap:6px">
+      <h1>Hi ${esc(p.name)}.</h1>
+      <p class="muted">${esc(p.stage_label)} at ${esc(p.school_name)}, ${p.age}</p>
+    </div>
+    <div class="panel stack">
+      <h2 style="font-size:1.3rem">This week</h2>
+      ${active.length ? `<dl class="facts">${active.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <p class="small muted">Check-in answers expire after 7 days. Your profile settings don't.</p>`
+        : `<p class="muted">No check-in yet. Two quick questions help us suggest someone, and a plan if you'd like one.</p>`}
+      ${expired.length ? `<div class="note">Expired and no longer used: ${expired.map(esc).join(", ")}.</div>` : ""}
+      <button class="btn primary block" id="start">${active.length ? "Check in again" : "Start check-in"} ${icon("arrow")}</button>
+      ${active.length ? `<button class="btn block" id="introNow">See this week's introduction</button>` : ""}
+    </div>
+    <div class="panel stack">
+      <h2 style="font-size:1.3rem">Help it learn you</h2>
+      <p class="small muted">The app learns from what you do here: your check-ins, plans you accept or move, and quick likes. You can see and correct all of it.</p>
+      <button class="btn block" id="browseBtn">Quick look: 4 people</button>
+      <button class="btn block" id="beliefBtn">What the app has learned about you</button>
+    </div>
+    <div class="panel stack">
+      <h2 style="font-size:1.3rem">Most Compatible today</h2>
+      <p class="small muted">One person a day, picked from both of your preferences, so they're likely to pick you back too.</p>
+      <button class="btn primary block" id="mcBtn">See today's pick</button>
+    </div>
+    ${intros.length ? `<div class="panel stack"><h2 style="font-size:1.3rem">Your introductions</h2>
+      ${intros.slice(0, 4).map(i => `<button class="btn block" style="justify-content:space-between" data-intro="${i.id}">
+        <span>${esc(i.candidate.name)} · ${esc(i.candidate.school)}</span><span class="tag ${i.mutual ? "good" : ""}">${statusOf(i)}</span></button>`).join("")}</div>` : ""}
+  </section>`);
+  $("#start").onclick = () => askFun();
+  $("#introNow") && ($("#introNow").onclick = () => makeIntro());
+  $("#browseBtn").onclick = browseDeck;
+  $("#beliefBtn").onclick = openBeliefs;
+  $("#mcBtn").onclick = async () => {
+    const r = await api(`/api/students/${me()}/most-compatible`);
+    if (!r.pick) { toast(r.reason); return; }
+    showIntro(r.pick);
+  };
+  document.querySelectorAll("[data-intro]").forEach(b => b.onclick = () => showIntro(intros.find(i => i.id == b.dataset.intro)));
+}
+function statusOf(i) {
+  if (i.plan_accepted) return "Plan set";
+  if (i.mutual) return "Mutual";
+  const mine = i.responses[i.viewer_is];
+  return mine === "yes" ? "Waiting" : mine === "pass" ? "Passed" : "New";
+}
+
+/* ---------- question 1: what sounds fun ---------- */
+function askFun() {
+  const acts = S.vocab.activities;
+  render(`
+  <section class="panel stack">
+    <span class="step">Question 1 of 2</span>
+    <h2 class="q">What sounds fun this week?</h2>
+    <div class="row">${Object.entries(acts).map(([k, v]) => `<button class="chip" data-act="${k}">${esc(v)}</button>`).join("")}</div>
+    <div class="or">or say it your way</div>
+    <label class="field-label" for="freeText">Type a few words</label>
+    <textarea id="freeText" placeholder="e.g. a walk somewhere sunday afternoon, nothing pricey"></textarea>
+    <div class="row" style="justify-content:space-between">
+      <div class="row" style="gap:12px"><button class="rec" id="rec" aria-label="Record a voice answer">${icon("mic")}</button>
+        <span class="small muted" id="recHint">Or record it. You'll review the transcript first.</span></div>
+      <button class="btn" id="useText">Continue</button>
+    </div>
+    <button class="btn quiet" id="skip1">Skip this question</button>
+  </section>`);
+  document.querySelectorAll("[data-act]").forEach(b => b.onclick = () => review({ fields: { activity: [b.dataset.act] }, ambiguous: [] }, "tap"));
+  $("#useText").onclick = async () => {
+    const text = $("#freeText").value.trim();
+    if (!text) return toast("Type something, tap an option, or skip.");
+    review(await api(`/api/students/${me()}/checkin/extract`, { json: { text } }), "text", text);
+  };
+  $("#skip1").onclick = async () => { await api(`/api/students/${me()}/checkin/skip?question_id=checkin_fun`, { method: "POST" }); askPace(); };
+  $("#rec").onclick = toggleRecording;
+}
+
+let recorder = null, chunks = [];
+async function toggleRecording() {
+  const btn = $("#rec"), hint = $("#recHint");
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  let stream = null;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { hint.textContent = "No microphone here, so the demo will use a sample recording."; }
+  if (!stream) return sendVoice(new Blob(["demo"], { type: "audio/webm" }));
+  chunks = []; recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); btn.classList.remove("on"); btn.innerHTML = icon("mic"); sendVoice(new Blob(chunks, { type: "audio/webm" })); };
+  recorder.start(); btn.classList.add("on"); btn.innerHTML = icon("stop"); hint.textContent = "Recording… tap to stop.";
+}
+async function sendVoice(blob) {
+  const fd = new FormData(); fd.append("audio", blob, "answer.webm"); fd.append("question_id", "checkin_fun");
+  try {
+    const r = await fetch(`/api/students/${me()}/checkin/voice`, { method: "POST", body: fd });
+    const body = await r.json();
+    if (!r.ok) { toast("Voice is off right now. Please type instead."); return; }
+    S.transcript = body;
+    review(body.proposed, "voice", body.transcript);
+  } catch { toast("Couldn't reach the server. Please type instead."); }
+}
+
+/* ---------- review card (nothing is used until saved) ---------- */
+function review(extraction, source, text) {
+  const f = extraction.fields || {};
+  S.draft = { source, text, activity: [...(f.activity || [])], availability: { ...(f.availability || {}) }, budget: f.budget || null, area: f.area || null, pace: f.pace || null };
+  const V = S.vocab, d = S.draft;
+  const cityAreas = Object.entries(V.areas).filter(([, a]) => a.city === S.me.city);
+  const tri = w => `<div class="tri"><span>${V.windows[w]}</span><div class="seg" data-win="${w}">
+     ${[["", "Not sure"], ["yes", "Free"], ["no", "Busy"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${(d.availability[w] === undefined ? "" : d.availability[w] ? "yes" : "no") === v}">${l}</button>`).join("")}</div></div>`;
+  render(`
+  <section class="panel stack">
+    <span class="step">Check what we got</span>
+    <h2 class="q">Does this look right?</h2>
+    ${source === "voice" ? `<div><div class="field-label">Transcript <span class="tag">${esc(S.transcript.adapter)} adapter</span></div>
+       <textarea id="tx">${esc(text)}</textarea>
+       <div class="row" style="justify-content:space-between;margin-top:6px"><span class="small muted">${S.transcript.audio_deleted ? "The recording was deleted after transcription." : "Recording kept (KEEP_RAW_AUDIO is on)."}</span>
+       <button class="btn quiet" id="reparse">Re-read transcript</button></div></div>` : ""}
+    ${source === "text" ? `<p class="small muted">From: “${esc(text)}”</p>` : ""}
+    ${(extraction.ambiguous || []).map(a => `<div class="note">${esc(a)}</div>`).join("")}
+    <div><div class="field-label">Sounds fun (up to 2)</div>
+      <div class="row">${Object.entries(V.activities).map(([k, v]) => `<button class="chip" data-ract="${k}" aria-pressed="${d.activity.includes(k)}">${esc(v)}</button>`).join("")}</div></div>
+    <div><div class="field-label">When could you meet?</div>${Object.keys(V.windows).map(tri).join("")}</div>
+    <div><div class="field-label">Budget</div><div class="seg" id="budgetSeg">
+      ${[["", "Not sure"], ...Object.entries(V.budgets)].map(([k, l]) => `<button data-v="${k}" aria-pressed="${(d.budget || "") === k}">${esc(l)}</button>`).join("")}</div></div>
+    <div><label class="field-label" for="areaSel">Meeting area</label>
+      <select id="areaSel"><option value="">Not sure</option><option value="near_campus">Near my campus</option><option value="anywhere">Anywhere in the city</option>
+      ${cityAreas.map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join("")}</select></div>
+    <p class="small muted">Only what you save here is used. Anything left “Not sure” stays empty.</p>
+    <button class="btn primary block" id="save">Save check-in</button>
+    <button class="btn quiet" id="back">Start over</button>
+  </section>`);
+  $("#areaSel").value = d.area || "";
+  document.querySelectorAll("[data-ract]").forEach(b => b.onclick = () => {
+    const k = b.dataset.ract, i = d.activity.indexOf(k);
+    if (i >= 0) d.activity.splice(i, 1); else { d.activity.push(k); if (d.activity.length > 2) d.activity.shift(); }
+    document.querySelectorAll("[data-ract]").forEach(x => x.setAttribute("aria-pressed", d.activity.includes(x.dataset.ract)));
+  });
+  document.querySelectorAll("[data-win]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const w = seg.dataset.win, v = b.dataset.v;
+    if (v === "") delete d.availability[w]; else d.availability[w] = v === "yes";
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  }));
+  $("#budgetSeg").querySelectorAll("button").forEach(b => b.onclick = () => { d.budget = b.dataset.v || null; $("#budgetSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  $("#areaSel").onchange = e => d.area = e.target.value || null;
+  $("#reparse") && ($("#reparse").onclick = async () => { const t = $("#tx").value; S.transcript.transcript = t; review(await api(`/api/students/${me()}/checkin/extract`, { json: { text: t } }), "voice", t); });
+  $("#back").onclick = askFun;
+  $("#save").onclick = async () => {
+    const fields = { activity: d.activity, availability: d.availability, budget: d.budget, area: d.area };
+    if (d.pace) fields.pace = d.pace;
+    await api(`/api/students/${me()}/checkin/confirm`, { json: { question_id: "checkin_fun", fields, source,
+      transcript_id: source === "voice" ? S.transcript.transcript_id : null, transcript_text: source === "voice" ? ($("#tx")?.value ?? text) : null } });
+    toast("Saved for this week");
+    d.pace ? followUp() : askPace();
+  };
+}
+
+/* ---------- question 2: pace ---------- */
+function askPace() {
+  render(`
+  <section class="panel stack">
+    <span class="step">Question 2 of 2</span>
+    <h2 class="q">Would you rather chat first or see a date idea?</h2>
+    <div class="actions">
+      <button class="btn block" data-pace="chat_first">Chat first</button>
+      <button class="btn block" data-pace="plan_first">Show me a date idea</button>
+    </div>
+    <button class="btn quiet" id="skip2">Skip</button>
+  </section>`);
+  document.querySelectorAll("[data-pace]").forEach(b => b.onclick = async () => {
+    await api(`/api/students/${me()}/checkin/confirm`, { json: { question_id: "checkin_pace", fields: { pace: b.dataset.pace }, source: "tap" } });
+    followUp();
+  });
+  $("#skip2").onclick = async () => { await api(`/api/students/${me()}/checkin/skip?question_id=checkin_pace`, { method: "POST" }); followUp(); };
+}
+
+/* ---------- at most one follow-up, only if it's worth asking ---------- */
+async function followUp() {
+  const d = await api(`/api/students/${me()}/next-question`);
+  if (!d.ask) {
+    render(`<section class="panel stack">
+      <h2 class="q">That's all we need.</h2>
+      <div class="note calm">${esc(friendlyReason(d.reason))}</div>
+      ${whyTable(d)}
+      <button class="btn primary block" id="go">See your introduction ${icon("arrow")}</button></section>`);
+    $("#go").onclick = makeIntro;
+    return;
+  }
+  render(`<section class="panel stack">
+    <span class="step">One quick follow-up</span>
+    <h2 class="q">${esc(d.question.text)}</h2>
+    <div class="actions">${d.question.answers.filter(a => a.key !== "skip").map(a => `<button class="btn block" data-ans="${a.key}">${esc(a.label)}</button>`).join("")}</div>
+    <button class="btn quiet" data-ans="skip">Skip</button>
+    ${whyTable(d)}
+  </section>`);
+  document.querySelectorAll("[data-ans]").forEach(b => b.onclick = async () => {
+    const r = await api(`/api/students/${me()}/followup`, { json: { question_id: d.ask, answer: b.dataset.ans } });
+    if (r.changed && r.before && r.after) toast(r.after.plan ? `Updated: ${r.after.plan.text}` : "Updated your introduction");
+    makeIntro();
+  });
+}
+function friendlyReason(r) {
+  if (r.startsWith("skipping")) return "A follow-up wouldn't change what we suggest, so we won't ask one.";
+  if (r.startsWith("follow-up budget")) return "You've already answered this week's follow-up.";
+  if (r.startsWith("no open")) return "You've already told us everything a follow-up could ask.";
+  return r;
+}
+function whyTable(d) {
+  if (!d.breakdown?.length) return "";
+  return `<details><summary>Why this question?</summary>
+  <p class="small muted" style="margin-top:6px">Each candidate question is scored by how much it could improve the suggestion, minus a small cost for asking. Threshold ${d.min_gain}.</p>
+  <table class="num"><tr><th>Question</th><th>Gain</th><th>Value</th></tr>
+  ${d.breakdown.slice(0, 5).map(q => `<tr><td>${esc(q.text)}</td><td>${q.gross_gain.toFixed(3)}</td><td>${q.value.toFixed(3)}</td></tr>`).join("")}</table></details>`;
+}
+
+/* ---------- introduction ---------- */
+async function makeIntro(slot = "best") {
+  const r = await api(`/api/students/${me()}/introductions?slot=${slot}`, { method: "POST" });
+  if (!r.introduction) {
+    render(`<section class="panel stack"><h2 class="q">${slot === "best" ? "No introduction right now." : "Nothing different enough this week."}</h2><p class="muted">${esc(r.reason)}.${slot === "best" ? " Widening discovery in settings can help." : ""}</p><button class="btn" id="h">Back</button></section>`);
+    $("#h").onclick = home; return;
+  }
+  await api(`/api/introductions/${r.introduction.id}/respond`, { json: { student_id: me(), action: "view" } });
+  showIntro(r.introduction);
+}
+function showIntro(i) {
+  S.intro = i;
+  const c = i.candidate, mine = i.responses[i.viewer_is], theirs = i.responses[i.viewer_is === "a" ? "b" : "a"];
+  const planBlock = i.plan ? `<div class="plan">${icon("map")}<div><div style="font-weight:600">${esc(i.plan.text)}</div>
+     <div class="small muted">${i.mode === "plan_first" ? "Optional plan, if you both want it" : "A plan for after you've chatted, if you like"} · ${esc(S.vocab.budgets[i.plan.budget])}${i.plan.alcohol_free === false ? "" : " · alcohol-free"}</div></div></div>` : "";
+  const diff = i.slot === "something_different";
+  render(`<section class="panel stack person ${diff ? "different" : ""}">
+    <span class="step">${i.replan ? "Same person, new plan" : diff ? "Something different" : i.slot === "most_compatible" ? "Most Compatible today" : "This week's introduction"}</span>
+    ${diff && i.novelty?.reasons?.length ? `<div class="note calm">${esc(i.novelty.why || ("Outside your usual: " + i.novelty.reasons.join("; ") + "."))}</div>` : ""}
+    <h2>${esc(c.name)}, ${c.age}</h2>
+    <p class="meta">${esc(c.stage_label)} · ${esc(c.school_name)}</p>
+    <div class="row">${(c.interests || []).map(x => `<span class="chip static">${esc(x)}</span>`).join("")}</div>
+    ${promptsHtml(c, false)}
+    <ul class="why">${(i.explanation || []).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+    ${planBlock}
+    ${mine ? statusBlock(i, mine, theirs) : `<div class="actions">
+      <button class="btn primary block" data-act="yes">${icon("heart")} Interested</button>
+      ${i.plan ? `<button class="btn block" data-act="diff">${icon("clock")} Interested, but a different time</button>` : ""}
+      <button class="btn block" data-act="pass">Not this time</button></div>`}
+    ${!diff ? `<button class="btn block" id="diffBtn">Show me something different</button>
+      <p class="small muted" style="margin-top:-6px">A second introduction outside your usual, that we still think you might like.</p>` : ""}
+    <div class="row" style="justify-content:space-between">
+      <button class="btn quiet" id="h">Back</button>
+      <button class="btn quiet" id="blk">Block ${esc(c.name.split(" ")[0])}</button></div>
+  </section>`);
+  $("#h").onclick = home;
+  $("#diffBtn") && ($("#diffBtn").onclick = () => makeIntro("different"));
+  $("#blk").onclick = async () => { if (!confirm(`Block ${c.name}? You won't be introduced again.`)) return; await api(`/api/students/${me()}/blocks`, { json: { blocked_id: i.other_id } }); toast("Blocked"); home(); };
+  document.querySelectorAll("[data-act]").forEach(b => b.onclick = () => b.dataset.act === "diff" ? pickWindow(i) : respond(i, b.dataset.act));
+  $("#simOther") && ($("#simOther").onclick = async () => { showIntro(await simulateOther(i, "yes")); });
+  document.querySelectorAll("[data-met]").forEach(b => b.onclick = async () => {
+    if (b.dataset.met === "no") { await api(`/api/introductions/${i.id}/met`, { json: { student_id: me(), met: false } }); return showIntro(await refetch(i.id)); }
+    $("#metBox").innerHTML = `<span class="pq">Glad you met</span><span class="pa">Would you see ${esc(i.candidate.name.split(" ")[0])} again?</span>
+      <p class="small muted">Private. They never see your answer.</p>
+      <div class="actions" style="grid-template-columns:1fr 1fr 1fr">${["yes", "maybe", "no"].map(a => `<button class="btn block" data-again="${a}">${a[0].toUpperCase() + a.slice(1)}</button>`).join("")}</div>`;
+    document.querySelectorAll("[data-again]").forEach(x => x.onclick = async () => {
+      await api(`/api/introductions/${i.id}/met`, { json: { student_id: me(), met: true, see_again: x.dataset.again } });
+      toast("Thanks, that's the strongest signal we get"); showIntro(await refetch(i.id)); });
+  });
+  $("#acceptPlan") && ($("#acceptPlan").onclick = async () => {
+    await api(`/api/introductions/${i.id}/plan`, { json: { student_id: me(), action: "accept" } });
+    await api(`/api/introductions/${i.id}/plan`, { json: { student_id: i.other_id, action: "accept" } });
+    showIntro(await refetch(i.id));
+  });
+}
+function statusBlock(i, mine, theirs) {
+  const lines = [];
+  lines.push(`<span>You: <b>${mine === "yes" ? "interested" : "passed"}</b></span>`);
+  if (i.replan) lines.push(`<span>Plan feedback saved separately. Your interest in ${esc(i.candidate.name)} was kept.</span>`);
+  lines.push(`<span>${esc(i.candidate.name)}: <b>${theirs === "yes" ? "interested" : theirs === "pass" ? "passed" : "hasn't answered yet"}</b></span>`);
+  if (i.mutual) lines.push(`<span><b>It's mutual.</b> You can start chatting.</span>`);
+  if (i.mutual && i.starter) lines.push(`<span class="prompt" style="margin-top:4px"><span class="pq">A way to start</span><span>${esc(i.starter)}</span></span>`);
+  if (i.plan_accepted) lines.push(`<span><b>Plan accepted by both of you.</b></span>`);
+  const myMet = (i.events || []).find(e => e.kind === "met" && e.student_id === S.me.id);
+  if (myMet) lines.push(`<span>You said: <b>${myMet.payload.met ? "we met" : "we didn't meet"}</b>${myMet.payload.again ? ` · see them again: <b>${esc(myMet.payload.again)}</b>` : ""}. Thanks, that teaches the app the most.</span>`);
+  const askMet = i.plan_accepted && !myMet;
+  return `<div class="timeline">${lines.join("")}</div>
+    ${askMet ? `<div class="prompt" id="metBox"><span class="pq">After your plan</span><span class="pa">Did you two meet?</span>
+      <div class="actions" style="grid-template-columns:1fr 1fr"><button class="btn block" data-met="yes">We met</button><button class="btn block" data-met="no">We didn't</button></div></div>` : ""}
+    ${mine === "yes" && !theirs ? `<button class="btn block" id="simOther">Demo: answer as ${esc(i.candidate.name)}</button>` : ""}
+    ${i.mutual && i.plan && i.plan_accepted == null ? `<button class="btn primary block" id="acceptPlan">Accept plan (demo: both accept)</button>` : ""}`;
+}
+async function simulateOther(i, action) {
+  await api(`/api/introductions/${i.id}/respond`, { json: { student_id: i.other_id, action } });
+  return refetch(i.id);
+}
+async function refetch(id) { return (await api(`/api/students/${me()}/introductions`)).find(x => x.id === id); }
+async function respond(i, action) {
+  const r = await api(`/api/introductions/${i.id}/respond`, { json: { student_id: me(), action } });
+  showIntro(r);
+}
+function pickWindow(i) {
+  const W = S.vocab.windows;
+  render(`<section class="panel stack">
+    <span class="step">Keep the person, change the plan</span>
+    <h2 class="q">${esc(i.plan.window_label)} doesn't work?</h2>
+    <p class="muted">We'll keep your interest in ${esc(i.candidate.name)} and suggest another time. Nothing about this is shown to them as a no.</p>
+    <div class="actions">
+      <button class="btn primary block" id="avoid">Suggest a time other than ${esc(i.plan.window_label)}</button>
+      <button class="btn block" id="other">Same time, different idea</button>
+    </div>
+    <button class="btn quiet" id="cancel">Cancel</button></section>`);
+  $("#avoid").onclick = async () => { const r = await api(`/api/introductions/${i.id}/respond`, { json: { student_id: me(), action: "yes_different_plan", avoid_window: i.plan.window } }); toast("Interest kept · new plan"); showIntro(r); };
+  $("#other").onclick = async () => { const r = await api(`/api/introductions/${i.id}/respond`, { json: { student_id: me(), action: "yes_different_plan" } }); toast("Interest kept · new plan"); showIntro(r); };
+  $("#cancel").onclick = () => showIntro(i);
+}
+
+function promptsHtml(c, likeable) {
+  const about = (c.about || []).length ? `<div class="about">${c.about.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>` : "";
+  const ps = (c.prompts || []).map(p => `<div class="prompt"><span class="pq">${esc(p.question)}${p.voice ? ' <span class="voicetag">· voice answer</span>' : ""}</span>
+    <span class="pa">${esc(p.text)}</span>
+    ${likeable ? `<div class="row"><span></span><button class="like-prompt" data-like-prompt="${esc(p.prompt_id)}">${icon("heart")} Like this answer</button></div>` : ""}</div>`).join("");
+  return about + ps;
+}
+
+/* ---------- browse deck: quick likes teach taste ---------- */
+async function browseDeck() {
+  const cards = await api(`/api/students/${me()}/browse`);
+  let i = 0;
+  const next = () => {
+    if (i >= cards.length) {
+      render(`<section class="panel stack"><h2 class="q">Thanks, that helps.</h2>
+        <p class="muted">Likes and skips teach the app your taste. It folds them in the next time the models retrain.</p>
+        <button class="btn primary block" id="h">Done</button></section>`);
+      $("#h").onclick = home; return;
+    }
+    const c = cards[i];
+    render(`<section class="panel stack card-person">
+      <span class="step">Quick look · ${i + 1} of ${cards.length}</span>
+      <h2 style="font-size:1.8rem">${esc(c.name)}, ${c.age}</h2>
+      <p class="muted">${esc(c.stage_label)} · ${esc(c.school_name)}</p>
+      <div class="row">${(c.interests || []).map(x => `<span class="chip static">${esc(x)}</span>`).join("")}</div>
+      ${promptsHtml(c, true)}
+      <p class="small muted">Like a specific answer, or the whole profile. No one is told about a like or a skip; it only shapes who we suggest, starting right away.</p>
+      <div class="actions" style="grid-template-columns:1fr 1fr">
+        <button class="btn block" data-b="skip">Skip</button>
+        <button class="btn primary block" data-b="like">${icon("heart")} Like profile</button></div>
+      <button class="btn quiet" id="h">Stop</button></section>`);
+    document.querySelectorAll("[data-b]").forEach(b => b.onclick = async () => {
+      await api(`/api/students/${me()}/browse`, { json: { candidate_id: c.id, action: b.dataset.b } }); i++; next(); });
+    document.querySelectorAll("[data-like-prompt]").forEach(b => b.onclick = async () => {
+      await api(`/api/students/${me()}/browse`, { json: { candidate_id: c.id, action: "like", prompt_id: b.dataset.likePrompt } });
+      toast("Liked that answer · your taste updated"); i++; next(); });
+    $("#h").onclick = home;
+  };
+  if (!cards.length) { toast("No new people to show right now"); return; }
+  next();
+}
+
+/* ---------- what the app has learned (visible, correctable, resettable) ---------- */
+async function openBeliefs() {
+  const b = await api(`/api/students/${me()}/beliefs`);
+  const ov = b.overrides || {};
+  const row = (dim, key, x) => {
+    const cur = ov[`${dim}:${key}`]?.value;
+    const lbl = dim === "window" ? ["Usually free", "Usually busy"] : dim === "topic" ? ["Into this", "Not really"] : ["Love it", "Not for me"];
+    return `<div class="belief"><span>${esc(x.label.replace(/^a /, "").replace(/^./, m => m.toUpperCase()))}</span>
+      <div class="meter" title="${Math.round(x.lo * 100)}–${Math.round(x.hi * 100)}%"><div class="band" style="left:${x.lo * 100}%;width:${(x.hi - x.lo) * 100}%"></div><div class="dot" style="left:${x.p * 100}%"></div></div>
+      <span class="pct">${Math.round(x.p * 100)}%</span></div>
+      <div class="fix" data-dim="${dim}" data-key="${key}">
+        <button data-v="0.95" aria-pressed="${cur === 0.95}">${lbl[0]}</button><button data-v="0.05" aria-pressed="${cur === 0.05}">${lbl[1]}</button>
+        <button data-v="" aria-pressed="${cur === undefined}">Let it learn</button><span class="small muted" style="align-self:center">${x.evidence ? `${x.evidence} signal${x.evidence === 1 ? "" : "s"}` : "no signals yet"}</span></div>`;
+  };
+  $("#sheet").innerHTML = `<div class="stack">
+    <h2 id="sheetTitle" style="font-size:1.5rem">What the app has learned</h2>
+    <p class="small muted">${esc(b.sources)} The dot is our best guess, the shaded band how unsure we are. Correct anything that's wrong.</p>
+    <div><div class="field-label">When you're usually free</div>${Object.entries(b.windows).map(([k, x]) => row("window", k, x)).join("")}</div>
+    <div><div class="field-label">What you usually enjoy</div>${Object.entries(b.activities).map(([k, x]) => row("activity", k, x)).join("")}</div>
+    <div><div class="field-label">Prompt topics you're drawn to</div>${Object.entries(b.topics || {}).map(([k, x]) => row("topic", k, x)).join("")}</div>
+    <div><div class="field-label">Budget</div><p class="small">${Object.values(b.budget).map(x => `${esc(x.label)} ${Math.round(x.p * 100)}%`).join(" · ")}</p></div>
+    <div><div class="field-label">Taste</div><p class="small muted">${b.taste.has_history ? `Learned from ${b.taste.signals} likes, skips and answers.` : "Not learned yet. A quick look at a few people helps."} ${esc(b.taste.note)}</p></div>
+    <div><div class="field-label">What changed our mind recently</div>
+      ${b.log.length ? b.log.slice(0, 8).map(l => `<div class="logline"><b>${esc(l.dim === "window" ? (S.vocab.windows[l.key] || l.key) : (S.vocab.activities[l.key] || S.vocab.budgets[l.key] || l.key))}</b>: ${l.before == null ? "" : Math.round(l.before * 100) + "% → "}${Math.round(l.after * 100)}% · ${esc(l.reason)}</div>`).join("") : `<p class="small muted">Nothing yet.</p>`}</div>
+    <button class="btn block" id="resetHabits">Forget what you've learned about me</button>
+    <button class="btn quiet" id="closeB">Close</button></div>`;
+  document.querySelectorAll(".fix button").forEach(btn => btn.onclick = async () => {
+    const f = btn.parentElement, v = btn.dataset.v;
+    await api(`/api/students/${me()}/beliefs/override`, { json: { dim: f.dataset.dim, key: f.dataset.key, value: v === "" ? null : Number(v) } });
+    openBeliefs();
+  });
+  $("#resetHabits").onclick = async () => { if (!confirm("Forget learned habits? This week's check-in still counts.")) return; await api(`/api/students/${me()}/beliefs/reset`, { method: "POST" }); toast("Learned habits cleared"); openBeliefs(); };
+  $("#closeB").onclick = closeSheet;
+  $("#sheet").classList.add("open"); $("#sheetBg").classList.add("open");
+}
+
+/* ---------- settings sheet ---------- */
+function openSettings() {
+  const p = S.me, st = p.settings, V = S.vocab;
+  const scopeLabel = { own_campus: "My campus", nearby: "Nearby schools", citywide: "Whole region (Bay Area or SoCal)" };
+  $("#sheet").innerHTML = `<div class="stack">
+    <h2 id="sheetTitle" style="font-size:1.5rem">Your settings</h2>
+    <div><div class="field-label">Who can you be introduced to?</div><div class="seg" id="scope">
+      ${V.scopes.map(s => `<button data-v="${s}" aria-pressed="${st.discovery_scope === s}">${scopeLabel[s]}</button>`).join("")}</div>
+      <p class="small muted" style="margin-top:6px">Both people's settings must allow an introduction.</p></div>
+    <div><div class="field-label">Academic stage you'd prefer</div><div class="row" id="stages">
+      ${Object.entries(V.stages).map(([k, l]) => `<button class="chip" data-v="${k}" aria-pressed="${st.preferred_stages.includes(k)}">${esc(l)}</button>`).join("")}</div>
+      <label class="check small" style="margin-top:10px"><input type="checkbox" id="deal" ${st.stage_dealbreaker ? "checked" : ""}> Only introduce me to these stages (dealbreaker)</label>
+      <p class="small muted">Without the checkbox, stage is a gentle preference.</p></div>
+    <label class="check"><input type="checkbox" id="plans" ${st.plans_opt_in ? "checked" : ""}> Suggest date plans</label>
+    <div><div class="field-label">Use in explanations (only when both of you share it)</div><div class="row" id="share">
+      ${V.shareable.map(k => `<button class="chip" data-v="${k}" aria-pressed="${st.share_fields.includes(k)}">${k}</button>`).join("")}</div></div>
+    <div class="divider"></div>
+    <h3 style="font-size:1.2rem">About you (all optional)</h3>
+    <p class="small muted">Self-described only. Nothing here is ever guessed from your photos, name or voice.</p>
+    <div id="aboutBox"></div>
+    <h3 style="font-size:1.2rem">Your prompts</h3>
+    <p class="small muted">Up to three. Type, or record a voice answer: you review the transcript, and only the words are used.</p>
+    <div id="promptBox" class="stack"></div>
+    <button class="btn primary block" id="saveSettings">Save settings</button>
+    <div class="divider"></div>
+    <button class="btn quiet" id="resetDemo">Reset all demo personas</button>
+  </div>`;
+  const toggleGroup = sel => $(sel).querySelectorAll("button").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+  $("#scope").querySelectorAll("button").forEach(b => b.onclick = () => $("#scope").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)));
+  toggleGroup("#stages"); toggleGroup("#share");
+  const picked = sel => [...$(sel).querySelectorAll("button[aria-pressed=true]")].map(b => b.dataset.v);
+  renderProfileEditors();
+  $("#saveSettings").onclick = async () => {
+    await api(`/api/students/${me()}/settings`, { method: "PATCH", json: { discovery_scope: picked("#scope")[0], preferred_stages: picked("#stages"),
+      stage_dealbreaker: $("#deal").checked, plans_opt_in: $("#plans").checked, share_fields: picked("#share") } });
+    const P = S.bank, about = {}, prefs = {};
+    for (const f of ["religion", "politics", "family"]) {
+      const v = $(`#about-${f}`).value; if (v) about[f] = v;
+      const vals = picked(`#pref-${f}`); if (vals.length) prefs[f] = { values: vals, dealbreaker: $(`#deal-${f}`).checked };
+    }
+    if ($("#about-ethnicity").value.trim()) about.ethnicity = $("#about-ethnicity").value.trim();
+    if ($("#about-drinking").value) about.drinking = $("#about-drinking").value;
+    if ($("#about-group").checked) about.group_ok = true;
+    const prompts = [0, 1, 2].map(k => ({ prompt_id: $(`#pq-${k}`).value, text: $(`#pa-${k}`).value, voice: $(`#pa-${k}`).dataset.voice === "1" })).filter(x => x.text.trim());
+    try { await api(`/api/students/${me()}/profile`, { method: "PUT", json: { about, prefs, prompts } }); }
+    catch (e) { toast(e.message); return; }
+    closeSheet(); toast("Saved"); home();
+  };
+  $("#resetDemo").onclick = async () => { await api("/api/demo/reset", { method: "POST" }); closeSheet(); toast("Demo reset"); home(); };
+  $("#sheet").classList.add("open"); $("#sheetBg").classList.add("open");
+}
+async function recordClip(ms) {
+  // Records a short clip when a microphone is available; otherwise sends a placeholder
+  // so the demo's mock transcriber still runs. Only the transcript is ever kept.
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const rec = new MediaRecorder(stream), parts = [];
+    rec.ondataavailable = e => parts.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    rec.start(); setTimeout(() => rec.stop(), ms); await done;
+    stream.getTracks().forEach(t => t.stop());
+    return new Blob(parts, { type: "audio/webm" });
+  } catch { return new Blob(["demo"], { type: "audio/webm" }); }
+}
+async function renderProfileEditors() {
+  S.bank = S.bank || await api("/api/prompts");
+  const P = S.bank, raw = S.me.about_raw || {}, prefs = S.me.prefs || {};
+  const sel = (f, opts) => `<select id="about-${f}"><option value="">Prefer not to say</option>${Object.entries(opts).map(([k, l]) => `<option value="${k}" ${raw[f] === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  const names = { religion: "Religion", politics: "Politics", family: "Family plans" };
+  $("#aboutBox").innerHTML = ["religion", "politics", "family"].map(f => `<div class="stack" style="gap:8px;margin-bottom:14px">
+      <label class="field-label" for="about-${f}">${names[f]}</label>${sel(f, P[f])}
+      <div class="field-label" style="margin:4px 0 0">Looking for (optional)</div>
+      <div class="row" id="pref-${f}">${Object.entries(P[f]).map(([k, l]) => `<button class="chip" data-v="${k}" aria-pressed="${(prefs[f]?.values || []).includes(k)}">${esc(l)}</button>`).join("")}</div>
+      <label class="check small"><input type="checkbox" id="deal-${f}" ${prefs[f]?.dealbreaker ? "checked" : ""}> Dealbreaker (only excludes people who said something different)</label></div>`).join("") +
+    `<label class="field-label" for="about-drinking">Drinking</label><select id="about-drinking"><option value="">Prefer not to say</option>${Object.entries(P.drinking).map(([k, l]) => `<option value="${k}" ${raw.drinking === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+     <p class="small muted">If you say you don't drink, you'll never be offered a bar plan.</p>
+     <label class="check" style="margin:10px 0"><input type="checkbox" id="about-group" ${raw.group_ok ? "checked" : ""}> Open to a group hangout for a first meet (bring a friend each)</label>
+     <label class="field-label" for="about-ethnicity">Ethnicity</label><input type="text" id="about-ethnicity" value="${esc(raw.ethnicity || "")}" placeholder="Prefer not to say">
+     <p class="small muted">Shown on your profile if you add it. Never used to filter or rank anyone.</p>`;
+  ["religion", "politics", "family"].forEach(f => $(`#pref-${f}`).querySelectorAll("button").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
+  const mine = S.me.prompts || [];
+  $("#promptBox").innerHTML = [0, 1, 2].map(k => { const cur = mine[k] || {}; return `<div class="prompt">
+      <select id="pq-${k}" aria-label="Prompt ${k + 1}">${Object.entries(P.prompts).map(([id, q]) => `<option value="${id}" ${(cur.prompt_id || Object.keys(P.prompts)[k]) === id ? "selected" : ""}>${esc(q)}</option>`).join("")}</select>
+      <textarea id="pa-${k}" data-voice="${cur.voice ? 1 : 0}" placeholder="Your answer">${esc(cur.text || "")}</textarea>
+      <div class="row" style="justify-content:space-between"><span class="small muted" id="pt-${k}">${(cur.topics || []).length ? "Topics: " + cur.topics.join(", ") : ""}</span>
+      <button class="like-prompt" data-voice-k="${k}">${icon("mic")} Record answer</button></div></div>`; }).join("");
+  document.querySelectorAll("[data-voice-k]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.voiceK, fd = new FormData();
+    b.disabled = true; b.textContent = "Recording… 6 s";
+    fd.append("audio", await recordClip(6000), "answer.webm");
+    b.disabled = false; b.innerHTML = `${icon("mic")} Record again`;
+    const r = await fetch(`/api/students/${me()}/prompts/${$(`#pq-${k}`).value}/voice`, { method: "POST", body: fd });
+    if (!r.ok) { toast("Voice is off right now. Please type instead."); return; }
+    const d = await r.json();
+    $(`#pa-${k}`).value = d.transcript; $(`#pa-${k}`).dataset.voice = "1";
+    $(`#pt-${k}`).textContent = `Transcribed (${d.adapter} adapter, recording deleted). Topics: ${d.topics.join(", ") || "none"}. Edit before saving.`;
+  });
+}
+function closeSheet() { $("#sheet").classList.remove("open"); $("#sheetBg").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+boot().catch(e => render(`<section class="panel"><h2>Couldn't load</h2><p class="muted">${esc(e.message)}</p></section>`));
+</script>
+</body>
+</html>

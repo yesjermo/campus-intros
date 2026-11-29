@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intros Evaluation</title>
+<link rel="stylesheet" href="/static/base.css">
+<style>
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top { display: flex; align-items: center; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+  .wordmark { font-family: var(--display); font-weight: 400; font-size: 1.25rem; margin-right: auto; }
+  .wordmark span { color: var(--accent); }
+  .banner { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 12px 14px; font-size: .92rem; }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 18px 0 6px; }
+  section { margin-top: 44px; }
+  section > h2 { font-size: 1.45rem; margin-bottom: 4px; }
+  section > p.lede { color: var(--ink-2); max-width: 72ch; margin-bottom: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; min-width: 0; }
+  .panel h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  #arms td:first-child { min-width: 210px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.base td { background: var(--sunk); }
+  .scroll { overflow-x: auto; }
+  .ci { font-size: .75rem; color: var(--ink-3); display: block; }
+  .dots svg { width: 100%; height: auto; display: block; }
+  .dots text { font: 12px var(--body); fill: var(--ink-2); }
+  .bar { height: 8px; border-radius: 6px; background: var(--accent); }
+  .barwrap { background: var(--sunk); border-radius: 6px; width: 120px; display: inline-block; vertical-align: middle; }
+  .neg { background: var(--ink-3); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .controls select { width: auto; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: .9rem; }
+  .kv dt { color: var(--ink-3); }
+  .kv dd { margin: 0; }
+  pre { background: var(--sunk); border-radius: var(--radius-s); padding: 10px; font-size: .78rem; overflow: auto; white-space: pre-wrap; margin: 6px 0 0; }
+  .check { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .check:last-child { border-bottom: 0; }
+  details summary { cursor: pointer; font-size: .85rem; color: var(--ink-2); font-weight: 600; }
+  .graph text { font: 600 13px var(--body); fill: var(--ink); }
+  .graph .w { font: 12px var(--body); fill: var(--ink-2); }
+  .total { font-family: var(--display); font-size: 2rem; }
+  footer { margin-top: 56px; color: var(--ink-3); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="wordmark">campus<span>·</span>intros <span style="color:var(--ink-3);font-family:var(--body);font-size:.95rem;font-weight:500">evaluation</span></div>
+    <a class="btn" href="/app">Open the app demo</a>
+    <a class="btn quiet" href="/docs">API docs</a>
+  </header>
+  <div class="banner" id="label">Loading…</div>
+  <h1>Does one good follow-up beat a fixed question?</h1>
+  <p class="muted" id="design" style="max-width:80ch"></p>
+
+  <section>
+    <h2>Experiments</h2>
+    <p class="lede">Every arm runs on the same simulated students and weeks with common random numbers. Rates are per 100 assigned introductions with 95% Wilson intervals; n is shown for each arm.</p>
+    <div class="panel scroll"><table id="arms"></table></div>
+    <div class="grid2" style="margin-top:18px" id="compare"></div>
+  </section>
+
+  <section>
+    <h2>Question value, live</h2>
+    <p class="lede">The same endpoint the app uses (<code>GET /api/students/{id}/next-question</code>, dry run). For each question: expected best score after the answer, minus the expected score of keeping the current recommendation under the same answer scenarios, minus the question cost.</p>
+    <div class="controls"><label for="evPerson" class="small muted">Persona</label><select id="evPerson"></select><span class="small muted" id="evReason"></span></div>
+    <div class="grid2"><div class="panel scroll"><table id="evTable"></table></div><div class="panel" id="evDetail"></div></div>
+  </section>
+
+  <section>
+    <h2>Allocation</h2>
+    <p class="lede">Greedy takes the best edge first and can strand good pairs. Maximum-weight matching optimizes the whole batch. Totals below are illustrative optimization scores (sums of edge weights), not predicted outcomes.</p>
+    <div class="grid2">
+      <div class="panel"><h3>Benchmark, one slot per person</h3><div id="bench"></div></div>
+      <div class="panel"><h3>Run a batch on the demo database</h3>
+        <div class="controls">
+          <select id="bCity"><option>Bay Area</option><option>Southern California</option></select>
+          <select id="bSlots"><option value="1">1 slot</option><option value="2">2 slots (integer program)</option></select>
+          <button class="btn primary" id="bRun">Compare greedy and global</button>
+        </div>
+        <div id="batchOut" class="small muted">Uses everyone with an active check-in. Nothing is saved.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Outcome models</h2>
+    <p class="lede">Logistic regression (scikit-learn) against the hand-set rules baseline, on a chronological holdout. Features come from snapshots stored at recommendation time.</p>
+    <div class="grid2" id="models"></div>
+  </section>
+
+  <section>
+    <h2>Extraction</h2>
+    <p class="lede" id="exLede"></p>
+    <div class="grid2"><div class="panel scroll"><table id="exTable"></table></div><div class="panel" id="exExamples"></div></div>
+  </section>
+
+  <section>
+    <h2>Demonstration checks</h2>
+    <p class="lede">Scripted scenarios on the fictional personas, run live through the engine with the active models.</p>
+    <div class="panel" id="checks"></div>
+  </section>
+
+  <footer>All institutions and people are fictional. Simulated results show the engine works as designed; they are not evidence of real-world effects. Measure the effect with a real pilot.</footer>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = async (p, o) => { const r = await fetch(p, o); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText); return r.json(); };
+const ARM_LABEL = {
+  adaptive_planaware_global: "Adaptive follow-up · plan-aware · global (base)",
+  fixed_followup: "Fixed follow-up (same budget)",
+  checkin_only: "Check-in only, no follow-up",
+  profile_only_ranking: "Profile-only ranking",
+  greedy_allocation: "Greedy allocation",
+};
+const rate = m => m && m.per_100 != null ? `${m.per_100}<span class="ci">${m.ci95[0]}–${m.ci95[1]}</span>` : "–";
+
+async function loadReport() {
+  let r;
+  try { r = await api("/api/eval/report"); } catch (e) { $("#label").textContent = e.message; return; }
+  $("#label").textContent = r.label;
+  const d = r.design;
+  $("#design").innerHTML = `${r.population.students} simulated students at ${r.population.institutions} fictional institutions (seed ${r.seed}). History ${esc(d.history_weeks)}; models trained on ${esc(d.model_training)}; experiments in ${esc(d.evaluation_weeks)}. Budget: ${esc(d.question_budget)}. The fixed arm always asks <b>${esc(d.fixed_followup_question)}</b>, ${esc(d.fixed_question_rule)}.`;
+  const arms = r.arms;
+  $("#arms").innerHTML = `<tr><th>Arm</th><th class="n">Assigned</th><th class="n">Mutual yes /100</th><th class="n">Accepted plans /100</th><th class="n">incl. re-plans</th><th class="n">View rate %</th><th class="n">Eligible coverage %</th><th class="n">Follow-ups / check-in</th><th class="n">Low-value skips</th></tr>` +
+    Object.keys(ARM_LABEL).filter(k => arms[k]).map(k => [k, arms[k]]).map(([k, m]) => `<tr class="${k.startsWith("adaptive") ? "base" : ""}"><td>${esc(ARM_LABEL[k] || k)}</td>
+      <td class="n">${m.assigned_introductions}</td><td class="n">${rate(m.mutual_yes_per_100)}</td><td class="n">${rate(m.accepted_plans_per_100)}</td>
+      <td class="n">${rate(m.accepted_plans_incl_replan_per_100)}</td><td class="n">${rate(m.view_rate)}</td><td class="n">${rate(m.eligible_user_coverage)}</td>
+      <td class="n">${m.followups_asked_per_participant}</td><td class="n">${m.followups_skipped_low_value}</td></tr>`).join("");
+  const C = r.comparisons, titles = {
+    fixed_vs_adaptive_questions: "Fixed vs adaptive follow-up", checkin_only_vs_adaptive: "No follow-up vs adaptive",
+    profile_only_vs_plan_aware: "Profile-only vs plan-aware ranking", greedy_vs_global_allocation: "Greedy vs global allocation" };
+  $("#compare").innerHTML = Object.entries(C).map(([k, c]) => `<div class="panel"><h3>${titles[k]}</h3>${dotPlot(c)}</div>`).join("");
+  models(r.models);
+  extraction(r.extraction);
+  bench(r.matching_benchmark);
+}
+
+function dotPlot(c) {
+  const keys = Object.keys(c.metrics).filter(k => k !== "view_rate"), [a, b] = c.arms;
+  const W = 520, rowH = 46, H = keys.length * rowH + 30, x0 = 170, x1 = W - 20;
+  const vals = keys.flatMap(k => [c.metrics[k][a], c.metrics[k][b]].flatMap(m => m.ci95 || []));
+  const max = Math.ceil(Math.max(...vals) / 10) * 10 || 10, sx = v => x0 + (x1 - x0) * v / max;
+  const label = { mutual_yes_per_100: "Mutual yes /100", accepted_plans_per_100: "Plans /100", accepted_plans_incl_replan_per_100: "Plans incl. re-plan", eligible_user_coverage: "Coverage %" };
+  let g = "";
+  keys.forEach((k, i) => {
+    const y = 20 + i * rowH;
+    g += `<text x="0" y="${y + 14}">${label[k] || k}</text>`;
+    [[a, "var(--ink-3)", 8], [b, "var(--accent)", 22]].forEach(([arm, col, dy]) => {
+      const m = c.metrics[k][arm];
+      g += `<line x1="${sx(m.ci95[0])}" x2="${sx(m.ci95[1])}" y1="${y + dy}" y2="${y + dy}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="${sx(m.per_100)}" cy="${y + dy}" r="5" fill="${col}"/><text x="${sx(m.ci95[1]) + 6}" y="${y + dy + 4}">${m.per_100}</text>`;
+    });
+  });
+  g += `<text x="${x0}" y="${H - 2}">0</text><text x="${x1 - 14}" y="${H - 2}">${max}</text>`;
+  const n = m => c.metrics[keys[0]][m].n;
+  return `<div class="dots"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Comparison with 95% intervals">${g}</svg></div>
+    <p class="small muted"><span style="color:var(--ink-3)">●</span> ${esc(ARM_LABEL[a] || a)} (n=${n(a)}) &nbsp; <span style="color:var(--accent)">●</span> ${esc(ARM_LABEL[b] || b)} (n=${n(b)}). Lines are 95% intervals. Simulated.</p>`;
+}
+
+function models(ms) {
+  const name = { interest: "Mutual interest | both viewed", profile: "Mutual interest, profile features only", plan: "Plan acceptance | mutual interest, plan shown" };
+  $("#models").innerHTML = Object.entries(ms).map(([k, m]) => {
+    const L = m.holdout_logistic, R = m.holdout_rules_baseline, coefs = Object.entries(m.coefficients).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    const maxc = Math.max(...coefs.map(c => Math.abs(c[1]))) || 1;
+    return `<div class="panel"><h3>${name[k]}</h3>
+      <table class="num"><tr><th></th><th class="n">AUC</th><th class="n">Log loss</th><th class="n">Brier</th><th class="n">Mean pred.</th></tr>
+      <tr><td>Logistic</td><td class="n">${L.auc}</td><td class="n">${L.log_loss}</td><td class="n">${L.brier}</td><td class="n">${L.mean_prediction}</td></tr>
+      <tr><td>Rules baseline</td><td class="n">${R.auc}</td><td class="n">${R.log_loss}</td><td class="n">${R.brier}</td><td class="n">${R.mean_prediction}</td></tr></table>
+      <p class="small muted" style="margin:8px 0">Train n=${m.train_n} (weeks ${m.train_weeks}); holdout n=${L.n}, base rate ${L.base_rate} (weeks ${m.holdout_weeks}).</p>
+      <details><summary>Standardized coefficients</summary><table>${coefs.map(([f, c]) => `<tr><td>${f}</td><td class="n">${c.toFixed(3)}</td>
+        <td><span class="barwrap"><span class="bar ${c < 0 ? "neg" : ""}" style="display:block;width:${Math.abs(c) / maxc * 100}%"></span></span></td></tr>`).join("")}</table></details></div>`;
+  }).join("");
+}
+
+function extraction(x) {
+  $("#exLede").textContent = `${x.label}. n=${x.n_texts} texts. Ambiguous phrases (“this weekend”) should stay unset; they did ${x.ambiguous_left_unset.per_100}% of the time (n=${x.ambiguous_left_unset.n}).`;
+  $("#exTable").innerHTML = `<tr><th>Field</th><th class="n">Correct %</th><th class="n">n</th></tr>` +
+    Object.entries(x.field_accuracy).map(([f, m]) => `<tr><td>${f} · simulated templates</td><td class="n">${rate(m)}</td><td class="n">${m.n}</td></tr>`).join("") +
+    (x.hand_labeled?.field_accuracy ? Object.entries(x.hand_labeled.field_accuracy).map(([f, m]) => `<tr><td>${f} · hand-labeled dev set</td><td class="n">${rate(m)}</td><td class="n">${m.n}</td></tr>`).join("") +
+      `<tr><td><b>All fields correct</b> · hand-labeled dev set</td><td class="n">${rate(x.hand_labeled.all_fields_correct)}</td><td class="n">${x.hand_labeled.all_fields_correct.n}</td></tr>` : "");
+  $("#exExamples").innerHTML = `<h3>Samples</h3>` + x.examples.slice(0, 4).map(e => `<p class="small"><b>“${esc(e.text)}”</b></p><pre>${esc(JSON.stringify(e.proposed))}</pre>`).join("");
+}
+
+function bench(b) {
+  const pos = { A: [60, 40], B: [260, 40], C: [60, 170], D: [260, 170] };
+  const draw = (alloc, title) => {
+    const chosen = new Set(alloc.pairs.map(p => [p.a, p.b].sort().join("")));
+    const lines = b.edges.map(e => { const [p, q] = [pos[e.a], pos[e.b]], on = chosen.has([e.a, e.b].sort().join(""));
+      return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${on ? "var(--accent)" : "var(--line)"}" stroke-width="${on ? 4 : 2}"/>
+        <text class="w" x="${(p[0] + q[0]) / 2 + 6}" y="${(p[1] + q[1]) / 2 - 6}">${e.weight}</text>`; }).join("");
+    const nodes = Object.entries(pos).map(([k, [x, y]]) => `<circle cx="${x}" cy="${y}" r="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="${x - 5}" y="${y + 5}">${k}</text>`).join("");
+    return `<div><p class="small muted">${title}</p><svg class="graph" viewBox="0 0 320 210" style="width:100%;max-width:320px">${lines}${nodes}</svg>
+      <div class="total num">${alloc.total.toFixed(2)}</div><p class="small muted">${alloc.pairs.map(p => `${p.a}–${p.b} ${p.score}`).join(" + ")}</p></div>`;
+  };
+  $("#bench").innerHTML = `<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${draw(b.greedy, "Greedy")}${draw(b.global_matching, "Global matching")}</div>
+    <p class="small muted">${esc(b.label)}. The integer program agrees: ${b.integer_program.total.toFixed(2)}.</p>`;
+}
+
+async function evPeople() {
+  const ps = await api("/api/students?demo=true");
+  $("#evPerson").innerHTML = ps.map(p => `<option value="${p.id}">${esc(p.name)} · ${esc(p.school)}</option>`).join("");
+  $("#evPerson").onchange = ev; ev();
+}
+async function ev() {
+  const d = await api(`/api/students/${$("#evPerson").value}/next-question?dry_run=true`);
+  $("#evReason").textContent = d.reason;
+  if (!d.breakdown.length) { $("#evTable").innerHTML = `<tr><td class="muted">${esc(d.reason)}</td></tr>`; $("#evDetail").innerHTML = ""; return; }
+  const max = Math.max(...d.breakdown.map(q => Math.abs(q.value)), 0.01);
+  $("#evTable").innerHTML = `<tr><th>Question</th><th>Scale</th><th class="n">E[best]</th><th class="n">E[keep]</th><th class="n">Cost</th><th class="n">Value</th><th></th></tr>` +
+    d.breakdown.map((q, i) => `<tr data-i="${i}" style="cursor:pointer" class="${q.question_id === d.ask ? "base" : ""}"><td>${esc(q.text)}</td><td>${q.target === "plan" ? "plan acceptance" : "mutual interest"}</td>
+      <td class="n">${q.expected_best.toFixed(3)}</td><td class="n">${q.expected_keep.toFixed(3)}</td><td class="n">${q.cost}</td><td class="n">${q.value.toFixed(3)}</td>
+      <td><span class="barwrap"><span class="bar ${q.value < d.min_gain ? "neg" : ""}" style="display:block;width:${Math.max(0, q.value) / max * 100}%"></span></span></td></tr>`).join("");
+  const show = i => { const q = d.breakdown[i];
+    $("#evDetail").innerHTML = `<h3>${esc(q.text)}</h3><dl class="kv"><dt>Current pick</dt><dd>${esc(q.current_item)} (${q.current_score})</dd>
+      <dt>Probabilities</dt><dd>${esc(q.probability_source)}</dd><dt>Gross gain</dt><dd class="num">${q.gross_gain}</dd><dt>Net value</dt><dd class="num">${q.value} (threshold ${d.min_gain})</dd></dl>
+      <table style="margin-top:10px"><tr><th>Answer</th><th class="n">P</th><th>Best after answer</th><th class="n">Best</th><th class="n">Keep current</th><th class="n">Gain</th></tr>
+      ${q.scenarios.map(s => `<tr><td>${s.answer}</td><td class="n">${s.probability}</td><td>${esc(s.best_item)}</td><td class="n">${s.best_score}</td><td class="n">${s.current_item_score}</td><td class="n">${s.gain}</td></tr>`).join("")}</table>`; };
+  document.querySelectorAll("#evTable tr[data-i]").forEach(tr => tr.onclick = () => show(tr.dataset.i));
+  show(0);
+}
+
+$("#bRun").onclick = async () => {
+  const out = $("#batchOut"); out.textContent = "Running…";
+  const r = await api("/api/batches", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ method: "global", slots: Number($("#bSlots").value), city: $("#bCity").value }) });
+  const t = r.same_edges_totals;
+  out.innerHTML = `<dl class="kv"><dt>Pool</dt><dd>${r.pool} students with a check-in, ${r.edges} eligible pairs</dd>
+    <dt>Greedy total</dt><dd class="num">${t.greedy}</dd><dt>Global total</dt><dd class="num"><b>${t.global}</b></dd>
+    <dt>Coverage</dt><dd>${r.matched_users} of ${r.users_with_an_edge} users with an eligible pair (${(r.coverage * 100).toFixed(1)}%)</dd>
+    <dt>Blocking pairs</dt><dd>greedy ${r.blocking_pairs.greedy}, global ${r.blocking_pairs.global} (pairs who'd both rather have each other than their match)</dd></dl>
+    <p class="small muted" style="margin-top:8px">${esc(r.label)}</p>
+    <table style="margin-top:8px">${r.top_pairs.slice(0, 5).map(p => `<tr><td>${esc(p.a)} & ${esc(p.b)}</td><td class="n">${p.score}</td><td>${p.cross_campus ? '<span class="tag">cross-campus</span>' : ""}</td></tr>`).join("")}</table>`;
+};
+
+async function checks() {
+  const cs = await api("/api/eval/scenarios");
+  $("#checks").innerHTML = cs.map(c => `<div class="check"><span class="tag ${c.passed ? "good" : "bad"}">${c.passed ? "Pass" : "Fail"}</span>
+    <div><b>${esc(c.scenario)}</b><details><summary>Details</summary><pre>${esc(JSON.stringify(c.detail, null, 2))}</pre></details></div></div>`).join("");
+}
+
+loadReport(); evPeople(); checks();
+</script>
+</body>
+</html>

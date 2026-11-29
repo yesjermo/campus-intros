@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Lab</title>
+<link rel="stylesheet" href="/static/base.css">
+<style>
+  :root { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --truth: #2a2420; }
+  @media (prefers-color-scheme: dark) { :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --truth: #f2ebe3; } }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+  .wordmark { font-family: var(--display); font-size: 1.25rem; margin-right: auto; }
+  .wordmark span { color: var(--accent); }
+  .banner { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 12px 14px; font-size: .92rem; }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 18px 0 6px; }
+  section { margin-top: 40px; }
+  section > h2 { font-size: 1.45rem; margin-bottom: 4px; }
+  .lede { color: var(--ink-2); max-width: 74ch; margin-bottom: 14px; }
+  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; min-width: 0; }
+  .panel h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .player { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .player select { width: auto; }
+  .player input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+  .wk { font-family: var(--display); font-size: 1.6rem; min-width: 6.5ch; }
+  .brow { display: grid; grid-template-columns: 8.5rem 1fr 3.2rem; gap: 10px; align-items: center; padding: 5px 0; font-size: .88rem; }
+  .brow .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .track { position: relative; height: 14px; background: var(--sunk); border-radius: 7px; }
+  .track .band { position: absolute; top: 2px; bottom: 2px; background: color-mix(in oklab, var(--accent) 32%, transparent); border-radius: 5px; transition: left .5s var(--ease), width .5s var(--ease); }
+  .track .dot { position: absolute; top: 1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); transition: left .5s var(--ease); }
+  .track .truth { position: absolute; top: -3px; width: 2px; height: 20px; margin-left: -1px; background: var(--truth); }
+  .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--ink-2); margin: 6px 0 10px; }
+  .key i { display: inline-block; vertical-align: middle; margin-right: 5px; }
+  .intro { border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px; margin-bottom: 10px; }
+  .intro.novel { border: 1.5px dashed var(--accent); }
+  .intro .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: .85rem; margin-top: 6px; }
+  .kv dt { color: var(--ink-3); } .kv dd { margin: 0; }
+  .logline { font-size: .84rem; color: var(--ink-2); padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .logline b { color: var(--ink); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart text { font: 11px var(--body); fill: var(--ink-3); }
+  .chart .lab { font: 600 11px var(--body); fill: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--ink-2); margin-bottom: 8px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: .78rem; padding: 8px 10px; border-radius: 8px; opacity: 0; transition: opacity .15s; z-index: 10; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  .how p { color: var(--ink-2); font-size: .92rem; margin-top: 6px; }
+  code { font-size: .85em; }
+  footer { margin-top: 48px; color: var(--ink-3); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="wordmark">campus<span>·</span>intros <span style="color:var(--ink-3);font-family:var(--body);font-size:.95rem">learning lab</span></div>
+    <a class="btn" href="/app">App demo</a><a class="btn quiet" href="/dashboard">Evaluation</a>
+  </header>
+  <div class="banner" id="label">Loading…</div>
+  <h1>Watch the engine learn one student.</h1>
+  <p class="lede" id="design"></p>
+
+  <section>
+    <h2 style="position:absolute;left:-9999px">One student, week by week</h2>
+    <div class="player">
+      <select id="who" aria-label="Simulated student"></select>
+      <button class="btn primary" id="play">Play</button>
+      <span class="wk" id="wk">Week 1</span>
+      <input type="range" id="week" min="1" max="16" value="1" aria-label="Week">
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h3>What it believes vs the hidden truth</h3>
+        <div class="key"><span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>belief</span>
+          <span><i style="width:18px;height:8px;border-radius:4px;background:color-mix(in oklab, var(--accent) 32%, transparent)"></i>how unsure (90%)</span>
+          <span><i style="width:2px;height:14px;background:var(--truth)"></i>hidden truth (simulator only)</span></div>
+        <div class="field-label">Free at this time</div><div id="windows"></div>
+        <div class="field-label" style="margin-top:12px">Enjoys this activity</div><div id="acts"></div>
+        <p class="small muted" style="margin-top:8px" id="budget"></p>
+      </div>
+      <div class="panel">
+        <h3>This week</h3>
+        <div id="question"></div>
+        <div id="intros" style="margin-top:12px"></div>
+        <h3 style="margin-top:16px">What changed its mind</h3>
+        <div id="log"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Learning curves, all students</h2>
+    <p class="lede">Five policies replay the same 16 weeks for the same simulated students (common random numbers), each starting cold. Hover a chart for weekly values.</p>
+    <div class="legend" id="legend"></div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="panel scroll"><h3>By policy</h3><table id="arms"></table></div>
+    <div class="grid" style="margin-top:18px">
+      <div class="panel scroll"><h3>What each learned signal adds to accuracy</h3><table id="ablation"></table>
+        <p class="small muted" style="margin-top:8px" id="ablNote"></p></div>
+      <div class="panel"><h3>Reading these results</h3><div id="reading" class="small" style="display:grid;gap:8px"></div></div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <h2>Which method wins where</h2>
+    <p class="lede" id="mLede">Loading…</p>
+    <div class="panel scroll"><h3>Recommendation per outcome (deployed)</h3><table id="mRecs"></table></div>
+    <div class="grid" style="margin-top:18px">
+      <div class="panel scroll"><h3>Accuracy: mutual interest</h3><table id="mPredI"></table></div>
+      <div class="panel scroll"><h3>Accuracy: plan acceptance</h3><table id="mPredP"></table></div>
+    </div>
+    <div class="panel scroll" style="margin-top:18px"><h3>Matchmaking: same edges, scored against the truth</h3><table id="mAlloc"></table></div>
+    <p class="small muted" style="margin-top:10px">Data for a real Gen Z pilot: see docs/GENZ_DATA_PLAN.md in the project.</p>
+  </section>
+
+  <section id="policy">
+    <h2>Weekly policy: a Markov decision process</h2>
+    <p class="lede" id="polLede">Loading…</p>
+    <div class="grid">
+      <div class="panel"><h3>The decision</h3><dl class="kv" id="polDesign"></dl></div>
+      <div class="panel"><h3>Students still using the app</h3><div class="legend" id="polLegend"></div><div class="chart" id="polChart"></div></div>
+    </div>
+    <div class="panel scroll" style="margin-top:18px"><h3>Every reinforcement-learning family on unseen simulated students</h3><table id="polTable"></table>
+      <p class="small muted" style="margin-top:8px" id="polDeployed"></p></div>
+    <div class="panel scroll" style="margin-top:18px"><h3>Data efficiency: return when trained on part of the logged students</h3><table id="polEff"></table></div>
+    <div class="grid" style="margin-top:18px">
+      <div class="panel scroll"><h3>What tabular Q-learning learned</h3><table id="polRules"></table>
+        <p class="small muted" style="margin-top:8px">Most-visited states in the logged data and the action with the highest learned long-run value.</p></div>
+      <div class="panel scroll"><h3>Judging policies before using them</h3><table id="polOpe"></table>
+        <p class="small muted" style="margin-top:8px" id="polOpeNote"></p></div>
+    </div>
+    <div class="panel scroll" style="margin-top:18px"><h3>Live: what the learned policy would do for the demo students now</h3><table id="polLive"></table></div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="panel"><h3>Habits</h3><p>Each student has a belief for every time slot and activity: a Beta distribution that starts at the population rate and moves with each in-app action (a check-in, a follow-up answer, a plan accepted or moved). Evidence fades with a 90-day half-life. The belief replaces the population guess wherever nothing is confirmed this week, and it personalises the follow-up question's answer probabilities, so a confident habit makes its question nearly worthless to ask.</p></div>
+      <div class="panel"><h3>Taste vectors</h3><p>Every like, skip, yes and pass trains a small "vibe" vector per student: <code>logit P(u likes v) = μ + pickiness<sub>u</sub> + appeal<sub>v</sub> + vibe<sub>u</sub>·vibe<sub>v</sub></code>, fit by L-BFGS with L2. Their dot product is a feature of the mutual-interest model and captures chemistry no profile field describes.</p></div>
+      <div class="panel"><h3>Q-learning and fitted Q</h3><p>Each week, for each student, the engine picks one of six actions: whether to ask a follow-up, and what second introduction to give (none, the next best, or something different). Q-learning learns the long-run value of each action in each state from logged weeks, so it can pay a small cost now (a question, an exploratory pick) for more dates later. Neural fitted Q is the batch form of DQN: a small network estimates those values, trained against a frozen copy of itself.</p></div>
+      <div class="panel"><h3>Something different</h3><p>The second introduction must be new for both people (activity, school, stage or interests unlike their history) and still have predicted interest of at least 25%. Among those, Thompson sampling draws each pair's score from the model's posterior, with extra spread for students the taste model has seen little of. So it explores where it's unsure, not at random, and never bends blocks, dealbreakers or discovery settings.</p></div>
+    </div>
+  </section>
+  <footer>All students are fictional and all outcomes simulated. The "hidden truth" exists only because this is a simulation; a real deployment never sees it.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WIN = { weekday_eve: "Weekday evening", fri_eve: "Friday evening", sat_aft: "Saturday afternoon", sat_eve: "Saturday evening", sun_aft: "Sunday afternoon", sun_eve: "Sunday evening" };
+const ACT = { coffee: "Coffee", food: "Food spot", outdoors: "Walk or hike", arts: "Museum or gallery", games: "Board games", music: "Live music", workout: "Climbing or a run", drinks: "Drinks at a bar" };
+const ARMS = [["static", "Static (no learning)", "--s1"], ["learning_nightly_taste", "Learning, taste refit nightly only", "--s5"], ["learning", "Learning, live taste", "--s2"], ["learning_novel", "Learning + novel pick", "--s3"], ["learning_thompson", "Learning + Thompson novel pick", "--s4"]];
+let R, timer = null;
+
+fetch("/api/eval/learning").then(r => r.ok ? r.json() : Promise.reject(r.statusText)).then(init).catch(e => $("#label").textContent = "No learning report yet: run python -m intros.cli learning");
+
+function init(r) {
+  R = r;
+  $("#label").textContent = r.label;
+  $("#design").textContent = `${r.students} simulated students, ${r.weeks} weeks. ${r.design.slots}; ${r.design.browse}; ${r.design.refits}. The student below is shown under the "Learning + Thompson" policy.`;
+  const ids = Object.keys(r.tracked);
+  $("#who").innerHTML = ids.map(id => { const t = r.tracked[id]; return `<option value="${id}">${esc(t.name)} · ${esc(t.school)} · ${esc(t.stage)}</option>`; }).join("");
+  $("#week").max = r.weeks;
+  $("#who").onchange = show; $("#week").oninput = show;
+  $("#play").onclick = togglePlay;
+  show(); charts(); tables();
+  loadPolicy(); loadMethods();
+}
+async function loadMethods() {
+  let M;
+  try { const r = await fetch("/api/eval/methods"); if (!r.ok) throw 0; M = await r.json(); }
+  catch { $("#mLede").textContent = "No methods report yet: run python -m intros.cli methods"; return; }
+  $("#mLede").textContent = M.label;
+  $("#mRecs").innerHTML = `<tr><th>Outcome</th><th>Choice</th><th>Why</th></tr>` + M.recommendations.map(r => `<tr><td>${esc(r.outcome)}</td><td><b>${esc(r.choice)}</b></td><td class="small">${esc(r.why)}</td></tr>`).join("");
+  const predTable = (b) => `<tr><th>Model</th><th class="n">Log loss</th><th class="n">AUC</th><th class="n">Brier</th><th class="n">Calibration error</th><th class="n">Fit s</th></tr>` +
+    Object.entries(b.results).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v.log_loss}</td><td class="n">${v.auc}</td><td class="n">${v.brier}</td><td class="n">${v.ece}</td><td class="n">${v.fit_seconds}</td></tr>`).join("") +
+    `<tr><td colspan="6" class="small muted">train n=${b.train_n}, chronological holdout n=${b.test_n}. Lower log loss, Brier and calibration error are better.</td></tr>`;
+  $("#mPredI").innerHTML = predTable(M.prediction["mutual interest"]);
+  $("#mPredP").innerHTML = predTable(M.prediction["plan acceptance"]);
+  $("#mAlloc").innerHTML = `<tr><th>Method</th><th class="n">True expected mutual / batch</th><th class="n">Introductions</th><th class="n">Coverage %</th><th class="n">Blocking pairs</th><th class="n">ms / batch</th></tr>` +
+    Object.entries(M.allocation).map(([k, v]) => `<tr><td>${k === "global" ? "global max-weight matching" : "greedy"}</td><td class="n">${v.true_expected_mutual_per_batch}</td><td class="n">${v.introductions_per_batch}</td><td class="n">${v.coverage_pct}</td><td class="n">${v.blocking_pairs_per_batch}</td><td class="n">${v.ms_per_batch}</td></tr>`).join("");
+}
+function togglePlay() {
+  if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "Play"; return; }
+  if (+$("#week").value >= R.weeks) $("#week").value = 1;
+  $("#play").textContent = "Pause";
+  timer = setInterval(() => { const w = +$("#week").value; if (w >= R.weeks) { togglePlay(); return; } $("#week").value = w + 1; show(); }, 1400);
+  show();
+}
+const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
+function bar(label, b, truth) {
+  const lo = b.lo ?? b.p, hi = b.hi ?? b.p;
+  return `<div class="brow"><span>${label}</span><div class="track" title="belief ${pct(b.p)}, truth ${truth == null ? "–" : pct(truth)}">
+    ${b.p == null ? "" : `<div class="band" style="left:${lo * 100}%;width:${(hi - lo) * 100}%"></div><div class="dot" style="left:${b.p * 100}%"></div>`}
+    ${truth == null ? "" : `<div class="truth" style="left:${truth * 100}%"></div>`}</div><span class="pct">${pct(b.p)}</span></div>`;
+}
+function show() {
+  const t = R.tracked[$("#who").value], w = +$("#week").value, d = t.weeks[w - 1];
+  $("#wk").textContent = `Week ${w}`;
+  $("#windows").innerHTML = Object.entries(d.beliefs.windows).map(([k, b]) => bar(WIN[k], b, b.truth)).join("");
+  $("#acts").innerHTML = Object.entries(d.beliefs.activities).map(([k, b]) => bar(ACT[k], { p: b.p }, b.truth ? 1 : 0)).join("");
+  $("#budget").textContent = d.beliefs.budget ? `Budget belief: ${Object.entries(d.beliefs.budget).map(([k, v]) => `${k} ${pct(v)}`).join(" · ")} (truth: ${d.beliefs.budget_truth})` : "";
+  const q = d.question;
+  $("#question").innerHTML = !d.checked_in ? `<p class="muted">Didn't check in this week. Beliefs carry over.</p>` :
+    q?.asked ? `<p><b>Asked:</b> “${esc(q.asked)}”</p><p class="small muted">${esc(q.reason)}</p>` :
+    `<p><b>No follow-up asked.</b></p><p class="small muted">${esc(q?.reason || "")}</p>`;
+  if (q?.top?.length) $("#question").innerHTML += `<p class="small muted">${q.top.map(x => `${esc(x.q)} ${x.value.toFixed(3)} (${esc(x.source)})`).join(" · ")}</p>`;
+  $("#intros").innerHTML = d.introductions.length ? d.introductions.map(i => `<div class="intro ${i.novel ? "novel" : ""}">
+      <div class="top"><b>${i.slot === "best" ? "Best match" : i.novel ? "Something different" : "Second pick"}: ${esc(i.with)}</b>
+      <span class="tag ${i.mutual ? "good" : ""}">${i.mutual ? (i.plan_accepted ? "mutual · plan accepted" : i.replan ? "mutual · plan moved" : "mutual") : `${esc(i.you || "–")} / ${esc(i.them || "–")}`}</span></div>
+      ${i.novelty_reasons.length ? `<p class="small" style="margin-top:4px">${esc(i.novelty_reasons.join("; "))}</p>` : ""}
+      <dl class="kv"><dt>Plan</dt><dd>${esc(i.plan || "chat first")}</dd><dt>Model said</dt><dd class="num">${pct(i.p_mean)} mutual</dd><dt>Truth was</dt><dd class="num">${pct(i.p_true)} (simulator only)</dd></dl></div>`).join("")
+    : `<p class="small muted">No introductions this week.</p>`;
+  $("#log").innerHTML = d.log.length ? d.log.slice(-8).reverse().map(l => `<div class="logline"><b>${esc(WIN[l.key] || ACT[l.key] || l.key)}</b> ${l.before == null ? "" : pct(l.before) + " → "}${pct(l.after)} · ${esc(l.reason)}</div>`).join("") : `<p class="small muted">No new evidence this week.</p>`;
+}
+
+const METRICS = [
+  ["regret_per_100_users", "Regret vs best possible matching", "lost expected mutual matches per 100 students, best slot · lower is better"],
+  ["auc_model", "Prediction accuracy (AUC)", "mutual interest, introductions both people viewed · dashed: ceiling"],
+  ["habit_error", "Habit error", "mean |belief − true P(free)| per time slot · lower is better"],
+  ["questions_per_checkin", "Follow-ups per check-in", "budget is at most 1"],
+  ["met_per_100", "Dates that happened", "'We met' per 100 introductions"],
+  ["blocking_pairs", "Blocking pairs (best-match slot)", "pairs who'd both rather have each other than their match · lower is more stable"],
+];
+function charts() {
+  $("#legend").innerHTML = ARMS.map(([, l, c]) => `<span><i style="background:var(${c})"></i>${l}</span>`).join("");
+  $("#charts").innerHTML = METRICS.map(([k, t, s], i) => `<div class="panel chart"><h3>${t}</h3><p class="small muted" style="margin:-6px 0 8px">${s}</p><div id="c${i}"></div></div>`).join("");
+  METRICS.forEach(([k], i) => line($(`#c${i}`), k));
+}
+function smooth(v) { return v.map((x, i) => { const s = v.slice(Math.max(0, i - 1), i + 2).filter(y => y != null); return s.length ? s.reduce((a, b) => a + b) / s.length : null; }); }
+function line(el, key) {
+  const W = 460, H = 210, L = 38, Rm = 96, T = 8, B = 24;
+  const series = ARMS.map(([a, l, c]) => ({ a, l, c, v: smooth(R.weekly[a].map(w => w[key] ?? null)) }));
+  const ceil = key === "auc_model" ? smooth(R.weekly.learning.map(w => w.auc_ceiling ?? null)) : null;
+  const all = series.flatMap(s => s.v).concat(ceil || []).filter(x => x != null);
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.1 || 0.1; lo = Math.max(0, lo - pad); hi += pad;
+  const n = R.weeks, x = i => L + (W - L - Rm) * i / (n - 1), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const path = v => v.map((p, i) => p == null ? "" : `${i && v[i - 1] != null ? "L" : "M"}${x(i).toFixed(1)},${y(p).toFixed(1)}`).join("");
+  const ticks = [lo, (lo + hi) / 2, hi];
+  let g = ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t.toFixed(2)}</text>`).join("");
+  g += [1, Math.ceil(n / 2), n].map(wk => `<text x="${x(wk - 1)}" y="${H - 6}" text-anchor="middle">wk ${wk}</text>`).join("");
+  if (ceil) g += `<path d="${path(ceil)}" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 4"/><text class="lab" x="${W - Rm + 6}" y="${y(ceil[n - 1]) + 4}">ceiling</text>`;
+  const ends = series.map(s => ({ s, yy: y(s.v[n - 1]) })).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 12) ends[i].yy = ends[i - 1].yy + 12;
+  g += series.map(s => `<path d="${path(s.v)}" fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+  const short = l => l.replace("Learning + ", "+ ").replace(" (no learning)", "").replace("Learning, taste refit nightly only", "Nightly taste").replace("Learning, live taste", "Live taste");
+  g += ends.map(({ s, yy }) => `<text class="lab" x="${W - Rm + 6}" y="${yy + 4}">${short(s.l)}</text>`).join("");
+  g += `<line class="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--ink-3)" stroke-width="1" opacity="0"/><rect x="${L}" y="${T}" width="${W - L - Rm}" height="${H - T - B}" fill="transparent" class="hit"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${key} by week for four policies">${g}</svg>`;
+  const svg = el.querySelector("svg"), cross = svg.querySelector(".cross"), tip = $("#tip");
+  svg.querySelector(".hit").addEventListener("mousemove", e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(n - 1, Math.round((p.x - L) / (W - L - Rm) * (n - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
+    tip.innerHTML = `<b>Week ${i + 1}</b> (3-week average)<br>` + series.map(s => `<span style="color:var(${s.c})">●</span> ${s.l}: ${s.v[i] == null ? "–" : s.v[i].toFixed(3)}`).join("<br>") + (ceil ? `<br>ceiling: ${ceil[i]?.toFixed(3)}` : "");
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = e.clientY + 14 + "px"; tip.style.opacity = 1;
+  });
+  svg.querySelector(".hit").addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); tip.style.opacity = 0; });
+}
+const POL = [["random", "Random", "--s1"], ["current rules", "Current rules", "--s5"], ["current rules + something different", "Current + something different", "--s3"],
+  ["tabular Q-learning", "Tabular Q-learning", "--s2"], ["neural fitted Q (DQN-style)", "Neural fitted Q (DQN-style)", "--s4"],
+  ["off-policy REINFORCE", "Off-policy REINFORCE", "--s4"], ["advantage-weighted actor-critic", "Advantage-weighted actor-critic", "--s4"],
+  ["pessimistic model-based planning", "Pessimistic model-based", "--s4"]];
+async function loadPolicy() {
+  let P;
+  try { const r = await fetch("/api/eval/policy"); if (!r.ok) throw 0; P = await r.json(); }
+  catch { $("#polLede").textContent = "No policy report yet: run python -m intros.cli policy"; return; }
+  const d = P.design, E = P.evaluation;
+  $("#polLede").textContent = `${P.label} Policies were learned offline from ${d.logging}, then run on ${d.evaluation}.`;
+  $("#polDesign").innerHTML = [["Actions", d.actions.join(" · ")], ["State", d.state.join(" · ")], ["Reward", d.reward],
+    ["Dynamics", d.dynamics + " (simulator assumptions)"], ["Today's rule", d.current_rules], ["Discount", d.gamma]]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  const c = m => `${m.per_100}<span class="small muted"> (${m.ci95[0]}–${m.ci95[1]})</span>`;
+  const best = Math.max(...POL.map(([k]) => E[k]?.return_per_student ?? -1));
+  $("#polTable").innerHTML = `<tr><th>Policy</th><th>Family</th><th class="n">Train s</th><th class="n">Return per student</th><th class="n">Dates /100 student-weeks</th><th class="n">Mutual /100 student-weeks</th><th class="n">Questions per check-in</th><th class="n">Still active at end %</th><th>Most common action</th></tr>` +
+    POL.filter(([k]) => E[k]).map(([k, l]) => { const m = E[k], top = Object.entries(m.action_mix).sort((a, b) => b[1] - a[1])[0];
+      return `<tr${m.return_per_student === best ? ' class="base"' : ""}><td>${l}</td><td>${esc(m.family || "baseline")}</td><td class="n">${m.train_seconds ?? "–"}</td><td class="n">${m.return_per_student}<span class="small muted"> (${m.per_population_return.join(", ")})</span></td>
+      <td class="n">${c(m.dates_per_100_student_weeks)}</td><td class="n">${c(m.mutual_yes_per_100_student_weeks)}</td><td class="n">${m.questions_per_checkin}</td>
+      <td class="n">${c(m.still_active_at_end)}</td><td>${esc(top[0])} (${Math.round(top[1] * 100)}%)</td></tr>`; }).join("");
+  if (P.deployed_policy) $("#polDeployed").textContent = `Deployed: ${P.deployed_policy.name} (${P.deployed_policy.family}). Rule: ${P.deployed_policy.rule}.`;
+  if (P.data_efficiency) {
+    const de = P.data_efficiency;
+    $("#polEff").innerHTML = `<tr><th>Policy</th><th class="n">25% of data</th><th class="n">50%</th><th class="n">100%</th></tr>` +
+      Object.entries(de.returns).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v["25%"]}</td><td class="n">${v["50%"]}</td><td class="n">${v["100%"]}</td></tr>`).join("") +
+      `<tr><td>current rules (no training)</td><td class="n" colspan="3">${de.baseline_current_rules}</td></tr>`;
+  }
+  $("#polRules").innerHTML = `<tr><th>Student state</th><th class="n">Visits</th><th>Best action</th></tr>` +
+    P.tabular.table.map(r => `<tr><td>${esc(r.state)}</td><td class="n">${r.visits}</td><td>${esc(r.best)}</td></tr>`).join("");
+  $("#polOpe").innerHTML = `<tr><th>Policy</th><th class="n">Estimated return</th><th class="n">Effective sample size</th></tr>` +
+    Object.entries(P.off_policy_estimates).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v.estimate}</td><td class="n">${v.effective_sample_size} of ${v.trajectories}</td></tr>`).join("");
+  $("#polOpeNote").textContent = "Weighted importance sampling estimates a new policy's value from the randomly logged weeks, before anyone sees it. A small effective sample size means the estimate rests on very few students, so don't trust it; that is the honest state of off-policy evaluation over 12-week horizons, and why a pilot should log action probabilities from day one.";
+  // retention chart
+  $("#polLegend").innerHTML = [["Random", "--s1"], ["Current rules", "--s5"], ["Deployed policy", "--s2"]].map(([l, v]) => `<span><i style="background:var(${v})"></i>${l}</span>`).join("");
+  const W = 460, H = 200, L = 34, Rm = 110, T = 8, B = 22, n = d.weeks;
+  const dep = P.deployed_policy?.name;
+  const ser = [["random", "Random", "--s1"], ["current rules", "Current rules", "--s5"], [dep, "Deployed: " + (dep || ""), "--s2"]]
+    .filter(([k]) => k && E[k]).map(([k, l, v]) => ({ l, v, y: E[k].weekly_active_pct }));
+  const all = ser.flatMap(x => x.y), lo = Math.floor(Math.min(...all) / 5) * 5, hi = 100;
+  const X = i => L + (W - L - Rm) * i / (n - 1), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let g = [lo, (lo + hi) / 2, hi].map(t => `<line x1="${L}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${Math.round(t)}%</text>`).join("");
+  g += [1, Math.ceil(n / 2), n].map(w => `<text x="${X(w - 1)}" y="${H - 5}" text-anchor="middle">wk ${w}</text>`).join("");
+  const ends = ser.map(x => ({ x, yy: Y(x.y[n - 1]) })).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 12) ends[i].yy = ends[i - 1].yy + 12;
+  g += ser.map(x => `<path d="${x.y.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")}" fill="none" stroke="var(${x.v})" stroke-width="2" stroke-linejoin="round"/>`).join("");
+  g += ends.map(({ x, yy }) => `<text class="lab" x="${W - Rm + 6}" y="${yy + 4}">${x.l.replace(/^Deployed: .*/, "Deployed")}</text>`).join("");
+  $("#polChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of students still active by week, per policy">${g}</svg>`;
+  // live recommendations for demo students
+  const people = await (await fetch("/api/students?demo=true")).json();
+  const rows = [];
+  for (const p of people.slice(0, 6)) {
+    const r = await fetch(`/api/students/${p.id}/policy`);
+    if (r.ok) { const x = await r.json(); rows.push(`<tr><td>${esc(p.name)}</td><td>${esc(x.state)}</td><td><b>${esc(x.action)}</b></td><td class="n">${x.visits}</td></tr>`); }
+  }
+  $("#polLive").innerHTML = rows.length ? `<tr><th>Student</th><th>State the policy sees</th><th>Action</th><th class="n">Training visits</th></tr>` + rows.join("") : `<tr><td class="muted">No learned policy in the registry yet.</td></tr>`;
+}
+function tables() {
+  const c = m => m?.per_100 != null ? `${m.per_100}<span class="small muted"> (${m.ci95[0]}–${m.ci95[1]})</span>` : "–";
+  $("#arms").innerHTML = `<tr><th>Policy</th><th class="n">Intros</th><th class="n">Mutual /100</th><th class="n">Plans /100</th><th class="n">Met /100</th><th class="n">2nd slot mutual /100</th><th class="n">Novel mutual matches</th><th class="n">Regret (16 wk)</th><th class="n">AUC late (ceiling)</th><th class="n">Habit error</th></tr>` +
+    ARMS.map(([a, l]) => { const m = R.arms[a]; return `<tr><td>${l}</td><td class="n">${m.introductions}</td><td class="n">${c(m.mutual_per_100)}</td><td class="n">${c(m.accepted_plans_per_100)}</td><td class="n">${c(m.met_per_100)}</td>
+      <td class="n">${c(m.second_slot_mutual_per_100)}</td><td class="n">${m.novel_mutual_matches}</td><td class="n">${m.total_regret_best_slot}</td>
+      <td class="n">${m.auc_second_half} (${m.auc_ceiling_second_half})</td><td class="n">${m.habit_error_last_week}</td></tr>`; }).join("");
+  const A = R.ablation;
+  $("#ablation").innerHTML = `<tr><th>Mutual-interest features</th><th class="n">AUC</th><th class="n">Log loss</th></tr>` +
+    ["profile + check-in only", "+ habit activity affinity", "+ stated values", "+ prompt-topic likes", "+ taste vectors (all)", "ceiling (true probabilities)"].filter(k => A[k]).map(k => [k, A[k]]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v.auc}</td><td class="n">${v.log_loss ?? "–"}</td></tr>`).join("");
+  const m = R.arms, d = (a, b) => (A[a] && A[b]) ? (A[a].auc - A[b].auc) : null, f = x => x == null ? "–" : (x >= 0 ? "+" : "") + x.toFixed(3);
+  const dv = d("+ stated values", "+ habit activity affinity"), dt = d("+ prompt-topic likes", "+ stated values"),
+        dtaste = d("+ taste vectors (all)", "+ prompt-topic likes"), dh = d("+ habit activity affinity", "profile + check-in only");
+  const s2 = k => m[k]?.second_slot_mutual_per_100?.per_100;
+  const novelVsSafe = Math.max(s2("learning_novel") ?? 0, s2("learning_thompson") ?? 0) >= (s2("learning") ?? 0);
+  $("#reading").innerHTML = [
+    `<p><b>Learning cuts regret.</b> Against the best possible matching, the static engine lost ${m.static.total_regret_best_slot} expected mutual matches over 16 weeks; learning with taste refit nightly lost ${m.learning_nightly_taste?.total_regret_best_slot ?? "–"}; learning with live taste updates lost ${m.learning.total_regret_best_slot}.</p>`,
+    `<p><b>Dates that happened</b> ("We met"): ${m.static.met_per_100.per_100} per 100 introductions for the static engine vs ${m.learning.met_per_100.per_100} with learning (intervals ${m.static.met_per_100.ci95.join("–")} and ${m.learning.met_per_100.ci95.join("–")}).</p>`,
+    `<p><b>What adds accuracy</b> (AUC, held-out weeks): taste vectors ${f(dtaste)}, stated values ${f(dv)}, prompt-topic likes ${f(dt)}, habit activity affinity ${f(dh)}.</p>`,
+    `<p><b>"Something different"</b> reached ${s2("learning_novel")} (by mean) and ${s2("learning_thompson")} (Thompson) mutual per 100 vs ${s2("learning")} for the safe next-best pick: ${novelVsSafe ? "variety without losing matches" : "variety costs some matches in this run"}. It produced ${m.learning_novel.novel_mutual_matches} and ${m.learning_thompson.novel_mutual_matches} novel mutual matches.</p>`,
+    `<p><b>Stability vs total.</b> Global matching leaves about ${m.learning.blocking_pairs_per_week} blocking pairs a week (two people who'd both rather have each other) in exchange for a higher total; greedy is stable but makes fewer good matches.</p>`].join("");
+  $("#ablNote").textContent = `Fit on weeks ${A.train_weeks} (n=${A.train_n}) of the learning policy, tested on weeks ${A.test_weeks} (n=${A.test_n}). The ceiling uses the simulator's true probabilities.`;
+}
+</script>
+</body>
+</html>

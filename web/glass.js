@@ -1,11 +1,10 @@
-/* Glass effects shared by every page: a soft light that follows the pointer
-   across panes, and a one-time reveal as sections scroll in. Both are
-   decoration only; pages render fully without this file. */
+/* The one glass effect shared by every page: a soft light that follows the
+   pointer across panes (mouse and trackpad only). Pages render fully without it. */
 (() => {
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (fine) {
+  if (!fine) return;
+  {
     document.addEventListener("pointermove", (e) => {
       const pane = e.target.closest && e.target.closest(".panel, .glass");
       if (!pane) return;
@@ -14,20 +13,4 @@
       pane.style.setProperty("--my", `${e.clientY - r.top}px`);
     }, { passive: true });
   }
-
-  const wrap = document.querySelector(".wrap");
-  if (still || !wrap || !("IntersectionObserver" in window)) return;
-  const items = [...wrap.children].filter((el) => el.matches("section, .grid, .grid2"));
-  const io = new IntersectionObserver((entries) => {
-    for (const en of entries) {
-      if (!en.isIntersecting) continue;
-      en.target.classList.add("in");
-      io.unobserve(en.target);
-    }
-  }, { rootMargin: "0px 0px -6% 0px" });
-  document.documentElement.classList.add("reveal-on");
-  items.forEach((el) => io.observe(el));
-  // never leave content hidden: reveal everything for printing or after a while
-  addEventListener("beforeprint", () => items.forEach((el) => el.classList.add("in")));
-  setTimeout(() => items.forEach((el) => el.classList.add("in")), 6000);
 })();

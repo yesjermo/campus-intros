@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Lab</title>
-<link rel="stylesheet" href="/static/base.css?v=glass2">
+<link rel="stylesheet" href="/static/base.css?v=glass3">
 <style>
   :root { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --truth: #101114; }
   @media (prefers-color-scheme: dark) { :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --truth: #f2f3f6; } }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
   header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
-  .wordmark { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 1.25rem; margin-right: auto; }
+  .wordmark { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 1.4rem; margin-right: auto; }
   .wordmark span { color: var(--accent); }
-  .banner { position: relative; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: var(--ink-2); border: 1px solid var(--glass-line); box-shadow: var(--shadow); border-radius: var(--radius-s); padding: 12px 16px 12px 34px; font-size: .9rem; }
+  .banner { position: relative; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: var(--ink-2); border: 0; box-shadow: var(--shadow); border-radius: var(--radius-s); padding: 12px 16px 12px 34px; font-size: .9rem; }
   .banner::before { content: ""; position: absolute; left: 16px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
   h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); margin: 28px 0 14px; max-width: 18ch; hyphens: manual; }
-  .banner { max-width: 72ch; }
+  .banner { max-width: 58ch; }
   section { margin-top: 40px; }
   section > h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .lede, .wrap > p { color: var(--ink-2); max-width: 66ch; margin-bottom: 14px; }
+  .lede, .wrap > p { color: var(--ink-2); max-width: 58ch; margin-bottom: 14px; }
   .panel { padding: 22px; min-width: 0; }
   .panel h3 { font-size: 1.2rem; margin-bottom: 12px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
@@ -34,8 +34,8 @@
   .track .truth { position: absolute; top: -3px; width: 2px; height: 20px; margin-left: -1px; background: var(--truth); }
   .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--ink-2); margin: 6px 0 10px; }
   .key i { display: inline-block; vertical-align: middle; margin-right: 5px; }
-  .intro { border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px; margin-bottom: 10px; }
-  .intro.novel { border: 1.5px dashed var(--accent); }
+  .intro { border-top: 1px solid var(--line); padding: 14px 0 12px; }
+  .intro.novel { border-top: 1.5px dashed var(--accent); }
   .intro .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
   .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: .85rem; margin-top: 6px; }
   .kv dt { color: var(--ink-3); } .kv dd { margin: 0; }
@@ -52,11 +52,12 @@
   th { text-align: left; font-weight: 600; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 7px 8px; border-bottom: 1px solid var(--line); }
   td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.small { max-width: 56ch; }
   .scroll { overflow-x: auto; }
-  .panel p, .banner, .wrap p { max-width: 70ch; }
+  .panel p, .banner, .wrap p { max-width: 58ch; }
   .how p { color: var(--ink-2); font-size: .92rem; margin-top: 6px; }
   code { font-size: .85em; }
-  footer { margin-top: 48px; color: var(--ink-3); font-size: .85rem; max-width: 70ch; }
+  footer { margin-top: 48px; color: var(--ink-3); font-size: .85rem; max-width: 58ch; }
 </style>
 </head>
 <body>
@@ -357,6 +358,6 @@ function tables() {
   $("#ablNote").textContent = `Fit on weeks ${A.train_weeks} (n=${A.train_n}) of the learning policy, tested on weeks ${A.test_weeks} (n=${A.test_n}). The ceiling uses the simulator's true probabilities.`;
 }
 </script>
-<script src="/static/glass.js?v=glass2" defer></script>
+<script src="/static/glass.js?v=glass3" defer></script>
 </body>
 </html>

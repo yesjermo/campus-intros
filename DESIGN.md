@@ -1,11 +1,12 @@
 # Campus Intros: design system ("Frosted light")
 
-Minimal, glassy, editorial, and mostly white. The pages read like a well-set magazine printed on frosted white glass: big serif headlines, quiet grotesk text, lots of air, and white translucent panels over a near-white wash that is barely tinted.
+Minimal, glassy, editorial, and mostly white. The pages read like a calm dating app set on frosted white glass: warm serif headlines and prompt answers, a friendly sans for everything you tap, lots of air, and white translucent panels over a near-white wash that is barely tinted.
 
 ## Principles
 
 1. **One wash, many panes.** A single fixed colour wash (periwinkle, blush, mint) sits behind every page. Content lives on frosted panes above it. The wash is what makes the glass read as glass; never put glass on a flat background.
-2. **Type does the hierarchy.** Headlines are large Bodoni Moda; everything else is Hanken Grotesk. Weight and size carry emphasis, not colour.
+2. **Type does the hierarchy.** Headlines and prompt answers are Newsreader; the interface is DM Sans. Weight and size carry emphasis, not colour.
+6. **Easy to touch.** Every control is at least 44px tall (primary buttons 48px), gives a small press response, and keeps a visible focus ring.
 3. **Ink first, accent rarely.** Text and primary buttons are ink. The electric indigo accent marks the one thing to look at: a focus ring, the active data series, a link.
 4. **Numbers are set like a magazine table:** tabular figures, generous row height, hairline rules only between rows.
 5. **Honest labels stay visible.** Every simulated number keeps its "simulated" label; the design never hides it.
@@ -26,17 +27,20 @@ Minimal, glassy, editorial, and mostly white. The pages read like a well-set mag
 | `--blur` | `blur(28px) saturate(1.8)` | same | backdrop filter for panes |
 | `--sheen` | white top-to-clear gradient | faint | the light catching the top of each pane |
 | `--shadow` / `--shadow-lift` | inset top highlight, 1px edge, three soft drops | darker | resting and hovered panes |
-| `--radius` / `--radius-s` | `20px` / `12px` | | panes / controls inside panes |
+| `--radius` / `--radius-s` | `16px` / `12px` | | panes / controls inside panes |
 
 ## Type
 
-- **Display:** Bodoni Moda (Google Fonts), 500 weight, tracking −0.02em, italic for the one word that matters in a headline.
-- **Text:** Hanken Grotesk 400/500/600.
+A Hinge-style pairing: a warm text serif for what people say, a clean sans for what they tap.
+
+- **Display and prompts:** Newsreader (Google Fonts, optical sizes), 500 weight, tracking −0.015em. Italic for the one word that matters in a headline. Prompt answers are set large in roman.
+- **Interface:** DM Sans 400/500/600 (optical sizes).
 - Scale: 4.5rem hero (desktop), 2.6rem page title, 1.6rem section, 1.15rem pane title, 1rem body, 0.85rem caption.
 
 ## Components
 
-- **Pane** (`.panel`): white glass, 1px glass-line border, a top sheen, an inset highlight and layered soft shadows, 20px radius. On hover (mouse only) it lifts and a soft light follows the pointer.
+- **Pane** (`.panel`): white glass with one edge treatment (an inset top highlight and a hairline shadow ring, no CSS border), a top sheen and layered soft shadows, 16px radius. On hover (mouse only) it lifts and a soft light follows the pointer.
+- **Prompt card:** a glass-strong card inside the profile; the question in DM Sans, the answer large in Newsreader.
 - **Buttons:** pill. Primary = ink fill; secondary = glass with hairline; quiet = text only.
 - **Chips:** glass pills; pressed = ink fill.
 - **Tabs:** a glass capsule; the current page is an ink pill.
@@ -44,9 +48,8 @@ Minimal, glassy, editorial, and mostly white. The pages read like a well-set mag
 
 ## Motion
 
-- One entrance per screen: a rise with a small blur clearing.
-- Sections on the Lab and Evaluation pages reveal once as they scroll in (`web/glass.js`). Content is never left hidden: everything shows after 6 s, on print, and without JavaScript.
-- Panes lift on hover, with a pointer-following light.
+- One entrance per screen: a short rise that starts already visible.
+- Panes lift on hover, with a pointer-following light (`web/glass.js`, mouse and trackpad only).
+- Buttons, chips and toggles scale down slightly when pressed.
 - A progress bar shows for slow requests.
-- A faint grain sits over everything so the frost reads as a material.
 - All motion stops under `prefers-reduced-motion`.

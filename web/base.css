@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap");
 
-/* "Frosted light" (white glass): frosted white panes over a near-white wash; Bodoni headlines, grotesk text. See DESIGN.md. */
+/* "Frosted light" (white glass): frosted white panes over a near-white wash: Newsreader headlines and prompts, DM Sans interface. See DESIGN.md. */
 :root {
   --bg: #f6f7f9;
   --wash-1: #e4e9f4;
@@ -26,7 +26,7 @@
   --warn-soft: rgba(240, 160, 40, .14);
   --bad: #b42318;
   --blur: blur(28px) saturate(1.8);
-  --radius: 20px;
+  --radius: 16px;
   --radius-s: 12px;
   --shadow:
     inset 0 1px 0 rgba(255, 255, 255, .95),
@@ -42,8 +42,8 @@
     0 2px 4px rgba(16, 17, 20, .05),
     0 14px 32px -14px rgba(16, 17, 20, .18),
     0 40px 72px -36px rgba(16, 17, 20, .24);
-  --display: "Bodoni Moda", "Didot", Georgia, serif;
-  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "DM Sans", system-ui, sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
   /* names the page styles already use */
   --paper: var(--bg);
@@ -82,7 +82,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); caret-color: var(--accent); -webkit-font-smoothing: antialiased; }
 /* the one colour wash every pane floats over */
 body::before {
   content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
@@ -92,15 +92,9 @@ body::before {
     radial-gradient(40vmax 34vmax at 60% 96%, var(--wash-3), transparent 70%);
   filter: blur(24px);
 }
-/* fine grain so the frost reads as a material, not a flat tint */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .035; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::after { mix-blend-mode: screen; opacity: .04; } }
 ::selection { background: var(--accent-soft); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.08; font-optical-sizing: auto; margin: 0; text-wrap: balance; }
 h1 em, h2 em { font-style: italic; font-weight: 400; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 3px; }
@@ -114,7 +108,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .panel, .glass {
   position: relative; isolation: isolate;
   background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-line); box-shadow: var(--shadow); border-radius: var(--radius);
+  border: 0; box-shadow: var(--shadow); border-radius: var(--radius);
   transition: box-shadow .5s var(--ease), transform .5s var(--ease);
 }
 .panel::before, .glass::before {
@@ -130,12 +124,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .panel:hover::after, .glass:hover::after { opacity: 1; }
 }
 
-/* scroll reveal, only when glass.js turns it on */
-.reveal-on .wrap > section, .reveal-on .wrap > .grid, .reveal-on .wrap > .grid2 { opacity: 0; transform: translateY(16px); filter: blur(6px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); }
-.reveal-on .wrap > .in { opacity: 1; transform: none; filter: none; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px;
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
   border-radius: 999px; border: 1px solid var(--line); background: var(--glass-strong);
   box-shadow: inset 0 1px 0 var(--hi), 0 1px 2px rgba(16, 17, 20, .05);
   cursor: pointer; font-weight: 600; letter-spacing: .005em; color: var(--ink);
@@ -150,10 +140,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.quiet:hover { color: var(--ink); background: var(--sunk); }
 .btn.block { width: 100%; }
 
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px; border-radius: 999px;
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--glass-strong); cursor: pointer; font-weight: 500; box-shadow: inset 0 1px 0 var(--hi);
-  transition: background .2s var(--ease), border-color .2s, color .2s; }
+  transition: background .2s var(--ease), border-color .2s, color .2s, transform .15s var(--ease); }
 .chip:hover { border-color: var(--ink-3); }
+.chip:active { transform: scale(.97); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chip.static { cursor: default; min-height: 30px; padding: 0 11px; font-size: .85rem; background: var(--sunk); border-color: transparent; }
 .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600; background: var(--sunk); color: var(--ink-2); }
@@ -162,7 +153,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tag.bad { background: rgba(180, 35, 24, .10); color: var(--bad); }
 
 input[type=text], textarea, select { width: 100%; border: 1px solid var(--line); background: var(--glass-strong); border-radius: var(--radius-s);
-  padding: 11px 12px; min-height: 44px; }
+  padding: 12px 14px; min-height: 48px; font-size: 1rem; }
 textarea { resize: vertical; min-height: 84px; }
 input::placeholder, textarea::placeholder { color: var(--ink-3); }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -170,7 +161,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 /* page tabs shared by every page */
 .tabs { display: flex; gap: 2px; flex-wrap: wrap; padding: 4px; border-radius: 999px;
   background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--glass-line); box-shadow: var(--shadow); }
-.tabs a { padding: 7px 15px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .88rem; }
+.tabs a { padding: 9px 16px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .88rem; }
 .tabs a:hover { color: var(--ink); }
 .tabs a { transition: color .2s, background .2s; }
 .tabs a[aria-current="page"] { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%), var(--ink); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px -6px rgba(16, 17, 20, .5); }

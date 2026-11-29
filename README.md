@@ -45,7 +45,7 @@ flowchart LR
 | Thompson sampling | "Something different": novel but still likely | `intros/dating/recommender.py` |
 | MDP with value-based, policy-based, actor-critic and model-based RL | what help each student gets each week | `intros/core/rl.py`, `intros/dating/policy_sim.py` |
 
-**Pages:** `/app` (student app), `/lab` (Learning Lab), `/dashboard` (evaluation), `/docs` (API). **Docs:** [demo script](docs/DEMO_SCRIPT.md), [Gen Z pilot data plan](docs/GENZ_DATA_PLAN.md), [roadmap slides](docs/roadmap.html), [feed reuse](FEED.md).
+**Pages:** `/app` (student app), `/lab` (Learning Lab), `/dashboard` (evaluation), `/docs` (API). **Docs:** [design system](DESIGN.md), [demo script](docs/DEMO_SCRIPT.md), [Gen Z pilot data plan](docs/GENZ_DATA_PLAN.md), [roadmap slides](docs/roadmap.html), [feed reuse](FEED.md).
 
 ## Quick start
 

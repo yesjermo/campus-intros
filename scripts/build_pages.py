@@ -27,7 +27,7 @@ def main() -> None:
 
     lab = (ROOT / "web" / "lab.html").read_text()
     swaps = {
-        'href="/static/base.css"': 'href="base.css"',
+        'href="/static/base.css?v=glass1"': 'href="base.css?v=glass1"',
         'fetch("/api/eval/learning")': 'fetch("data/learning.json")',
         'fetch("/api/eval/policy")': 'fetch("data/policy.json")',
         'fetch("/api/eval/methods")': 'fetch("data/methods.json")',

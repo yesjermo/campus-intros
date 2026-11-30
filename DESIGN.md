@@ -41,8 +41,13 @@ A Hinge-style pairing: a warm text serif for what people say, a clean sans for w
 
 - **Pane** (`.panel`): white glass with one edge treatment (an inset top highlight and a hairline shadow ring, no CSS border), a top sheen and layered soft shadows, 16px radius. On hover (mouse only) it lifts and a soft light follows the pointer.
 - **Prompt card:** a glass-strong card inside the profile; the question in DM Sans, the answer large in Newsreader.
-- **Buttons:** pill. Primary = black fill with a soft sheen; secondary = frosted glass; quiet = text only.
-- **Chips:** frosted glass pills; pressed = black fill.
+- **Glossy glass, two materials** (after Apple's Liquid Glass "regular" and "prominent" styles):
+  - *Clear white glass* (`--g2-*`): secondary buttons, chips, toggles, prompt likes, icon buttons.
+  - *Black glass* (`--g1-*`): primary buttons, selected chips and toggles, the current tab, the record button, toasts.
+  - Both carry a specular highlight across the top, a bright top rim, a faint lower reflection and a soft drop shadow. On hover the gloss brightens; on press the control scales to 97%.
+  - Dark mode swaps them: primary becomes white glass, secondary becomes smoky glass.
+- **Buttons:** pill. Primary = black glass; secondary = clear white glass; quiet = text only.
+- **Chips:** clear glass pills; pressed = black glass.
 - **Tabs:** a glass capsule; the current page is an ink pill.
 - **Charts:** fixed categorical order from the validated palette, direct labels, tabular numerals.
 

@@ -1,20 +1,33 @@
 # Campus Intros
 
 [![tests](https://github.com/yesjermo/campus-intros/actions/workflows/ci.yml/badge.svg)](https://github.com/yesjermo/campus-intros/actions/workflows/ci.yml)
+[![Learning Lab](https://github.com/yesjermo/campus-intros/actions/workflows/pages.yml/badge.svg)](https://yesjermo.github.io/campus-intros/)
+![Python 3.12](https://img.shields.io/badge/python-3.12-0e0f12)
+![FastAPI · PostgreSQL · scikit-learn](https://img.shields.io/badge/FastAPI%20%C2%B7%20PostgreSQL%20%C2%B7%20scikit--learn-0e0f12)
+
 **[Live Learning Lab](https://yesjermo.github.io/campus-intros/)** · [Roadmap slides](https://yesjermo.github.io/campus-intros/roadmap.html) · [Algorithms walkthrough](#the-math)
 
 An introduction engine for Gen Z college students in the Bay Area and Southern California. Each week it decides **what to ask** (one follow-up, only if it's worth it), **who to introduce** (exact matching over everyone at once), and **when to try something different**, then learns from what students do. Every choice is measured.
 
-All schools and students are fictional (the schools are modeled on big Bay Area and SoCal campuses, in real neighbourhoods), and every result is simulated. A real pilot is the next step.
+The schools are real Bay Area and SoCal campuses (UC Berkeley, Stanford, UCSF, San José State, CCSF, UCLA, USC, UC Irvine, UC San Diego, Pasadena City College); every student is fictional and every result is simulated. The project is not affiliated with or endorsed by any of these universities. A real pilot is the next step.
 
-![Learning Lab: beliefs about one simulated student moving toward their true routine](docs/img/lab.png)
+<table>
+<tr>
+<td width="32%" valign="top"><img src="docs/img/app.png" alt="Student app on a phone: Hi Mia, a weekly check-in card and glass buttons"></td>
+<td valign="top"><img src="docs/img/lab.png" alt="Learning Lab: what the engine believes about one simulated student versus the hidden truth"></td>
+</tr>
+<tr>
+<td valign="top"><sub><b>Student app</b> (<code>/app</code>): one check-in a week, editable answers, Hinge-style prompts.</sub></td>
+<td valign="top"><sub><b>Learning Lab</b> (<code>/lab</code>): watch the engine learn one simulated student, week by week.</sub></td>
+</tr>
+</table>
 
 <!-- auto:headline -->
 **Headline results (simulated):**
 
-- **Matching:** global matching gives 95.75 true expected mutual matches per batch vs 89.21 for greedy, and reaches 89.7% of eligible students vs 80.7%.
-- **Learning from behaviour:** taste vectors lift prediction accuracy from AUC 0.6599 to 0.7293 (ceiling 0.7911).
-- **Reinforcement learning, honestly:** four RL families were compared on a weekly MDP. Winner: fixed rule: never ask a follow-up, give a next-best 2nd intro (no RL). the fixed rule scored 1.054, above every learned policy (best: neural fitted Q (DQN-style) at 0.953) and current rules (0.883). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost.
+- **Matching:** global matching gives 108.22 true expected mutual matches per batch vs 100.14 for greedy, and reaches 90.9% of eligible students vs 80.0%.
+- **Learning from behaviour:** taste vectors lift prediction accuracy from AUC 0.6802 to 0.7152 (ceiling 0.7999).
+- **Reinforcement learning, honestly:** four RL families were compared on a weekly MDP. Winner: fixed rule: never ask a follow-up, give a next-best 2nd intro (no RL). The fixed rule scored 1.132, above every learned policy (best: neural fitted Q (DQN-style) at 1.076) and current rules (0.993). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost.
 
 <!-- /auto:headline -->
 
@@ -62,7 +75,7 @@ scripts/db.sh init                       # local PostgreSQL 16 on port 5433 (or 
 ```
 
 ```bash
-.venv/bin/python -m intros.cli seed      # 6 institutions, 670 simulated students, 12 personas, 12 weeks of learning-engine history
+.venv/bin/python -m intros.cli seed      # 10 campuses, ~750 simulated students, 12 personas, 12 weeks of learning-engine history
 ```
 
 ```bash
@@ -101,9 +114,16 @@ intros/dating/      domain, eligibility, extraction, questions, scoring, recomme
 intros/feed/        sketch of the same question selection on a feed (see FEED.md)
 intros/api/main.py  FastAPI
 intros/db.py        SQLAlchemy schema; migrations/ holds Alembic
-web/                app.html, dashboard.html, base.css
+web/                app.html (student app), lab.html (Learning Lab), dashboard.html (evaluation),
+                    base.css (shared design system), glass.js (pointer light on glass panes)
+reports/            simulated results the Lab and dashboard read; scripts/ rebuilds the README blocks and the Pages site
+docs/               demo script, Gen Z pilot data plan, roadmap slides, screenshots
 tests/              engine, feed, API tests + a hand-labeled extraction set
 ```
+
+## Design
+
+The interface is minimal and glassy, in three colours: **white** (the page and its panels), **clear glass** (secondary buttons, chips, toggles) and **black glass** (primary actions and selected states). Both glasses are glossy: a specular highlight across the top, a bright rim and a soft lower reflection. Dark mode swaps them. Headlines and prompt answers are set in Newsreader, the interface in DM Sans, a Hinge-style pairing. Every control is at least 44px tall and responds to hover, press and keyboard focus. Tokens, components and motion rules are in [DESIGN.md](DESIGN.md).
 
 ## Product flow
 
@@ -142,17 +162,17 @@ Eligible pairs form an undirected graph weighted by mutual interest. One slot us
 ## Simulated results
 
 <!-- auto:evaluation -->
-**All numbers below are simulated** (seed 7, 688 fictional students, evaluation 13-20, common random numbers across arms). Rates are per 100 assigned introductions with 95% Wilson intervals.
+**All numbers below are simulated** (seed 7, 756 fictional students, evaluation 13-20, common random numbers across arms). Rates are per 100 assigned introductions with 95% Wilson intervals.
 
 | Arm | Assigned | Mutual yes /100 | Accepted plans /100 | View rate % | Eligible coverage % | Follow-ups per check-in |
 |---|---:|---:|---:|---:|---:|---:|
-| Adaptive follow-up, plan-aware, global (base) | 1370 | 26.9 (24.7–29.3) | 8.4 (7.0–10.0) | 75.3 | 74.5 | 0.51 |
-| Fixed follow-up, same budget (always q_sun_aft) | 1370 | 25.3 (23.0–27.6) | 7.7 (6.4–9.2) | 74.7 | 74.6 | 0.91 |
-| Check-in only, no follow-up | 1372 | 26.7 (24.5–29.2) | 7.2 (6.0–8.7) | 75.7 | 74.7 | 0.00 |
-| Profile-only ranking | 1415 | 24.0 (21.8–26.3) | 6.7 (5.5–8.1) | 73.7 | 79.8 | 0.49 |
-| Greedy allocation | 1209 | 27.8 (25.3–30.4) | 8.9 (7.5–10.7) | 76.1 | 63.0 | 0.54 |
+| Adaptive follow-up, plan-aware, global (base) | 1699 | 28.9 (26.8–31.1) | 10.7 (9.3–12.3) | 76.7 | 78.3 | 0.52 |
+| Fixed follow-up, same budget (always q_sun_aft) | 1701 | 27.7 (25.6–29.9) | 10.7 (9.3–12.3) | 76.9 | 78.3 | 0.91 |
+| Check-in only, no follow-up | 1702 | 28.2 (26.1–30.4) | 9.2 (7.9–10.7) | 77.3 | 78.3 | 0.00 |
+| Profile-only ranking | 1774 | 22.6 (20.7–24.6) | 7.0 (5.9–8.3) | 75.8 | 83.7 | 0.51 |
+| Greedy allocation | 1485 | 31.4 (29.1–33.9) | 11.7 (10.2–13.5) | 76.6 | 66.2 | 0.54 |
 
-Models on a chronological holdout: mutual interest AUC 0.6762 (rules 0.6782); plan acceptance AUC 0.712 (rules 0.6892). The learned models are better calibrated (lower log loss) in both.
+Models on a chronological holdout: mutual interest AUC 0.6402 (rules 0.6419); plan acceptance AUC 0.7357 (rules 0.6891). The learned models are better calibrated (lower log loss) in both.
 
 <!-- /auto:evaluation -->
 
@@ -172,14 +192,14 @@ The engine learns from what each student does in the app and uses it two ways:
 | **Transparency** | `/api/students/{id}/beliefs` | Students see each belief with its uncertainty band and a "what changed our mind" log. They can correct a belief ("Usually free / Usually busy / Let it learn") or wipe learned habits. Only in-app actions are used. |
 
 <!-- auto:learning -->
-**Learning Lab** (`/lab`, `python -m intros.cli learning`): five policies replay 16 weeks from a cold start on 460 students, two introductions per student per week. Pick a tracked student and press Play.
+**Learning Lab** (`/lab`, `python -m intros.cli learning`): five policies replay 16 weeks from a cold start on 505 students, two introductions per student per week. Pick a tracked student and press Play.
 
 What the simulation shows (simulated, seed 7):
 
-- **Regret** against the best possible matching: static 203.82, learning with nightly taste refits 182.95, learning with live taste updates 166.6.
-- **Dates that happened** ("We met"): 8.0 per 100 introductions (static) vs 9.0 (learning).
-- **What adds accuracy** (held-out AUC): 0.5718 → +habits 0.5688 → +stated values 0.5987 → +prompt-topic likes 0.6599 → +taste vectors 0.7293; ceiling 0.7911.
-- **"Something different"**: 100 novel mutual matches; its picks got 24.0 mutual yeses per 100 vs 24.6 for the safe next-best pick.
+- **Regret** against the best possible matching: static 294.62, learning with nightly taste refits 229.94, learning with live taste updates 235.93.
+- **Dates that happened** ("We met"): 8.3 per 100 introductions (static) vs 8.7 (learning).
+- **What adds accuracy** (held-out AUC): 0.646 → +habits 0.639 → +stated values 0.6568 → +prompt-topic likes 0.6802 → +taste vectors 0.7152; ceiling 0.7999.
+- **"Something different"**: 139 novel mutual matches; its picks got 26.7 mutual yeses per 100 vs 25.4 for the safe next-best pick.
 
 <!-- /auto:learning -->
 
@@ -216,15 +236,15 @@ Global matching decides **who** meets whom. A per-student weekly MDP decides **w
 
 | Policy | Family | Return per student (per population) | Questions per check-in | Still active at end % |
 |---|---|---|---:|---:|
-| random | baseline | 0.772 (0.616, 0.796, 0.904) | 0.303 | 50.2 |
-| current rules | baseline | 0.883 (0.847, 0.871, 0.93) | 0.345 | 51.3 |
-| current rules + something different | baseline | 0.69 (0.61, 0.743, 0.717) | 0.392 | 48.8 |
-| fixed: never ask, next-best 2nd | baseline | 1.054 (1.064, 1.0, 1.098) | 0.0 | 51.6 |
-| tabular Q-learning | value-based | 0.896 (0.821, 0.856, 1.012) | 0.145 | 51.7 |
-| neural fitted Q (DQN-style) | value-based (deep) | 0.953 (0.898, 0.937, 1.025) | 0.189 | 51.8 |
-| off-policy REINFORCE | policy-based | 0.868 (0.802, 0.804, 0.997) | 0.0 | 49.0 |
-| advantage-weighted actor-critic | actor-critic | 0.92 (0.853, 0.838, 1.07) | 0.005 | 48.3 |
-| pessimistic model-based planning | model-based | 0.872 (0.827, 0.834, 0.954) | 0.152 | 50.2 |
+| random | baseline | 0.769 (0.837, 0.694, 0.777) | 0.329 | 48.1 |
+| current rules | baseline | 0.993 (0.935, 0.901, 1.142) | 0.368 | 52.6 |
+| current rules + something different | baseline | 0.711 (0.649, 0.649, 0.835) | 0.415 | 46.4 |
+| fixed: never ask, next-best 2nd | baseline | 1.132 (1.172, 1.036, 1.187) | 0.0 | 49.4 |
+| tabular Q-learning | value-based | 1.06 (1.122, 1.012, 1.045) | 0.079 | 49.3 |
+| neural fitted Q (DQN-style) | value-based (deep) | 1.076 (1.144, 0.994, 1.091) | 0.057 | 49.6 |
+| off-policy REINFORCE | policy-based | 0.895 (0.899, 0.902, 0.884) | 0.0 | 44.0 |
+| advantage-weighted actor-critic | actor-critic | 0.831 (0.856, 0.763, 0.874) | 0.173 | 46.2 |
+| pessimistic model-based planning | model-based | 0.844 (0.833, 0.79, 0.91) | 0.439 | 51.0 |
 
 Deployed: **fixed: never ask, next-best 2nd** (fixed rule (no learning)). Rule: highest mean return among learned policies and the fixed rule, counting only those that beat current rules on every unseen population.
 
@@ -237,31 +257,31 @@ Every method family was compared on the same simulated data; the winner for each
 
 | Outcome | Deployed choice | Why |
 |---|---|---|
-| Accuracy: mutual interest | **logistic regression** | lowest log loss (0.6468, AUC 0.6762), calibration error 0.0406 |
-| Accuracy: plan acceptance | **logistic regression** | lowest log loss (0.6101, AUC 0.712), calibration error 0.0437 |
-| Matchmaking: who meets whom | **global maximum-weight matching** | 95.75 vs 89.21 TRUE expected mutual matches per batch, coverage 89.7% vs 80.7%, 346.9 ms per batch. Greedy is stable (0.0 blocking pairs vs 67.0). |
-| Unique features: variety without losing matches | **Thompson sampling above a 25% interest floor, used only when the weekly policy chooses it** | always-on novel picks got 25.1 mutual/100 vs 24.6 for the safe pick, so novelty needs a policy deciding when |
-| Sequential decisions: weekly policy | **fixed rule: never ask a follow-up, give a next-best 2nd intro (no RL)** | the fixed rule scored 1.054, above every learned policy (best: neural fitted Q (DQN-style) at 0.953) and current rules (0.883). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost. |
+| Accuracy: mutual interest | **logistic regression** | lowest log loss (0.6657, AUC 0.6418), calibration error 0.0581 |
+| Accuracy: plan acceptance | **logistic regression** | lowest log loss (0.5259, AUC 0.7985), calibration error 0.1033 |
+| Matchmaking: who meets whom | **global maximum-weight matching** | 108.22 vs 100.14 TRUE expected mutual matches per batch, coverage 90.9% vs 80.0%, 491.7 ms per batch. Greedy is stable (0.0 blocking pairs vs 92.8). |
+| Unique features: variety without losing matches | **Thompson sampling above a 25% interest floor, used only when the weekly policy chooses it** | always-on novel picks got 27.0 mutual/100 vs 25.4 for the safe pick, so novelty needs a policy deciding when |
+| Sequential decisions: weekly policy | **fixed rule: never ask a follow-up, give a next-best 2nd intro (no RL)** | the fixed rule scored 1.132, above every learned policy (best: neural fitted Q (DQN-style) at 1.076) and current rules (0.993). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost. |
 
-**Accuracy: mutual interest** (train n=1674, holdout n=345; lower log loss is better):
-
-| Model | Log loss | AUC | Brier | Calibration error | Fit s |
-|---|---:|---:|---:|---:|---:|
-| rules (hand-set) | 0.688 | 0.6782 | 0.243 | 0.1276 | 0.0 |
-| logistic regression | 0.6468 | 0.6762 | 0.2265 | 0.0406 | 0.107 |
-| gradient boosting | 0.6974 | 0.6272 | 0.2473 | 0.0921 | 0.545 |
-| neural network | 0.6566 | 0.6645 | 0.2309 | 0.059 | 0.078 |
-
-**Accuracy: plan acceptance** (train n=590, holdout n=147; lower log loss is better):
+**Accuracy: mutual interest** (train n=1968, holdout n=406; lower log loss is better):
 
 | Model | Log loss | AUC | Brier | Calibration error | Fit s |
 |---|---:|---:|---:|---:|---:|
-| rules (hand-set) | 0.9991 | 0.6892 | 0.3197 | 0.3071 | 0.0 |
-| logistic regression | 0.6101 | 0.712 | 0.2107 | 0.0437 | 0.003 |
-| gradient boosting | 0.7508 | 0.6387 | 0.2455 | 0.1658 | 0.378 |
-| neural network | 0.6215 | 0.6878 | 0.2165 | 0.062 | 0.023 |
+| rules (hand-set) | 0.7539 | 0.6307 | 0.2658 | 0.1655 | 0.0 |
+| logistic regression | 0.6657 | 0.6418 | 0.2363 | 0.0581 | 0.099 |
+| gradient boosting | 0.6883 | 0.6437 | 0.2425 | 0.0726 | 0.532 |
+| neural network | 0.6702 | 0.6265 | 0.2389 | 0.0523 | 0.064 |
 
-**Matchmaking** (same edges, scored against the simulator's true preferences): global 95.75 vs greedy 89.21 true expected mutual matches per batch; coverage 89.7% vs 80.7%; greedy is stable (0.0 blocking pairs vs 67.0).
+**Accuracy: plan acceptance** (train n=775, holdout n=164; lower log loss is better):
+
+| Model | Log loss | AUC | Brier | Calibration error | Fit s |
+|---|---:|---:|---:|---:|---:|
+| rules (hand-set) | 0.8955 | 0.7481 | 0.2924 | 0.2842 | 0.0 |
+| logistic regression | 0.5259 | 0.7985 | 0.1756 | 0.1033 | 0.003 |
+| gradient boosting | 0.6028 | 0.7254 | 0.2039 | 0.0974 | 0.357 |
+| neural network | 0.553 | 0.8154 | 0.184 | 0.1399 | 0.026 |
+
+**Matchmaking** (same edges, scored against the simulator's true preferences): global 108.22 vs greedy 100.14 true expected mutual matches per batch; coverage 90.9% vs 80.0%; greedy is stable (0.0 blocking pairs vs 92.8).
 
 <!-- /auto:methods -->
 
@@ -314,12 +334,12 @@ Also available: `/api/pairs/{a}/{b}` (eligibility and reason), `/api/students/{i
 
 ## Demonstrations (`/api/eval/scenarios`, `tests/test_engine.py`)
 
-Personas are fictional (Mia at Golden Bay University in Berkeley, Ethan at Lake Merritt College in Oakland, and others). Each scenario runs through the real engine:
+Personas are fictional (Mia at UC Berkeley in Berkeley, Ethan at Stanford University in Palo Alto, and others). Each scenario runs through the real engine:
 
 1. A text check-in is extracted, edited on the review card, then saved. Nothing ranks before confirmation, and "this weekend" stays unset.
 2. An adaptive follow-up ("Would Sunday afternoon work?") changes the plan when the answer is no.
 3. Joy has availability and activity confirmed, so every open question is worth less than its cost and the engine skips it.
-4. A cross-campus introduction (Golden Bay and Lake Merritt) is allowed by both "nearby" settings. Leo (Richmond District Community College, own campus only) is excluded.
+4. A cross-campus introduction (Berkeley and Stanford) is allowed by both "nearby" settings. Leo (City College of San Francisco, own campus only) is excluded.
 5. "Interested, different plan" keeps the person and moves the plan to another window.
 6. A block, a stage dealbreaker, a stage *preference* that is not a dealbreaker, expired availability (Ryan), and fully skipped check-ins (Sam) are all handled.
 

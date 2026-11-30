@@ -1,4 +1,4 @@
-"""Dating domain vocabulary and data shapes (all institutions are fictional)."""
+"""Dating domain vocabulary and data shapes (real campuses, simulated students)."""
 from __future__ import annotations
 
 import math
@@ -67,6 +67,7 @@ AREAS: dict[str, Area] = {a.id: a for a in [
     Area("oakland", "Bay Area", "Lake Merritt, Oakland", 1, -1.5),
     Area("sf_richmond", "Bay Area", "Inner Richmond, SF", -3.2, -1.2),
     Area("sf_mission_bay", "Bay Area", "Mission Bay, SF", -2.4, -2.2),
+    Area("palo_alto", "Bay Area", "Palo Alto", -1.0, -5.6),
     Area("milpitas", "Bay Area", "Milpitas", 2.5, -6.5),
     Area("sj_japantown", "Bay Area", "Japantown, San Jose", 1.8, -7.6),
     Area("westwood", "Southern California", "Westwood", 0, 0),
@@ -102,28 +103,28 @@ class Institution:
     nearby: tuple[int, ...] = ()
 
 
-# Fictional schools in real Bay Area and Southern California neighbourhoods,
-# sized like the big public and private universities there. Not real schools.
+# Real Bay Area and Southern California campuses, placed in their own neighbourhoods.
+# Every student is simulated; the project is not affiliated with or endorsed by any of these schools.
 INSTITUTIONS: tuple[Institution, ...] = (
-    Institution(1, "Golden Bay University", "Golden Bay", "Bay Area", "public university", "large",
+    Institution(1, "UC Berkeley", "Berkeley", "Bay Area", "public university", "large",
                 "berkeley", ("undergrad_first_year", "undergrad", "masters", "doctoral"), (3, 4)),
-    Institution(2, "Richmond District Community College", "Richmond CC", "Bay Area", "community college", "small",
+    Institution(2, "City College of San Francisco", "CCSF", "Bay Area", "community college", "small",
                 "sf_richmond", ("associate",), (3,)),
-    Institution(3, "Mission Bay Health Sciences University", "Mission Bay Health", "Bay Area", "professional school",
+    Institution(3, "UC San Francisco", "UCSF", "Bay Area", "professional school",
                 "small", "sf_mission_bay", ("professional", "doctoral"), (1, 2)),
-    Institution(4, "Lake Merritt College", "Lake Merritt", "Bay Area", "liberal arts college", "small",
-                "oakland", ("undergrad_first_year", "undergrad"), (1,)),
-    Institution(5, "Westwood University", "Westwood U", "Southern California", "public university", "large",
+    Institution(4, "Stanford University", "Stanford", "Bay Area", "private university", "medium",
+                "palo_alto", ("undergrad_first_year", "undergrad", "masters", "doctoral"), (1,)),
+    Institution(5, "UCLA", "UCLA", "Southern California", "public university", "large",
                 "westwood", ("undergrad_first_year", "undergrad", "masters", "doctoral"), (6, 10)),
-    Institution(6, "University Park Institute", "UPI", "Southern California", "private university", "medium",
+    Institution(6, "University of Southern California", "USC", "Southern California", "private university", "large",
                 "university_park", ("undergrad_first_year", "undergrad", "masters"), (5,)),
-    Institution(7, "South Bay State University", "South Bay State", "Bay Area", "public university", "large",
+    Institution(7, "San José State University", "SJSU", "Bay Area", "public university", "large",
                 "sj_japantown", ("undergrad_first_year", "undergrad", "masters"), ()),
-    Institution(8, "Mesa Verde University", "Mesa Verde", "Southern California", "public university", "medium",
+    Institution(8, "UC Irvine", "UC Irvine", "Southern California", "public university", "medium",
                 "irvine", ("undergrad_first_year", "undergrad", "masters", "doctoral"), (9,)),
-    Institution(9, "Torrey Pines University", "Torrey Pines", "Southern California", "public university", "large",
+    Institution(9, "UC San Diego", "UCSD", "Southern California", "public university", "large",
                 "la_jolla", ("undergrad_first_year", "undergrad", "masters", "doctoral"), (8,)),
-    Institution(10, "San Gabriel Valley College", "SGV College", "Southern California", "community college", "small",
+    Institution(10, "Pasadena City College", "PCC", "Southern California", "community college", "small",
                 "sgv", ("associate",), (5,)),
 )
 INST_BY_ID = {i.id: i for i in INSTITUTIONS}

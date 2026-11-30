@@ -13,6 +13,15 @@
   --sheen: linear-gradient(180deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, .25) 38%, rgba(255, 255, 255, 0) 62%);
   --spot: rgba(255, 255, 255, .7);
   --hi: rgba(255, 255, 255, .9);
+  /* glossy glass: "regular" (white) for secondary, "prominent" (black) for primary */
+  --g2-bg: radial-gradient(130% 90% at 50% -25%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .35) 48%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .30));
+  --g2-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .5),
+    0 0 0 1px rgba(16, 17, 20, .07), 0 2px 6px -2px rgba(16, 17, 20, .10), 0 10px 24px -14px rgba(16, 17, 20, .22);
+  --g1-bg: radial-gradient(130% 90% at 50% -30%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06) 50%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(44, 46, 54, .90), rgba(8, 9, 11, .94));
+  --g1-ink: #ffffff;
+  --g1-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(255, 255, 255, .10), inset 0 0 0 1px rgba(255, 255, 255, .07),
+    0 1px 2px rgba(0, 0, 0, .25), 0 10px 24px -12px rgba(0, 0, 0, .55);
   --line: rgba(16, 17, 20, .08);
   --ink: #0e0f12;
   --ink-2: #474b55;
@@ -58,6 +67,11 @@
     --bg: #0b0c10; --wash-1: #232838; --wash-2: #2e2430; --wash-3: #1d2a27;
     --glass: rgba(28, 30, 38, .55); --glass-strong: rgba(28, 30, 38, .82); --glass-line: rgba(255, 255, 255, .10); --glass-edge: rgba(0, 0, 0, .4);
     --sheen: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 45%); --spot: rgba(255, 255, 255, .08); --hi: rgba(255, 255, 255, .07);
+    --g2-bg: radial-gradient(130% 90% at 50% -30%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, rgba(48, 51, 62, .62), rgba(22, 24, 30, .62));
+    --g2-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(255, 255, 255, .04), 0 0 0 1px rgba(0, 0, 0, .45), 0 8px 20px -12px rgba(0, 0, 0, .7);
+    --g1-bg: radial-gradient(130% 90% at 50% -25%, rgba(255, 255, 255, 1), rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, .5) 70%), linear-gradient(180deg, rgba(246, 247, 250, .92), rgba(206, 210, 220, .90));
+    --g1-ink: #0b0c10;
+    --g1-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(0, 0, 0, .08), 0 0 0 1px rgba(0, 0, 0, .3), 0 10px 24px -12px rgba(0, 0, 0, .7);
     --line: rgba(255, 255, 255, .10); --ink: #f2f3f6; --ink-2: #b9bdc9; --ink-3: #8f94a3;
     --accent: #f2f3f6; --accent-ink: #0b0c10; --accent-soft: rgba(255, 255, 255, .14);
     --good: #6fd3a5; --good-soft: rgba(111, 211, 165, .14); --warn: #f0b25a; --warn-soft: rgba(240, 178, 90, .14); --bad: #ff8b80;
@@ -71,6 +85,11 @@
   --bg: #0b0c10; --wash-1: #232838; --wash-2: #2e2430; --wash-3: #1d2a27;
   --glass: rgba(28, 30, 38, .55); --glass-strong: rgba(28, 30, 38, .82); --glass-line: rgba(255, 255, 255, .10); --glass-edge: rgba(0, 0, 0, .4);
   --sheen: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 45%); --spot: rgba(255, 255, 255, .08); --hi: rgba(255, 255, 255, .07);
+    --g2-bg: radial-gradient(130% 90% at 50% -30%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, rgba(48, 51, 62, .62), rgba(22, 24, 30, .62));
+    --g2-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(255, 255, 255, .04), 0 0 0 1px rgba(0, 0, 0, .45), 0 8px 20px -12px rgba(0, 0, 0, .7);
+    --g1-bg: radial-gradient(130% 90% at 50% -25%, rgba(255, 255, 255, 1), rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, .5) 70%), linear-gradient(180deg, rgba(246, 247, 250, .92), rgba(206, 210, 220, .90));
+    --g1-ink: #0b0c10;
+    --g1-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(0, 0, 0, .08), 0 0 0 1px rgba(0, 0, 0, .3), 0 10px 24px -12px rgba(0, 0, 0, .7);
   --line: rgba(255, 255, 255, .10); --ink: #f2f3f6; --ink-2: #b9bdc9; --ink-3: #8f94a3;
   --accent: #f2f3f6; --accent-ink: #0b0c10; --accent-soft: rgba(255, 255, 255, .14);
   --good: #6fd3a5; --good-soft: rgba(111, 211, 165, .14); --warn: #f0b25a; --warn-soft: rgba(240, 178, 90, .14); --bad: #ff8b80;
@@ -168,6 +187,34 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .tabs a:hover { color: var(--ink); }
 .tabs a { transition: color .2s, background .2s; }
 .tabs a[aria-current="page"] { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 55%), var(--ink); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px -6px rgba(16, 17, 20, .5); }
+
+/* Glossy glass. Two materials only:
+   secondary = clear white glass (g2), primary/selected = black glass (g1).
+   Each has a specular highlight across the top, a bright rim, and a faint lower reflection.
+   Dark mode swaps them: primary becomes white glass. */
+.btn, .chip, .seg, .like-prompt, .iconbtn, .fix button {
+  background: var(--g2-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border-color: transparent; box-shadow: var(--g2-shadow);
+}
+.btn.primary, .chip[aria-pressed="true"], .tabs a[aria-current="page"], .seg button[aria-pressed="true"],
+.fix button[aria-pressed="true"], .rec, .toast {
+  background: var(--g1-bg); color: var(--g1-ink); border-color: transparent; box-shadow: var(--g1-shadow);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover, .chip:hover, .like-prompt:hover, .iconbtn:hover { border-color: transparent; filter: brightness(1.03) saturate(1.05);
+    box-shadow: var(--g2-shadow), 0 14px 28px -16px rgba(16, 17, 20, .28); }
+  .btn.primary:hover, .chip[aria-pressed="true"]:hover { filter: brightness(1.12); box-shadow: var(--g1-shadow), 0 16px 30px -14px rgba(0, 0, 0, .45); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg button:hover:not([aria-pressed="true"]), .fix button:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--sunk); }
+  .rec:hover { filter: brightness(1.12); }
+}
+.btn:active, .chip:active, .like-prompt:active, .iconbtn:active, .seg button:active, .fix button:active, .rec:active { transform: scale(.97); filter: brightness(.96); }
+.btn.quiet { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.chip.static { background: var(--sunk); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.seg { padding: 4px; }
+.seg button { background: transparent; box-shadow: none; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }

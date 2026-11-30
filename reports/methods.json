@@ -2,110 +2,110 @@
  "label": "SIMULATED: fictional students. The comparison shows which method wins under the simulator's assumptions; a pilot decides for real students.",
  "prediction": {
   "mutual interest": {
-   "train_n": 1674,
-   "test_n": 345,
+   "train_n": 1968,
+   "test_n": 406,
    "results": {
     "rules (hand-set)": {
-     "n": 345,
-     "positives": 184,
-     "base_rate": 0.5333,
-     "auc": 0.6782,
-     "log_loss": 0.688,
-     "brier": 0.243,
-     "mean_prediction": 0.6584,
-     "ece": 0.1276,
+     "n": 406,
+     "positives": 208,
+     "base_rate": 0.5123,
+     "auc": 0.6307,
+     "log_loss": 0.7539,
+     "brier": 0.2658,
+     "mean_prediction": 0.6708,
+     "ece": 0.1655,
      "fit_seconds": 0.0,
      "predict_ms_per_row": 0.0011
     },
     "logistic regression": {
-     "n": 345,
-     "positives": 184,
-     "base_rate": 0.5333,
-     "auc": 0.6762,
-     "log_loss": 0.6468,
-     "brier": 0.2265,
-     "mean_prediction": 0.5231,
-     "ece": 0.0406,
-     "fit_seconds": 0.107,
-     "predict_ms_per_row": 0.0016
+     "n": 406,
+     "positives": 208,
+     "base_rate": 0.5123,
+     "auc": 0.6418,
+     "log_loss": 0.6657,
+     "brier": 0.2363,
+     "mean_prediction": 0.525,
+     "ece": 0.0581,
+     "fit_seconds": 0.099,
+     "predict_ms_per_row": 0.0017
     },
     "gradient boosting": {
-     "n": 345,
-     "positives": 184,
-     "base_rate": 0.5333,
-     "auc": 0.6272,
-     "log_loss": 0.6974,
-     "brier": 0.2473,
-     "mean_prediction": 0.5063,
-     "ece": 0.0921,
-     "fit_seconds": 0.545,
-     "predict_ms_per_row": 4.2964
+     "n": 406,
+     "positives": 208,
+     "base_rate": 0.5123,
+     "auc": 0.6437,
+     "log_loss": 0.6883,
+     "brier": 0.2425,
+     "mean_prediction": 0.5315,
+     "ece": 0.0726,
+     "fit_seconds": 0.532,
+     "predict_ms_per_row": 3.8038
     },
     "neural network": {
-     "n": 345,
-     "positives": 184,
-     "base_rate": 0.5333,
-     "auc": 0.6645,
-     "log_loss": 0.6566,
-     "brier": 0.2309,
-     "mean_prediction": 0.5133,
-     "ece": 0.059,
-     "fit_seconds": 0.078,
-     "predict_ms_per_row": 0.1142
+     "n": 406,
+     "positives": 208,
+     "base_rate": 0.5123,
+     "auc": 0.6265,
+     "log_loss": 0.6702,
+     "brier": 0.2389,
+     "mean_prediction": 0.5254,
+     "ece": 0.0523,
+     "fit_seconds": 0.064,
+     "predict_ms_per_row": 0.1182
     }
    }
   },
   "plan acceptance": {
-   "train_n": 590,
-   "test_n": 147,
+   "train_n": 775,
+   "test_n": 164,
    "results": {
     "rules (hand-set)": {
-     "n": 147,
-     "positives": 90,
-     "base_rate": 0.6122,
-     "auc": 0.6892,
-     "log_loss": 0.9991,
-     "brier": 0.3197,
-     "mean_prediction": 0.9193,
-     "ece": 0.3071,
+     "n": 164,
+     "positives": 103,
+     "base_rate": 0.628,
+     "auc": 0.7481,
+     "log_loss": 0.8955,
+     "brier": 0.2924,
+     "mean_prediction": 0.9123,
+     "ece": 0.2842,
      "fit_seconds": 0.0,
      "predict_ms_per_row": 0.001
     },
     "logistic regression": {
-     "n": 147,
-     "positives": 90,
-     "base_rate": 0.6122,
-     "auc": 0.712,
-     "log_loss": 0.6101,
-     "brier": 0.2107,
-     "mean_prediction": 0.6331,
-     "ece": 0.0437,
+     "n": 164,
+     "positives": 103,
+     "base_rate": 0.628,
+     "auc": 0.7985,
+     "log_loss": 0.5259,
+     "brier": 0.1756,
+     "mean_prediction": 0.5841,
+     "ece": 0.1033,
      "fit_seconds": 0.003,
      "predict_ms_per_row": 0.0014
     },
     "gradient boosting": {
-     "n": 147,
-     "positives": 90,
-     "base_rate": 0.6122,
-     "auc": 0.6387,
-     "log_loss": 0.7508,
-     "brier": 0.2455,
-     "mean_prediction": 0.6549,
-     "ece": 0.1658,
-     "fit_seconds": 0.378,
-     "predict_ms_per_row": 4.02
+     "n": 164,
+     "positives": 103,
+     "base_rate": 0.628,
+     "auc": 0.7254,
+     "log_loss": 0.6028,
+     "brier": 0.2039,
+     "mean_prediction": 0.6079,
+     "ece": 0.0974,
+     "fit_seconds": 0.357,
+     "predict_ms_per_row": 3.9033
     },
     "neural network": {
-     "n": 147,
-     "positives": 90,
-     "base_rate": 0.6122,
-     "auc": 0.6878,
-     "log_loss": 0.6215,
-     "brier": 0.2165,
-     "mean_prediction": 0.5978,
-     "ece": 0.062,
-     "fit_seconds": 0.023,
-     "predict_ms_per_row": 0.1176
+     "n": 164,
+     "positives": 103,
+     "base_rate": 0.628,
+     "auc": 0.8154,
+     "log_loss": 0.553,
+     "brier": 0.184,
+     "mean_prediction": 0.5767,
+     "ece": 0.1399,
+     "fit_seconds": 0.026,
+     "predict_ms_per_row": 0.1154
     }
    }
   }
@@ -113,50 +113,50 @@
  "allocation": {
   "greedy": {
    "batches": 4,
-   "edges_per_batch": 2271,
-   "introductions_per_batch": 158.0,
-   "true_expected_mutual_per_batch": 89.21,
-   "predicted_total_per_batch": 95.5,
-   "coverage_pct": 80.7,
+   "edges_per_batch": 2942,
+   "introductions_per_batch": 174.0,
+   "true_expected_mutual_per_batch": 100.14,
+   "predicted_total_per_batch": 103.73,
+   "coverage_pct": 80.0,
    "blocking_pairs_per_batch": 0.0,
-   "ms_per_batch": 1.4
+   "ms_per_batch": 1.9
   },
   "global": {
    "batches": 4,
-   "edges_per_batch": 2271,
-   "introductions_per_batch": 175.8,
-   "true_expected_mutual_per_batch": 95.75,
-   "predicted_total_per_batch": 102.0,
-   "coverage_pct": 89.7,
-   "blocking_pairs_per_batch": 67.0,
-   "ms_per_batch": 346.9
+   "edges_per_batch": 2942,
+   "introductions_per_batch": 197.5,
+   "true_expected_mutual_per_batch": 108.22,
+   "predicted_total_per_batch": 112.55,
+   "coverage_pct": 90.9,
+   "blocking_pairs_per_batch": 92.8,
+   "ms_per_batch": 491.7
   }
  },
  "recommendations": [
   {
    "outcome": "Accuracy: mutual interest",
    "choice": "logistic regression",
-   "why": "lowest log loss (0.6468, AUC 0.6762), calibration error 0.0406"
+   "why": "lowest log loss (0.6657, AUC 0.6418), calibration error 0.0581"
   },
   {
    "outcome": "Accuracy: plan acceptance",
    "choice": "logistic regression",
-   "why": "lowest log loss (0.6101, AUC 0.712), calibration error 0.0437"
+   "why": "lowest log loss (0.5259, AUC 0.7985), calibration error 0.1033"
   },
   {
    "outcome": "Matchmaking: who meets whom",
    "choice": "global maximum-weight matching",
-   "why": "95.75 vs 89.21 TRUE expected mutual matches per batch, coverage 89.7% vs 80.7%, 346.9 ms per batch. Greedy is stable (0.0 blocking pairs vs 67.0)."
+   "why": "108.22 vs 100.14 TRUE expected mutual matches per batch, coverage 90.9% vs 80.0%, 491.7 ms per batch. Greedy is stable (0.0 blocking pairs vs 92.8)."
   },
   {
    "outcome": "Unique features: variety without losing matches",
    "choice": "Thompson sampling above a 25% interest floor, used only when the weekly policy chooses it",
-   "why": "always-on novel picks got 25.1 mutual/100 vs 24.6 for the safe pick, so novelty needs a policy deciding when"
+   "why": "always-on novel picks got 27.0 mutual/100 vs 25.4 for the safe pick, so novelty needs a policy deciding when"
   },
   {
    "outcome": "Sequential decisions: weekly policy",
    "choice": "fixed rule: never ask a follow-up, give a next-best 2nd intro (no RL)",
-   "why": "the fixed rule scored 1.054, above every learned policy (best: neural fitted Q (DQN-style) at 0.953) and current rules (0.883). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost."
+   "why": "the fixed rule scored 1.132, above every learned policy (best: neural fitted Q (DQN-style) at 1.076) and current rules (0.993). It wins only because of the simulator's assumed question fatigue; the pilot has to measure that cost."
   }
  ],
  "deployed": {

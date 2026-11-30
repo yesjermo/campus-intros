@@ -110,10 +110,16 @@ def _interested_in(r: random.Random, gender: str) -> frozenset[str]:
 
 
 TOPIC_NOUNS = {
-    "outdoors": "hiking up to the overlook", "food": "hot pot with the whole group chat", "music": "karaoke until they close",
-    "arts": "film photography and sketching", "games": "board games with friends", "fitness": "badminton at the rec gym",
-    "study": "the quiet library floor", "travel": "planning a cheap road trip", "pets": "walking my dog",
-    "service": "the community garden",
+    "outdoors": ("hiking up to the overlook", "a sunrise hike before class", "trail runs with no plan", "beach walks at golden hour"),
+    "food": ("hot pot with the whole group chat", "the new boba place", "late-night tacos", "dim sum on Sunday", "trying every ramen spot nearby"),
+    "music": ("karaoke until they close", "small shows at tiny venues", "making playlists for strangers", "vinyl digging"),
+    "arts": ("film photography and sketching", "gallery nights", "thrifting for weird art", "pottery class"),
+    "games": ("board games with friends", "arcade nights", "Mario Kart tournaments", "a long chess game"),
+    "fitness": ("badminton at the rec gym", "bouldering after class", "pickup volleyball", "a long bike ride"),
+    "study": ("the quiet library floor", "a café with good outlets", "late study sessions with snacks", "the reading room"),
+    "travel": ("planning a cheap road trip", "weekend trips up the coast", "finding cheap flights", "train rides with no plan"),
+    "pets": ("walking my dog", "volunteering at the shelter", "cat cafés", "petting every dog I meet"),
+    "service": ("the community garden", "tutoring on weekends", "beach cleanups", "the food bank shift"),
 }
 PROMPT_TEMPLATES = {
     "p_sunday": "Sleeping in, then {x}", "p_spot": "Wherever I can find {x}",
@@ -130,7 +136,7 @@ def _sim_prompts(r: random.Random, liked: tuple) -> tuple:
         t = r.choice(liked) if r.random() < 0.75 else r.choice(pool)
         if t not in topics:
             topics.append(t)
-    return tuple(make_prompt(pid, PROMPT_TEMPLATES[pid].format(x=TOPIC_NOUNS[t]))
+    return tuple(make_prompt(pid, PROMPT_TEMPLATES[pid].format(x=r.choice(TOPIC_NOUNS[t])))
                  for pid, t in zip(r.sample(list(PROMPTS), 3), topics))
 
 

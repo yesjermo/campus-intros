@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Lab</title>
-<link rel="stylesheet" href="/static/base.css?v=glass4">
+<link rel="stylesheet" href="/static/base.css?v=glass6">
 <style>
   :root { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --truth: #8a8f9c; }
   @media (prefers-color-scheme: dark) { :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --truth: #7d8290; } }
@@ -155,7 +155,7 @@
       <div class="panel"><h3>Something different</h3><p>The second introduction must be new for both people (activity, school, stage or interests unlike their history) and still have predicted interest of at least 25%. Among those, Thompson sampling draws each pair's score from the model's posterior, with extra spread for students the taste model has seen little of. So it explores where it's unsure, not at random, and never bends blocks, dealbreakers or discovery settings.</p></div>
     </div>
   </section>
-  <footer>All students are fictional and all outcomes simulated. The "hidden truth" exists only because this is a simulation; a real deployment never sees it.</footer>
+  <footer>Campuses are real schools used only as settings (not affiliated or endorsed). All students are fictional and all outcomes simulated. The "hidden truth" exists only because this is a simulation; a real deployment never sees it.</footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
@@ -173,17 +173,24 @@ function init(r) {
   $("#label").textContent = r.label;
   $("#design").textContent = `${r.students} simulated students, ${r.weeks} weeks. ${r.design.slots}; ${r.design.browse}; ${r.design.refits}. The student below is shown under the "Learning + Thompson" policy.`;
   const ids = Object.keys(r.tracked);
-  $("#who").innerHTML = ids.map(id => { const t = r.tracked[id]; return `<option value="${id}">${esc(t.name)} · ${esc(t.school)} · ${esc(t.stage)}</option>`; }).join("");
+  $("#who").innerHTML = ids.map(id => { const t = r.tracked[id]; return `<option value="${id}">${esc(t.name)} · ${esc(t.school)} · ${esc(STAGE[t.stage] || t.stage)}</option>`; }).join("");
   $("#week").max = r.weeks;
   $("#who").onchange = show; $("#week").oninput = show;
   $("#play").onclick = togglePlay;
   show(); charts(); tables();
   loadPolicy(); loadMethods();
 }
+const STAGE = { undergrad_first_year: "first-year undergrad", undergrad: "undergrad", associate: "associate degree", masters: "master's", doctoral: "doctoral", professional: "professional school" };
+const withStage = (s) => String(s || "").replace(/\b(undergrad_first_year|undergrad|associate|masters|doctoral|professional)\b/g, (k) => STAGE[k] || k);
+const RESP = { yes: "yes", pass: "pass", timeout: "no reply", timeout_after_view: "seen, no reply" };
 async function loadMethods() {
   let M;
   try { const r = await fetch("/api/eval/methods"); if (!r.ok) throw 0; M = await r.json(); }
-  catch { $("#mLede").textContent = "No methods report yet: run python -m intros.cli methods"; return; }
+  catch {
+    $("#mLede").textContent = "No methods report yet: run python -m intros.cli methods";
+    ["#mRecs", "#mPredI", "#mPredP", "#mAlloc"].forEach(s => { const pane = $(s)?.closest(".panel"); if (pane) pane.hidden = true; });
+    return;
+  }
   $("#mLede").textContent = M.label;
   $("#mRecs").innerHTML = `<tr><th>Outcome</th><th>Choice</th><th>Why</th></tr>` + M.recommendations.map(r => `<tr><td>${esc(r.outcome)}</td><td><b>${esc(r.choice)}</b></td><td class="small">${esc(r.why)}</td></tr>`).join("");
   const predTable = (b) => `<tr><th>Model</th><th class="n">Log loss</th><th class="n">AUC</th><th class="n">Brier</th><th class="n">Calibration error</th><th class="n">Fit s</th></tr>` +
@@ -220,8 +227,8 @@ function show() {
     `<p><b>No follow-up asked.</b></p><p class="small muted">${esc(q?.reason || "")}</p>`;
   if (q?.top?.length) $("#question").innerHTML += `<p class="small muted">${q.top.map(x => `${esc(x.q)} ${x.value.toFixed(3)} (${esc(x.source)})`).join(" · ")}</p>`;
   $("#intros").innerHTML = d.introductions.length ? d.introductions.map(i => `<div class="intro ${i.novel ? "novel" : ""}">
-      <div class="top"><b>${i.slot === "best" ? "Best match" : i.novel ? "Something different" : "Second pick"}: ${esc(i.with)}</b>
-      <span class="tag ${i.mutual ? "good" : ""}">${i.mutual ? (i.plan_accepted ? "mutual · plan accepted" : i.replan ? "mutual · plan moved" : "mutual") : `${esc(i.you || "–")} / ${esc(i.them || "–")}`}</span></div>
+      <div class="top"><b>${i.slot === "best" ? "Best match" : i.novel ? "Something different" : "Second pick"}: ${esc(withStage(i.with))}</b>
+      <span class="tag ${i.mutual ? "good" : ""}">${i.mutual ? (i.plan_accepted ? "mutual · plan accepted" : i.replan ? "mutual · plan moved" : "mutual") : `${esc(RESP[i.you] || i.you || "–")} / ${esc(RESP[i.them] || i.them || "–")}`}</span></div>
       ${i.novelty_reasons.length ? `<p class="small" style="margin-top:4px">${esc(i.novelty_reasons.join("; "))}</p>` : ""}
       <dl class="kv"><dt>Plan</dt><dd>${esc(i.plan || "chat first")}</dd><dt>Model said</dt><dd class="num">${pct(i.p_mean)} mutual</dd><dt>Truth was</dt><dd class="num">${pct(i.p_true)} (simulator only)</dd></dl></div>`).join("")
     : `<p class="small muted">No introductions this week.</p>`;
@@ -358,6 +365,6 @@ function tables() {
   $("#ablNote").textContent = `Fit on weeks ${A.train_weeks} (n=${A.train_n}) of the learning policy, tested on weeks ${A.test_weeks} (n=${A.test_n}). The ceiling uses the simulator's true probabilities.`;
 }
 </script>
-<script src="/static/glass.js?v=glass4" defer></script>
+<script src="/static/glass.js?v=glass6" defer></script>
 </body>
 </html>

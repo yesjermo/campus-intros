@@ -4,26 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intros Evaluation</title>
-<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/base.css?v=glass6">
 <style>
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
   header.top { display: flex; align-items: center; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
-  .wordmark { font-family: var(--display); font-weight: 400; font-size: 1.25rem; margin-right: auto; }
+  .wordmark { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 1.4rem; margin-right: auto; }
   .wordmark span { color: var(--accent); }
-  .tabs { display: flex; gap: 4px; flex-wrap: wrap; background: var(--sunk); padding: 4px; border-radius: 999px; }
-  .tabs a { padding: 7px 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .9rem; }
-  .tabs a:hover { color: var(--ink); }
-  .tabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .banner { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 12px 14px; font-size: .92rem; }
-  h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 18px 0 6px; }
+  .banner { position: relative; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: var(--ink-2); border: 0; box-shadow: var(--shadow); border-radius: var(--radius-s); padding: 12px 16px 12px 34px; font-size: .9rem; }
+  .banner::before { content: ""; position: absolute; left: 16px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); margin: 28px 0 14px; max-width: 18ch; hyphens: manual; }
+  .banner { max-width: 58ch; }
   section { margin-top: 44px; }
-  section > h2 { font-size: 1.45rem; margin-bottom: 4px; }
-  section > p.lede { color: var(--ink-2); max-width: 72ch; margin-bottom: 16px; }
+  section > h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+  section > p.lede, .wrap > p { color: var(--ink-2); max-width: 58ch; margin-bottom: 16px; }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; min-width: 0; }
-  .panel h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .panel { padding: 22px; min-width: 0; overflow-x: auto; }
+  .panel h3 { font-size: 1.2rem; margin-bottom: 12px; }
   table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-  th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { text-align: left; font-weight: 600; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: normal; }
   td { padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   #arms td:first-child { min-width: 210px; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
@@ -31,7 +29,7 @@
   .scroll { overflow-x: auto; }
   .ci { font-size: .75rem; color: var(--ink-3); display: block; }
   .dots svg { width: 100%; height: auto; display: block; }
-  .dots text { font: 12px var(--body); fill: var(--ink-2); }
+  .dots text { font: 19px var(--body); fill: var(--ink-2); }
   .bar { height: 8px; border-radius: 6px; background: var(--accent); }
   .barwrap { background: var(--sunk); border-radius: 6px; width: 120px; display: inline-block; vertical-align: middle; }
   .neg { background: var(--ink-3); }
@@ -43,22 +41,22 @@
   pre { background: var(--sunk); border-radius: var(--radius-s); padding: 10px; font-size: .78rem; overflow: auto; white-space: pre-wrap; margin: 6px 0 0; }
   .check { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .check:last-child { border-bottom: 0; }
-  details summary { cursor: pointer; font-size: .85rem; color: var(--ink-2); font-weight: 600; }
+  details summary { cursor: pointer; font-size: .85rem; color: var(--ink-2); font-weight: 600; padding: 12px 0; }
   .graph text { font: 600 13px var(--body); fill: var(--ink); }
   .graph .w { font: 12px var(--body); fill: var(--ink-2); }
   .total { font-family: var(--display); font-size: 2rem; }
-  footer { margin-top: 56px; color: var(--ink-3); font-size: .85rem; }
+  footer { margin-top: 56px; color: var(--ink-3); font-size: .85rem; max-width: 58ch; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="wordmark">campus<span>·</span>intros <span style="color:var(--ink-3);font-family:var(--body);font-size:.95rem;font-weight:500">evaluation</span></div>
+    <div class="wordmark">campus<span>·</span>intros <span style="color:var(--ink-3);font-family:var(--body);font-style:normal;font-size:.95rem;font-weight:500">evaluation</span></div>
     <nav class="tabs" aria-label="Pages"><a href="/app">Student app</a><a href="/lab">Learning Lab</a><a href="/dashboard" aria-current="page">Evaluation</a><a href="/docs">API</a></nav>
   </header>
   <div class="banner" id="label">Loading…</div>
-  <h1>Does one good follow-up beat a fixed question?</h1>
-  <p class="muted" id="design" style="max-width:80ch"></p>
+  <h1>Does one good follow-up beat a <em>fixed</em> question?</h1>
+  <p class="muted" id="design"></p>
 
   <section>
     <h2>Experiments</h2>
@@ -108,7 +106,7 @@
     <div class="panel" id="checks"></div>
   </section>
 
-  <footer>All institutions and people are fictional. Simulated results show the engine works as designed; they are not evidence of real-world effects. Measure the effect with a real pilot.</footer>
+  <footer>Campuses are real schools used only as settings; the project is not affiliated with or endorsed by them. All people are fictional. Simulated results show the engine works as designed; they are not evidence of real-world effects. Measure the effect with a real pilot.</footer>
 </div>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
@@ -128,7 +126,7 @@ async function loadReport() {
   try { r = await api("/api/eval/report"); } catch (e) { $("#label").textContent = e.message; return; }
   $("#label").textContent = r.label;
   const d = r.design;
-  $("#design").innerHTML = `${r.population.students} simulated students at ${r.population.institutions} fictional institutions (seed ${r.seed}). History ${esc(d.history_weeks)}; models trained on ${esc(d.model_training)}; experiments in ${esc(d.evaluation_weeks)}. Budget: ${esc(d.question_budget)}. The fixed arm always asks <b>${esc(d.fixed_followup_question)}</b>, ${esc(d.fixed_question_rule)}.`;
+  $("#design").innerHTML = `${r.population.students} simulated students at ${r.population.institutions} real campuses (seed ${r.seed}). History ${esc(d.history_weeks)}; models trained on ${esc(d.model_training)}; experiments in ${esc(d.evaluation_weeks)}. Budget: ${esc(d.question_budget)}. The fixed arm always asks <b>“${esc(d.fixed_followup_text || d.fixed_followup_question)}”</b>, ${esc(d.fixed_question_rule)}.`;
   const arms = r.arms;
   $("#arms").innerHTML = `<tr><th>Arm</th><th class="n">Assigned</th><th class="n">Mutual yes /100</th><th class="n">Accepted plans /100</th><th class="n">incl. re-plans</th><th class="n">View rate %</th><th class="n">Eligible coverage %</th><th class="n">Follow-ups / check-in</th><th class="n">Low-value skips</th></tr>` +
     Object.keys(ARM_LABEL).filter(k => arms[k]).map(k => [k, arms[k]]).map(([k, m]) => `<tr class="${k.startsWith("adaptive") ? "base" : ""}"><td>${esc(ARM_LABEL[k] || k)}</td>
@@ -249,5 +247,6 @@ async function checks() {
 
 loadReport(); evPeople(); checks();
 </script>
+<script src="/static/glass.js?v=glass6" defer></script>
 </body>
 </html>

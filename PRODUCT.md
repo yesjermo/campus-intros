@@ -8,7 +8,7 @@
 
 **Tone.** Warm and calm. Unhurried, kind, never gamified. No pressure tactics, no streaks, no "match %" shown to students. The dashboard is sober and data-first.
 
-**Truthfulness rules.** All institutions and people are fictional. Every simulated number is labeled as simulated. Optimization totals are labeled as illustrative optimization scores. The app never implies a real-world effect; only a pilot can measure that.
+**Truthfulness rules.** Campuses are real Bay Area and SoCal schools, named only to place the demo; the project is not affiliated with or endorsed by them. All people are fictional. Every simulated number is labeled as simulated. Optimization totals are labeled as illustrative optimization scores. The app never implies a real-world effect; only a pilot can measure that.
 
 **Surfaces.**
 - `/app`: mobile-first check-in and introductions (mode: Operate, consumer-warm)

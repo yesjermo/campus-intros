@@ -34,7 +34,7 @@ Then open five browser tabs, in this order:
 
 Checklist:
 - [ ] `http://localhost:8070/api/health` shows `"students": 682`
-- [ ] The app's persona picker shows **Mia · Golden Bay**
+- [ ] The app's persona picker shows **Mia · Berkeley**
 - [ ] The Lab shows a student and a week slider
 - [ ] Have the roadmap deck open in another window in case someone asks "what's next?"
 
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 1. The student's view (60 seconds) · tab 1 `/app`
 
-1. Persona: **Mia · Golden Bay**. Click **Start check-in**.
+1. Persona: **Mia · Berkeley**. Click **Start check-in**.
 2. Tap **Walk or hike**. The review card opens. Click **Save check-in**.
    - "Anything typed or spoken becomes editable fields first. Nothing reaches ranking until the student confirms it."
 3. Question 2: tap **Show me a date idea**.

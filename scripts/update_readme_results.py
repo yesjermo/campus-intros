@@ -98,7 +98,7 @@ def headline() -> str:
             f"- **Learning from behaviour:** taste vectors lift prediction accuracy from AUC {ab['+ prompt-topic likes']['auc']} to "
             f"{ab['+ taste vectors (all)']['auc']} (ceiling {ab['ceiling (true probabilities)']['auc']}).\n"
             f"- **Reinforcement learning, honestly:** four RL families were compared on a weekly MDP. Winner: {pol.get('choice')}. "
-            f"{pol.get('why', '')}\n")
+            f"{(lambda w: w[:1].upper() + w[1:])(pol.get('why', ''))}\n")
 
 
 def main() -> None:

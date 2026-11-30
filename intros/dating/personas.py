@@ -54,7 +54,7 @@ PERSONA_PROFILE = {
          ("p_green", "Someone who volunteers without making it a personality")],
         {"religion": "agnostic", "politics": "liberal", "family": "unsure"},
         {"politics": {"values": ["liberal", "moderate"], "dealbreaker": False}}),
-    2: ([("p_spot", "The trail above Lake Merritt at sunset"), ("p_weekend", "Go climbing, then find good dumplings"),
+    2: ([("p_spot", "The Dish loop above campus at sunset"), ("p_weekend", "Go climbing, then find good dumplings"),
          ("p_debate", "Which photography film stock is best")],
         {"religion": "christian", "politics": "moderate", "family": "open"}, {}),
     3: ([("p_sunday", "Hiking and a podcast"), ("p_spot", "The climbing gym")], {"politics": "liberal"}, {}),

@@ -14,6 +14,7 @@ import collections
 import time
 from typing import Iterable
 
+from .questions import FOLLOWUPS
 from ..core.events import chronological_split, guard_domain, per_100
 from ..core.matching import benchmark
 from ..core.models import LogisticModel, classification_metrics
@@ -202,6 +203,7 @@ def full_report(seed: int = 7, models: dict | None = None, history=None, scale: 
             "evaluation_weeks": f"{EVAL_WEEKS.start}-{EVAL_WEEKS.stop - 1}, common random numbers across arms",
             "question_budget": "2 check-in questions + at most 1 follow-up",
             "fixed_followup_question": fixed_qid,
+            "fixed_followup_text": next((q.text for q in FOLLOWUPS if q.id == fixed_qid), fixed_qid),
             "fixed_question_rule": "the follow-up the adaptive policy picked most often in history (strongest single fixed question)",
             "allocation_objective": "mutual-interest probability; one introduction per user per batch",
         },

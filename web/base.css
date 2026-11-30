@@ -17,9 +17,9 @@
   --ink: #0e0f12;
   --ink-2: #474b55;
   --ink-3: #6a6f7b;
-  --accent: #3b30ff;
+  --accent: #0e0f12;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(59, 48, 255, .10);
+  --accent-soft: rgba(14, 15, 18, .08);
   --good: #0f7a4f;
   --good-soft: rgba(15, 122, 79, .10);
   --warn: #8a4b00;
@@ -59,7 +59,7 @@
     --glass: rgba(28, 30, 38, .55); --glass-strong: rgba(28, 30, 38, .82); --glass-line: rgba(255, 255, 255, .10); --glass-edge: rgba(0, 0, 0, .4);
     --sheen: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 45%); --spot: rgba(255, 255, 255, .08); --hi: rgba(255, 255, 255, .07);
     --line: rgba(255, 255, 255, .10); --ink: #f2f3f6; --ink-2: #b9bdc9; --ink-3: #8f94a3;
-    --accent: #8b85ff; --accent-ink: #0b0c10; --accent-soft: rgba(139, 133, 255, .16);
+    --accent: #f2f3f6; --accent-ink: #0b0c10; --accent-soft: rgba(255, 255, 255, .14);
     --good: #6fd3a5; --good-soft: rgba(111, 211, 165, .14); --warn: #f0b25a; --warn-soft: rgba(240, 178, 90, .14); --bad: #ff8b80;
     --sunk: rgba(255, 255, 255, .06);
     --shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 1px var(--glass-edge), 0 16px 40px -18px rgba(0, 0, 0, .7);
@@ -72,7 +72,7 @@
   --glass: rgba(28, 30, 38, .55); --glass-strong: rgba(28, 30, 38, .82); --glass-line: rgba(255, 255, 255, .10); --glass-edge: rgba(0, 0, 0, .4);
   --sheen: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 45%); --spot: rgba(255, 255, 255, .08); --hi: rgba(255, 255, 255, .07);
   --line: rgba(255, 255, 255, .10); --ink: #f2f3f6; --ink-2: #b9bdc9; --ink-3: #8f94a3;
-  --accent: #8b85ff; --accent-ink: #0b0c10; --accent-soft: rgba(139, 133, 255, .16);
+  --accent: #f2f3f6; --accent-ink: #0b0c10; --accent-soft: rgba(255, 255, 255, .14);
   --good: #6fd3a5; --good-soft: rgba(111, 211, 165, .14); --warn: #f0b25a; --warn-soft: rgba(240, 178, 90, .14); --bad: #ff8b80;
   --sunk: rgba(255, 255, 255, .06);
   --shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 1px var(--glass-edge), 0 16px 40px -18px rgba(0, 0, 0, .7);
@@ -97,7 +97,8 @@ body::before {
 h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.08; font-optical-sizing: auto; margin: 0; text-wrap: balance; }
 h1 em, h2 em { font-style: italic; font-weight: 400; }
 p { margin: 0; text-wrap: pretty; }
-a { color: var(--accent); text-underline-offset: 3px; }
+a { color: var(--ink); text-decoration-color: color-mix(in oklab, var(--ink) 35%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+a:hover { text-decoration-color: var(--ink); }
 button, input, select, textarea { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 .muted { color: var(--ink-2); }
@@ -126,8 +127,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--glass-strong);
-  box-shadow: inset 0 1px 0 var(--hi), 0 1px 2px rgba(16, 17, 20, .05);
+  border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--glass-edge), 0 2px 8px -4px rgba(16, 17, 20, .12);
   cursor: pointer; font-weight: 600; letter-spacing: .005em; color: var(--ink);
   transition: background .2s var(--ease), transform .2s var(--ease), border-color .2s, box-shadow .2s; }
 .btn:hover { border-color: var(--ink-3); transform: translateY(-1px); box-shadow: inset 0 1px 0 var(--hi), 0 6px 16px -8px rgba(16, 17, 20, .25); }
@@ -141,7 +143,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.block { width: 100%; }
 
 .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--glass-strong); cursor: pointer; font-weight: 500; box-shadow: inset 0 1px 0 var(--hi);
+  border: 1px solid var(--glass-line); background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  cursor: pointer; font-weight: 500; box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--glass-edge);
   transition: background .2s var(--ease), border-color .2s, color .2s, transform .15s var(--ease); }
 .chip:hover { border-color: var(--ink-3); }
 .chip:active { transform: scale(.97); }

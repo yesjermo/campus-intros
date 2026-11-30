@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Lab</title>
-<link rel="stylesheet" href="/static/base.css?v=glass3">
+<link rel="stylesheet" href="/static/base.css?v=glass4">
 <style>
-  :root { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --truth: #101114; }
-  @media (prefers-color-scheme: dark) { :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --truth: #f2f3f6; } }
+  :root { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --truth: #8a8f9c; }
+  @media (prefers-color-scheme: dark) { :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --truth: #7d8290; } }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
   header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
   .wordmark { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 1.4rem; margin-right: auto; }
@@ -358,6 +358,6 @@ function tables() {
   $("#ablNote").textContent = `Fit on weeks ${A.train_weeks} (n=${A.train_n}) of the learning policy, tested on weeks ${A.test_weeks} (n=${A.test_n}). The ceiling uses the simulator's true probabilities.`;
 }
 </script>
-<script src="/static/glass.js?v=glass3" defer></script>
+<script src="/static/glass.js?v=glass4" defer></script>
 </body>
 </html>
